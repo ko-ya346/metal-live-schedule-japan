@@ -1550,10 +1550,14 @@ async function callCandidateLlm(prompt) {
     throw new Error("CANDIDATE_LLM_TIMEOUT_MS must be a positive finite number");
   }
 
+  const outputTokenLimit = Math.min(
+    4096,
+    Math.max(3072, 8192 - estimateTokens(prompt) - 512),
+  );
   const startedAt = Date.now();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), llmTimeoutMs);
-  console.error(`[candidate-collection] stage=llm status=start model=${model} timeout_ms=${llmTimeoutMs}`);
+  console.error(`[candidate-collection] stage=llm status=start model=${model} timeout_ms=${llmTimeoutMs} output_tokens=${outputTokenLimit}`);
   let response;
 
   try {
@@ -1565,7 +1569,7 @@ async function callCandidateLlm(prompt) {
         model,
         temperature: 0.1,
         ...(isLoopbackUrl(llmBaseUrl) ? { reasoning_effort: "none" } : {}),
-        max_tokens: 3072,
+        max_tokens: outputTokenLimit,
         stream: true,
         response_format: { type: "json_object" },
         messages: [
@@ -1636,6 +1640,7 @@ function buildPrompt(summaries, knownSummary) {
     "- If the official source explicitly describes the performer as indie/pop/idol or similar, exclude it unless the same event page also gives clear metal/heavy evidence or includes a known target artist.",
     "- If concrete event details exist but no reliable heavy-scope connection can be found, skip the candidate. Do not invent a generic label such as Heavy Music or Heavy Metal to make it fit.",
     "- When scope has some positive evidence but remains uncertain, keep a low-confidence review candidate and start reviewNotes with 対象範囲要確認:; state the positive evidence and the uncertainty.",
+    "- Keep reviewNotes concise (at most 160 characters); state only source-grounded facts and unresolved questions.",
     "- If names or event details are corrupted/garbled in the source text, do not guess them; skip the candidate.",
     "- Only create candidates for events in Japan. A band's overseas activity, including a North American/European tour, is not a Japan event unless the captured source explicitly announces a Japan show or Japan tour.",
     "- Do not create an undated/venue-unknown candidate from a band profile or activity page unless the same source explicitly announces an upcoming Japan performance with details still pending.",
