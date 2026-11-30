@@ -21,25 +21,37 @@ let eventsBeforeTests = null;
 const server = createServer(async (request, response) => {
   if (request.url.startsWith("/official-event")) {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>MIZU NO YUME / TEST METAL JAPAN TOUR 2099</title><p>2099-01-02 東京 TEST HALL</p>");
+    response.end("<title>MIZU NO YUME / TEST METAL JAPAN TOUR 2099</title><p>2099-01-02 東京都 東京 TEST HALL</p>");
     return;
   }
 
   if (request.url === "/known-band-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>SEX MACHINEGUNS 愛知公演</title><h1>SEX MACHINEGUNS</h1><p>2099-01-02 愛知県 TEST HALL</p>");
+    response.end("<title>SEX MACHINEGUNS 愛知公演</title><h1>SEX MACHINEGUNS</h1><p>2099-01-02 愛知県 TEST HALL / Zepp Nagoya</p>");
     return;
   }
 
   if (request.url === "/non-heavy-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>wave to earth - the pieces tour</title><p>Korean indie band wave to earth 2026-11-27 東京都 Zepp DiverCity(TOKYO)</p>");
+    response.end("<title>wave to earth - the pieces tour</title><p>Korean indie band wave to earth 2099-01-02 東京都 TEST HALL</p>");
     return;
   }
 
   if (request.url === "/corrupt-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>�{�{�_�� live</title><p>�{�{�_�� 2027-01-05 �N���R����z�[��</p>");
+    return;
+  }
+
+  if (request.url === "/foreign-only-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>NEMOPHILA North America Tour 2026</title><h1>NEMOPHILA</h1><p>North America Tour 2026: Chicago, Toronto, New York</p>");
+    return;
+  }
+
+  if (request.url === "/wrong-location-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>KEEP IT TRUE JAPAN 2027</title><h1>KEEP IT TRUE JAPAN 2027</h1><p>November 11 Koenji High, Tokyo; November 12-13 Club Citta, Kawasaki; November 14 Serbian Night, Kawasaki.</p>");
     return;
   }
 
@@ -64,12 +76,16 @@ const server = createServer(async (request, response) => {
     const isKnownBandCase = receivedRequest.body.model === "auto-adopt-model" || receivedRequest.body.model === "mismatch-model";
     const sourcePath = isKnownBandCase ? "known-band-event"
       : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
-        : receivedRequest.body.model === "corrupt-model" ? "corrupt-event" : "official-event";
+        : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
+          : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
+            : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|non-heavy-event|corrupt-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event)/,
     )?.[0];
-    const sourceUrl = `http://127.0.0.1:${server.address().port}/${isKnownBandCase ? sourcePath : "official-event"}`;
-    const groundedSourceUrl = isKnownBandCase ? sourceUrl : promptSourceUrl ?? sourceUrl;
+    const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
+    const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model"].includes(receivedRequest.body.model)
+      ? sourceUrl
+      : promptSourceUrl ?? sourceUrl;
     const candidate = receivedRequest.body.model === "scope-model"
       ? {
           id: "test-ambiguous-domestic-2099",
@@ -118,13 +134,45 @@ const server = createServer(async (request, response) => {
           confidence: "high",
           reviewNotes: "verify",
         }
+      : receivedRequest.body.model === "foreign-only-model"
+      ? {
+          id: "nemophila-north-america-without-japan-date",
+          artists: ["NEMOPHILA"],
+          tourName: "NEMOPHILA North America Tour 2026",
+          date: null,
+          prefecture: null,
+          venue: null,
+          genres: ["Power Metal"],
+          isInternational: true,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "band_official",
+          sourceName: "NEMOPHILA official live",
+          confidence: "medium",
+          reviewNotes: "North American tour announcement.",
+        }
+      : receivedRequest.body.model === "wrong-location-model"
+      ? {
+          id: "keep-it-true-wrong-japan-date-and-venue",
+          artists: ["KEEP IT TRUE"],
+          tourName: "KEEP IT TRUE JAPAN 2027",
+          date: "2027-02-07",
+          prefecture: "大阪府",
+          venue: "大阪城ホール",
+          genres: ["Heavy Metal"],
+          isInternational: true,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "promoter",
+          sourceName: "Official promoter",
+          confidence: "high",
+          reviewNotes: "Japan festival.",
+        }
       : isKnownBandCase
       ? {
           id: "sex-machineguns-2099-aichi-test",
           artists: ["SEX MACHINEGUNS", "UNVERIFIED BAND"],
           tourName: "HEAVY METAL COMMANDER 2099",
           date: "2099-01-02",
-          prefecture: "愛知県",
+          prefecture: receivedRequest.body.model === "mismatch-model" ? "京都府" : "愛知県",
           venue: receivedRequest.body.model === "mismatch-model" ? "Zepp Nagoya" : "TEST HALL",
           genres: ["Heavy Metal"],
           isInternational: false,
@@ -201,6 +249,8 @@ try {
   assert.match(JSON.stringify(receivedRequest.body.messages), /direct ticket purchase\/application URL/, "the model receives ticket-link grounding rules");
   assert.match(JSON.stringify(receivedRequest.body.messages), /explicitly state the current status/, "the model must ground ticket availability in captured pages");
   assert.match(JSON.stringify(receivedRequest.body.messages), /Do not infer it from a venue name/, "the model must not guess a prefecture from the venue name");
+  assert.match(JSON.stringify(receivedRequest.body.messages), /Only create candidates for events in Japan/, "the model must exclude foreign-only tours");
+  assert.match(JSON.stringify(receivedRequest.body.messages), /Every non-null event date, venue, and prefecture must be visible/, "event location fields must be grounded in the captured source");
   assert.deepEqual(receivedRequest.body.response_format, { type: "json_object" });
   const reportText = await readFile(report, "utf8");
   assert.match(reportText, /生成モデル: fixture-model/);
@@ -292,6 +342,31 @@ try {
     const rejectionReport = await readFile(report, "utf8");
     assert.match(rejectionReport, /追加候補数: 0/, fixtureModel + " is rejected");
     assert.match(rejectionReport, expectedReason, fixtureModel + " rejection reason is reported");
+  }
+
+  const japanLocationRejectionInput = path.join(temp, "japan-location-rejection-links.md");
+  for (const [fixtureModel, fixtureUrl, expectedReason] of [
+    ["foreign-only-model", "foreign-only-event", /日本公演の告知が確認できない/],
+    ["wrong-location-model", "wrong-location-event", /候補の日付が確認できない/],
+  ]) {
+    await writeFile(japanLocationRejectionInput, `#### Official promoter\n\n- ${fixtureModel === "foreign-only-model" ? "NEMOPHILA North America Tour 2026" : "KEEP IT TRUE JAPAN 2027"}\nhttp://127.0.0.1:${port}/${fixtureUrl}\n`);
+    await run(
+      process.execPath,
+      ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + japanLocationRejectionInput, "--report=" + report],
+      {
+        cwd: new URL("..", import.meta.url),
+        env: {
+          ...process.env,
+          OPENAI_API_KEY: "",
+          CANDIDATE_LLM_API_KEY: "",
+          CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+          CANDIDATE_LLM_MODEL: fixtureModel,
+        },
+      },
+    );
+    const locationRejectionReport = await readFile(report, "utf8");
+    assert.match(locationRejectionReport, /追加候補数: 0/, fixtureModel + " must not create a non-Japan or ungrounded event");
+    assert.match(locationRejectionReport, expectedReason, fixtureModel + " rejection reason is reported");
   }
 
   const satanCandidate = { artists: ["SATAN"] };
@@ -410,7 +485,7 @@ try {
 
   const knownInput = path.join(temp, "known-band-links.md");
   await writeFile(knownInput, `#### Official ticket page\n\n- SEX MACHINEGUNS HEAVY METAL COMMANDER 2099\nhttp://127.0.0.1:${port}/known-band-event\n`);
-  for (const [fixtureModel, expectedStatus] of [["auto-adopt-model", "published"], ["mismatch-model", "review_needed"]]) {
+  for (const [fixtureModel, expectedStatus] of [["auto-adopt-model", "published"], ["mismatch-model", "rejected"]]) {
     await run(
       process.execPath,
       ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + knownInput, "--report=" + report, "--write"],
@@ -427,7 +502,11 @@ try {
     );
     const writtenCandidates = await readFile(candidateFile, "utf8");
     const candidateBlock = writtenCandidates.split('id: "sex-machineguns-2099-aichi-test"')[1]?.split("\n    },")[0] ?? "";
-    assert.match(candidateBlock, new RegExp(`reviewStatus: "${expectedStatus}"`));
+    if (expectedStatus === "rejected") {
+      assert.equal(candidateBlock, "", "unsupported event locations are rejected instead of retained");
+    } else {
+      assert.match(candidateBlock, new RegExp(`reviewStatus: "${expectedStatus}"`));
+    }
     const writtenEvents = await readFile(eventsFile, "utf8");
     if (expectedStatus === "published") {
       assert.match(writtenEvents, /id: "sex-machineguns-2099-aichi-test"/);
@@ -436,8 +515,8 @@ try {
       assert.match(publishedEventBlock, new RegExp(`ticketUrl: "http://127\\.0\\.0\\.1:${port}/known-band-event"`));
       assert.match(await readFile(report, "utf8"), /自動採用（既知の国内アーティスト・一次ソースで4項目確認）: 1/);
     } else {
-      assert.equal(writtenEvents, eventsBeforeTests, "mismatched primary-source evidence must not enter published events");
-      assert.match(await readFile(report, "utf8"), /人間確認待ち: 1/);
+      assert.equal(writtenEvents, eventsBeforeTests, "unsupported event locations must not enter published events");
+      assert.match(await readFile(report, "utf8"), /根拠ページに候補の都道府県が確認できない/);
     }
     await writeFile(candidateFile, candidatesBeforeTimeout);
     await writeFile(eventsFile, eventsBeforeTests);
