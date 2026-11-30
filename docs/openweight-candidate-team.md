@@ -95,14 +95,11 @@ GitHub and the candidate data files remain the source of truth. Compress old mem
 
 Issue count, proposal count, and prose quality are not primary metrics.
 
-## Rollout
+## Operating split
 
-The current scheduled GitHub Actions candidate collection remains active until the local open-weight path passes a fixed benchmark. This avoids a collection gap.
-
-The next experiment is limited to:
-
-1. make `scripts/research-candidates.mjs` support a localhost OpenAI-compatible endpoint without requiring an API key;
-2. compare the current path and open-weight extraction on the same 20 saved official-source examples;
-3. score field accuracy, unsupported facts, duplicates, tour completeness, and human review time.
-
-Only after that benchmark passes may a separate PR add an Ubuntu candidate worker and switch off the overlapping schedule. The existing site-review timer remains disabled.
+- Ubuntu runs routine source collection and candidate extraction with the local open-weight model. The configured systemd timer runs every eight hours; the GitHub Actions workflow is manual fallback only (`workflow_dispatch`).
+- Upcoming published-event artist names, venue names, and ticket-site domains become matching keywords automatically. They are matched against the configured official, promoter, venue, and ticket pages; this does not discover or directly crawl a new URL for each entity.
+- The collector reserves up to eight matching schedule pages per run and rotates that reserve every eight-hour slot. New official source URLs still need to be discovered and added to `src/data/watchTargets.ts` or `src/data/crawlTargets.ts` through a reviewed PR.
+- Codex handles source discovery, less frequent visiting tours, and tour-wide date checks as a separate, on-demand activity. Codex is not part of the routine Ubuntu collection loop. When it finds a useful recurring source, it proposes adding that source to the watch configuration.
+- Candidate data remains reviewable in GitHub PRs and `/admin/candidates`. Open-weight agents never merge or publish.
+- Check actual timer state on Ubuntu with `systemctl --user is-enabled metals-candidate-collection.timer` and `systemctl --user list-timers --all`; unit files may exist while the timer is stopped.

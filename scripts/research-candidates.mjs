@@ -1116,8 +1116,8 @@ async function buildPageSummaries(sections) {
   }
   const trackedSectionIndexes = [...trackedEntriesBySection.keys()].sort((a, b) => a - b);
   if (trackedSectionIndexes.length && trackedSchedulePageBudget > 0) {
-    const collectionDayIndex = Math.floor(Date.parse(`${today}T00:00:00Z`) / 86400000);
-    const firstSection = collectionDayIndex % trackedSectionIndexes.length;
+    const collectionSlotIndex = Math.floor(Date.now() / (8 * 60 * 60 * 1000));
+    const firstSection = (collectionSlotIndex * trackedSchedulePageBudget) % trackedSectionIndexes.length;
     for (let offset = 0, reserved = 0; offset < trackedSectionIndexes.length && reserved < trackedSchedulePageBudget; offset += 1) {
       if (selections.length >= maxTotalPages) break;
       const sectionIndex = trackedSectionIndexes[(firstSection + offset) % trackedSectionIndexes.length];
@@ -1768,7 +1768,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "",
     "## 登録済みアーティスト・会場・チケットサイトの巡回",
     "",
-    "公開済みの今後の公演に登録されたアーティスト名・会場名・チケットURLドメイン、および手動watch対象に一致するページを対象にします。優先枠は収集日ごとに開始位置をずらし、1ソース1ページずつ選びます。全対象URLを毎回直接取得する方式ではなく、既存の公式/会場/プロモーター/チケット情報源を同じページ上限内で巡回します。新しい監視先の開拓はCodexが担当します。",
+    "公開済みの今後の公演に登録されたアーティスト名・会場名・チケットURLドメイン、および手動watch対象に一致するページを対象にします。優先枠は8時間ごとに最大" + trackedSchedulePageBudget + "ページ単位で開始位置をローテーションし、1ソース1ページずつ選びます。全対象URLを毎回直接取得する方式ではなく、既存の公式/会場/プロモーター/チケット情報源を同じページ上限内で巡回します。新しい監視先の開拓はCodexが担当します。",
     "",
     "### 今回、登録済み対象の優先枠でモデル入力したページ",
     "",
