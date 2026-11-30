@@ -74,6 +74,12 @@ npm run build
   echo
   cat candidate-report.md
   echo
+  if grep -Fq "Codex確認要（日本国内公演か）" candidate-report.md; then
+    echo "## Codex review requested"
+    echo
+    echo "開催地から日本公演かを機械判定できなかった候補があります。Codexが根拠ページを確認し、海外公演または根拠不足なら対象外、国内公演なら根拠をコメントしてください。Codex review は自動起動されないため、このラベルはレビュー待ちの目印です。"
+    echo
+  fi
   echo "## Human review"
   echo
   echo "### 人間が確認する内容"
@@ -116,6 +122,15 @@ git push -u origin "$branch"
 pr_url="$(gh pr create --repo "$repo" --base main --head "$branch" \
   --title "候補イベントを追加する $today" --body-file candidate-pr.md)"
 echo "$pr_url"
+
+if grep -Fq "Codex確認要（日本国内公演か）" candidate-report.md; then
+  codex_label="needs-codex-review"
+  if ! gh label list --repo "$repo" --limit 100 --json name --jq '.[].name' | grep -Fxq "$codex_label"; then
+    gh label create "$codex_label" --repo "$repo" --color "6f42c1" \
+      --description "Codex must verify ambiguous Japan-event location evidence before human merge."
+  fi
+  gh pr edit "$pr_url" --repo "$repo" --add-label "$codex_label"
+fi
 
 systemctl --user restart metals-candidate-review.service
 

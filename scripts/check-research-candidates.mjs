@@ -43,6 +43,12 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/ambiguous-japan-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>SEX MACHINEGUNS Official schedule</title><h1>SEX MACHINEGUNS</h1><p>2099-01-02 仙台 MACANA</p>");
+    return;
+  }
+
   if (request.url === "/foreign-only-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>NEMOPHILA North America Tour 2026</title><h1>NEMOPHILA</h1><p>North America Tour 2026: Chicago, Toronto, New York</p>");
@@ -78,15 +84,32 @@ const server = createServer(async (request, response) => {
       : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
         : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
           : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
-            : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event" : "official-event";
+            : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event"
+              : receivedRequest.body.model === "ambiguous-japan-model" ? "ambiguous-japan-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
-    const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model"].includes(receivedRequest.body.model)
+    const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "scope-model"
+    const candidate = receivedRequest.body.model === "ambiguous-japan-model"
+      ? {
+          id: "sex-machineguns-sendai-2099",
+          artists: ["SEX MACHINEGUNS"],
+          tourName: "SEX MACHINEGUNS Live 2099",
+          date: "2099-01-02",
+          prefecture: "宮城県",
+          venue: "MACANA",
+          genres: ["Heavy Metal"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "venue",
+          sourceName: "Venue schedule",
+          confidence: "high",
+          reviewNotes: "Official schedule.",
+        }
+      : receivedRequest.body.model === "scope-model"
       ? {
           id: "test-ambiguous-domestic-2099",
           artists: ["MIZU NO YUME"],
@@ -479,13 +502,39 @@ try {
   );
   const malformedJsonReport = await readFile(partialReport, "utf8");
   assert.ok(receivedRequestCount > 2, "the collector continues with later batches after a malformed model response");
-  assert.match(malformedJsonReport, /LLM batch 1 failed/);
-  assert.match(malformedJsonReport, /test-metal-2099-tokyo/, "later successful batches still contribute candidates");
+  const malformedReportedBatchCount = Number(malformedJsonReport.match(/モデル入力バッチ数: (\d+)/)?.[1]);
+  assert.equal(receivedRequestCount, malformedReportedBatchCount + 1, "a malformed JSON response is retried once");
+  assert.doesNotMatch(malformedJsonReport, /LLM batch 1 failed/, "a successful retry clears the transient parse failure");
+  assert.match(malformedJsonReport, /test-metal-2099-tokyo/, "successful retry and later batches contribute candidates");
+  await writeFile(candidateFile, candidatesBeforeTimeout);
+
+  const ambiguousJapanInput = path.join(temp, "ambiguous-japan-links.md");
+  await writeFile(ambiguousJapanInput, "#### Venue schedule\n\n- SEX MACHINEGUNS Live 2099\nhttp://127.0.0.1:" + port + "/ambiguous-japan-event\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + ambiguousJapanInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "ambiguous-japan-model",
+      },
+    },
+  );
+  const ambiguousJapanCandidates = await readFile(candidateFile, "utf8");
+  const ambiguousJapanBlock = ambiguousJapanCandidates.split('id: "sex-machineguns-sendai-2099"')[1]?.split("\n    },")[0] ?? "";
+  assert.match(ambiguousJapanBlock, /reviewStatus: "review_needed"/, "unclear domestic locations stay in the review queue");
+  assert.match(ambiguousJapanBlock, /confidence: "low"/, "unclear or inferred prefectures are marked low confidence");
+  assert.match(ambiguousJapanBlock, /Codex確認要（日本国内公演か）/, "Codex is asked to verify unclear domestic locations");
+  assert.doesNotMatch(ambiguousJapanBlock, /reviewStatus: "published"/, "Codex review candidates cannot be auto-adopted");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
   const knownInput = path.join(temp, "known-band-links.md");
   await writeFile(knownInput, `#### Official ticket page\n\n- SEX MACHINEGUNS HEAVY METAL COMMANDER 2099\nhttp://127.0.0.1:${port}/known-band-event\n`);
-  for (const [fixtureModel, expectedStatus] of [["auto-adopt-model", "published"], ["mismatch-model", "rejected"]]) {
+  for (const [fixtureModel, expectedStatus] of [["auto-adopt-model", "published"], ["mismatch-model", "review_needed"]]) {
     await run(
       process.execPath,
       ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + knownInput, "--report=" + report, "--write"],
@@ -502,10 +551,9 @@ try {
     );
     const writtenCandidates = await readFile(candidateFile, "utf8");
     const candidateBlock = writtenCandidates.split('id: "sex-machineguns-2099-aichi-test"')[1]?.split("\n    },")[0] ?? "";
-    if (expectedStatus === "rejected") {
-      assert.equal(candidateBlock, "", "unsupported event locations are rejected instead of retained");
-    } else {
-      assert.match(candidateBlock, new RegExp(`reviewStatus: "${expectedStatus}"`));
+    assert.match(candidateBlock, new RegExp(`reviewStatus: "${expectedStatus}"`));
+    if (fixtureModel === "mismatch-model") {
+      assert.match(candidateBlock, /Codex確認要（日本国内公演か）/, "an unsupported prefecture is routed to Codex instead of auto-adopted");
     }
     const writtenEvents = await readFile(eventsFile, "utf8");
     if (expectedStatus === "published") {
@@ -516,7 +564,7 @@ try {
       assert.match(await readFile(report, "utf8"), /自動採用（既知の国内アーティスト・一次ソースで4項目確認）: 1/);
     } else {
       assert.equal(writtenEvents, eventsBeforeTests, "unsupported event locations must not enter published events");
-      assert.match(await readFile(report, "utf8"), /根拠ページに候補の都道府県が確認できない/);
+      assert.match(await readFile(report, "utf8"), /人間確認待ち: 1/);
     }
     await writeFile(candidateFile, candidatesBeforeTimeout);
     await writeFile(eventsFile, eventsBeforeTests);
