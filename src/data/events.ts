@@ -12113,6 +12113,23 @@ const realEvents: Event[] = [
         publishedAt: "2026-11-30",
         updatedAt: "2026-11-30",
     },
+    {
+        id: "gozzfest-2027-03-13-fukuoka",
+        artists: ["TOKYO YANKEES", "ミラクルマン", "SlinKpoT", "ASTRO JUNKIE", "SCARIFEED"],
+        tourName: "なんか凄いやつら外伝 Gozzfest 2027",
+        date: "2027-03-13",
+        prefecture: "福岡県",
+        venue: "DRUM LOGOS",
+        genres: ["Heavy Metal", "Hardcore"],
+        isInternational: false,
+        ticketUrl: "https://tiget.net/events/538533",
+        officialUrl: "https://tiget.net/events/538533",
+        status: "scheduled",
+        candidateCreatedAt: "2026-11-30",
+        publishedAt: "2026-11-30",
+        updatedAt: "2026-11-30",
+    },
+
 ];
 
 export const publishedEvents = realEvents;
