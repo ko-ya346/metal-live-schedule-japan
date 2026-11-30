@@ -300,6 +300,56 @@ function hasExplicitDateEvidence(text, date) {
   ].some((value) => normalized.includes(normalizeForMatch(value)));
 }
 
+const japanesePrefectureNames = [
+  "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
+  "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
+  "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県",
+  "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県",
+  "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県",
+  "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県",
+  "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県",
+];
+const japaneseCityNames = [
+  "Tokyo", "Osaka", "Kyoto", "Nagoya", "Fukuoka", "Sapporo", "Sendai",
+  "Kawasaki", "Yokohama", "Kobe", "Hiroshima", "Chiba", "Saitama", "Niigata",
+  "Shizuoka", "Hamamatsu", "Matsuyama", "Takamatsu", "Okayama", "Kumamoto",
+  "Kagoshima", "Naha", "Mito", "Utsunomiya", "Kanazawa", "Nagasaki", "Morioka",
+  "Aomori", "Akita", "Yamagata", "Koriyama", "Kofu", "Nagano", "Toyama", "Fukui",
+  "Otsu", "Wakayama", "Tsu", "Gifu", "Tottori", "Matsue", "Tokushima", "Kochi", "Oita",
+];
+const japanShowAnnouncementPattern = /\b(?:japan(?:\s+(?:tour|shows?|dates?|gigs?|concerts?|leg|festival|20\d{2}))|(?:tour|shows?|dates?|gigs?|concerts?|leg)\s+in\s+japan)\b|日本(?:公演|ツアー|開催|上陸)|来日(?:公演|決定|ツアー)|国内(?:公演|ツアー|開催)/i;
+
+function getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText) {
+  const normalizedSource = normalizeForMatch(sourceText);
+  if (candidate.date && !hasExplicitDateEvidence(sourceText, candidate.date)) {
+    return "根拠ページに候補の日付が確認できない";
+  }
+  if (candidate.venue && !normalizedSource.includes(normalizeForMatch(candidate.venue))) {
+    return "根拠ページに候補の会場名が確認できない";
+  }
+  if (candidate.prefecture && !normalizedSource.includes(normalizeForMatch(candidate.prefecture))) {
+    return "根拠ページに候補の都道府県が確認できない";
+  }
+
+  const normalizedContext = normalizeForMatch(eventContextText);
+  const hasJapanesePrefecture = japanesePrefectureNames.some((name) =>
+    normalizedContext.includes(normalizeForMatch(name)),
+  );
+  const hasJapaneseCity = japaneseCityNames.some((name) =>
+    normalizedContext.includes(normalizeForMatch(name)),
+  );
+  const hasExplicitJapanShow = japanShowAnnouncementPattern.test(eventContextText);
+  const hasDateAndVenue = Boolean(candidate.date && candidate.venue);
+
+  if (!hasJapanesePrefecture && !hasExplicitJapanShow && !(hasDateAndVenue && hasJapaneseCity)) {
+    return candidate.date || candidate.venue
+      ? "根拠ページで日本国内の開催地を確認できない"
+      : "根拠ページに日本公演の告知が確認できない";
+  }
+
+  return null;
+}
+
 function getAutoAdoptionEvidence(candidate, summaries, knownArtistNames) {
   if (
     candidate.eventStatus !== "scheduled" ||
@@ -372,11 +422,14 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     return "根拠ページ本文に候補の出演者名・公演名が見つからない";
   }
 
+  const eventContextText = eventContexts.join(" ");
+  const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText);
+  if (locationFailureReason) return locationFailureReason;
+
   if (candidate.artists.some((artist) => knownScopeArtistNames.has(normalizeForMatch(artist)))) {
     return null;
   }
 
-  const eventContextText = eventContexts.join(" ");
   const hasExplicitHeavyEvidence = heavySignalKeywords.some((keyword) =>
     eventContextText.includes(keyword.toLowerCase()),
   );
@@ -1581,6 +1634,9 @@ function buildPrompt(summaries, knownSummary) {
     "- If concrete event details exist but no reliable heavy-scope connection can be found, skip the candidate. Do not invent a generic label such as Heavy Music or Heavy Metal to make it fit.",
     "- When scope has some positive evidence but remains uncertain, keep a low-confidence review candidate and start reviewNotes with 対象範囲要確認:; state the positive evidence and the uncertainty.",
     "- If names or event details are corrupted/garbled in the source text, do not guess them; skip the candidate.",
+    "- Only create candidates for events in Japan. A band's overseas activity, including a North American/European tour, is not a Japan event unless the captured source explicitly announces a Japan show or Japan tour.",
+    "- Do not create an undated/venue-unknown candidate from a band profile or activity page unless the same source explicitly announces an upcoming Japan performance with details still pending.",
+    "- Every non-null event date, venue, and prefecture must be visible in the captured source for that event. If the page does not support a proposed value, skip the candidate rather than guessing it.",
     "- Exclude generic music news without an event-specific Japan date, venue, and performers, or an event with no evidence connecting it to the site's heavy-live audience.",
     "- If a page describes multiple dates of the same tour, create one candidate per clearly confirmed date when date and venue are visible. Do not return only the lead or first date.",
     "- Split distinct shows, including warm-up/main/aftershow; endDate is only for one continuous event at one venue.",
