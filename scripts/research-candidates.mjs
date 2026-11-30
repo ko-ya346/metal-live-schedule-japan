@@ -318,6 +318,7 @@ const japaneseCityNames = [
   "Otsu", "Wakayama", "Tsu", "Gifu", "Tottori", "Matsue", "Tokushima", "Kochi", "Oita",
 ];
 const japanShowAnnouncementPattern = /\b(?:japan(?:\s+(?:tour|shows?|dates?|gigs?|concerts?|leg|festival|20\d{2}))|(?:tour|shows?|dates?|gigs?|concerts?|leg)\s+in\s+japan)\b|日本(?:公演|ツアー|開催|上陸)|来日(?:公演|決定|ツアー)|国内(?:公演|ツアー|開催)/i;
+const explicitForeignTourPattern = /\b(?:north america|south america|european? tour|europe|united states|usa|canada|mexico|uk tour|united kingdom|australia|new zealand)\b/i;
 
 function getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText) {
   const normalizedSource = normalizeForMatch(sourceText);
@@ -327,9 +328,8 @@ function getCandidateJapanLocationFailureReason(candidate, sourceText, eventCont
   if (candidate.venue && !normalizedSource.includes(normalizeForMatch(candidate.venue))) {
     return "根拠ページに候補の会場名が確認できない";
   }
-  if (candidate.prefecture && !normalizedSource.includes(normalizeForMatch(candidate.prefecture))) {
-    return "根拠ページに候補の都道府県が確認できない";
-  }
+  const hasGroundedPrefecture = !candidate.prefecture ||
+    normalizedSource.includes(normalizeForMatch(candidate.prefecture));
 
   const normalizedContext = normalizeForMatch(eventContextText);
   const hasJapanesePrefecture = japanesePrefectureNames.some((name) =>
@@ -340,14 +340,17 @@ function getCandidateJapanLocationFailureReason(candidate, sourceText, eventCont
   );
   const hasExplicitJapanShow = japanShowAnnouncementPattern.test(eventContextText);
   const hasDateAndVenue = Boolean(candidate.date && candidate.venue);
+  const hasJapaneseLocation = hasJapanesePrefecture || hasExplicitJapanShow || (hasDateAndVenue && hasJapaneseCity);
 
-  if (!hasJapanesePrefecture && !hasExplicitJapanShow && !(hasDateAndVenue && hasJapaneseCity)) {
+  if (!hasJapaneseLocation && explicitForeignTourPattern.test(eventContextText)) {
     return candidate.date || candidate.venue
-      ? "根拠ページで日本国内の開催地を確認できない"
+      ? "根拠ページが海外公演を示し、日本公演の根拠が確認できない"
       : "根拠ページに日本公演の告知が確認できない";
   }
 
-  return null;
+  return hasJapaneseLocation && hasGroundedPrefecture
+    ? null
+    : "Codex確認要: 根拠ページから日本国内の開催地・都道府県を明確に判断できない";
 }
 
 function getAutoAdoptionEvidence(candidate, summaries, knownArtistNames) {
@@ -2054,21 +2057,35 @@ async function main() {
         " estimated_tokens=" + estimateTokens(batchPrompt),
     );
     let parsedBatch;
-    try {
-      parsedBatch = await callCandidateLlm(batchPrompt);
-      completedLlmBatchCount += 1;
-    } catch (error) {
-      failedLlmBatchIndex ??= index + 1;
-      const reason = error instanceof Error ? error.message : String(error);
-      skippedReasons.push("LLM batch " + (index + 1) + " failed: " + reason);
-      console.error(
-        "[candidate-collection] stage=llm_batch status=failed index=" +
-          (index + 1) + "/" + promptBatches.length + " reason=" + reason,
-      );
-      if (error instanceof Error && error.cause instanceof SyntaxError) {
-        continue;
+    let stopAfterFailedBatch = true;
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try {
+        parsedBatch = await callCandidateLlm(batchPrompt);
+        completedLlmBatchCount += 1;
+        break;
+      } catch (error) {
+        const isMalformedJson = error instanceof Error && error.cause instanceof SyntaxError;
+        if (isMalformedJson && attempt === 1) {
+          console.error(
+            "[candidate-collection] stage=llm_batch status=retry index=" +
+              (index + 1) + "/" + promptBatches.length + " reason=malformed_json",
+          );
+          continue;
+        }
+        failedLlmBatchIndex ??= index + 1;
+        const reason = error instanceof Error ? error.message : String(error);
+        skippedReasons.push("LLM batch " + (index + 1) + " failed: " + reason);
+        console.error(
+          "[candidate-collection] stage=llm_batch status=failed index=" +
+            (index + 1) + "/" + promptBatches.length + " reason=" + reason,
+        );
+        stopAfterFailedBatch = !isMalformedJson;
+        break;
       }
-      break;
+    }
+    if (!parsedBatch) {
+      if (stopAfterFailedBatch) break;
+      continue;
     }
     if (Array.isArray(parsedBatch.candidates)) rawCandidates.push(...parsedBatch.candidates);
     if (parsedBatch.skippedReason) {
@@ -2102,13 +2119,22 @@ async function main() {
       summaries,
       knownScopeArtistNames,
     );
-    if (scopeFailureReason) {
+    const needsCodexJapanReview = scopeFailureReason?.startsWith("Codex確認要:");
+    if (scopeFailureReason && !needsCodexJapanReview) {
       skipped += 1;
       candidateRejectionReasons.push(candidate.id + ": " + scopeFailureReason);
       continue;
     }
 
-    const autoAdoptionEvidence = getAutoAdoptionEvidence(candidate, summaries, knownArtistNames);
+    if (needsCodexJapanReview) {
+      candidate.confidence = "low";
+      candidate.reviewNotes = "Codex確認要（日本国内公演か）: " + scopeFailureReason.replace(/^Codex確認要:\s*/, "") +
+        "。公式ページで開催地を確認してください。 " + candidate.reviewNotes;
+    }
+
+    const autoAdoptionEvidence = needsCodexJapanReview
+      ? null
+      : getAutoAdoptionEvidence(candidate, summaries, knownArtistNames);
     if (autoAdoptionEvidence) {
       candidate.artists = autoAdoptionEvidence.verifiedArtists;
       candidate.reviewStatus = "published";
