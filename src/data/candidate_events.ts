@@ -21298,6 +21298,107 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "Codex手動調査。eplus公演ページで2027-04-10、岡山CRAZYMAMA KINGDOM、17:00開場/17:30開演、出演3組を確認。イベント名にMETAL ILLUSIONを掲げ、KISS、Judas Priest、Europeのトリビュート出演者が参加する企画。公開前に通常の候補確認を行ってください。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+
+    // Codex manual research: verified domestic metal shows from ticket listings.
+    {
+        "id": "monster-of-fxxk-day1-2027-02-13-hiroshima",
+        "artists": [
+            "SNAGGLETOOTH",
+            "VOLKIN",
+            "KICK ASS",
+            "DrugMisQ",
+            "はらだまさみバンド",
+            "PUNISHER"
+        ],
+        "tourName": "Monster of FxxK “2DAYS” 凍てつく狂宴！冬夜のメタル咆哮！ DAY.1",
+        "date": "2027-02-13",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "広島Live space Reed",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4641320001-P0030001P021001",
+        "imageUrl": null,
+        "organizerName": "PUNISHER",
+        "organizerUrl": "https://ameblo.jp/gaqblog/entry-12985288214.html",
+        "officialUrl": "https://reed-music.jp/",
+        "sourceUrl": "https://eplus.jp/sf/detail/4641320001-P0030001P021001",
+        "sourceType": "ticket",
+        "sourceName": "eplus / event organizer announcement",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。eplusと主催者側の告知で2027-02-13、広島Live space Reed、17:00開場/17:30開演、出演6組を照合。公演名に「冬夜のメタル咆哮」と掲げ、SNAGGLETOOTH等のメタル系出演者を含む企画。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "monster-of-fxxk-day2-2027-02-14-hiroshima",
+        "artists": [
+            "eFReeT",
+            "ROSENKREUZ",
+            "motoki",
+            "悪徒ノ魔II凛",
+            "Fang & claw",
+            "PUNISHER"
+        ],
+        "tourName": "Monster of FxxK “2DAYS” 凍てつく狂宴！冬夜のメタル咆哮！ DAY.2",
+        "date": "2027-02-14",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "広島Live space Reed",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4641330001-P0030001P021001",
+        "imageUrl": null,
+        "organizerName": "PUNISHER",
+        "organizerUrl": "https://ameblo.jp/gaqblog/entry-12985288214.html",
+        "officialUrl": "https://reed-music.jp/",
+        "sourceUrl": "https://ameblo.jp/gaqblog/entry-12985288214.html",
+        "sourceType": "promoter",
+        "sourceName": "PUNISHER event announcement / eplus",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。イベント主催者側の告知と会場公式/eplus掲載で2027-02-14、広島Live space Reed、15:00開場/15:30開演、出演6組を確認。公演名に「冬夜のメタル咆哮」と掲げる2日目。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "the-legendary-knights-return-2027-01-17-ryogoku",
+        "artists": [
+            "SABBRABELLS",
+            "ELIZA",
+            "RE-ARISE"
+        ],
+        "tourName": "The Legendary “K”night’s Return",
+        "date": "2027-01-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "両国SUNRIZE",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4637400001-P0030001P021002",
+        "imageUrl": null,
+        "organizerName": "RE-ARISE",
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4637400001-P0030001P021002",
+        "sourceUrl": "https://eplus.jp/sf/detail/4637400001-P0030001P021002",
+        "sourceType": "ticket",
+        "sourceName": "eplus / ELIZA event time correction",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。eplus公演ページとELIZA公式スタッフ告知で2027-01-17、両国SUNRIZE、16:15開場/17:00開演、SABBRABELLS・ELIZA・RE-ARISE出演を確認。開場開演時刻は11/24の訂正告知に基づく。SABBRABELLS出演の国内メタル公演。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
 
 ];
