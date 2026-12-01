@@ -19344,4 +19344,144 @@ export const candidateEvents: CandidateEvent[] = [
         collectedAt: "2026-12-01",
         reviewedAt: null,
     },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-19-tokyo-daikanyama-unit",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-19",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "代官山UNIT",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
+        "sourceType": "manual",
+        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
+        "confidence": "medium",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-20-yokohama-7th-avenue",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-20",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "横浜7th AVENUE",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
+        "sourceType": "manual",
+        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
+        "confidence": "medium",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-21-osaka-shinsaibashi-drop",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-21",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋DROP",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
+        "sourceType": "manual",
+        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
+        "confidence": "medium",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-22-kyoto-muse",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-22",
+        "endDate": null,
+        "prefecture": "京都府",
+        "venue": "京都MUSE",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
+        "sourceType": "manual",
+        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
+        "confidence": "medium",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-23-tokyo-shinjuku-antiknock",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-23",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4643500001-P0030001P021001",
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
+        "sourceType": "manual",
+        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
+        "confidence": "medium",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
 ];
