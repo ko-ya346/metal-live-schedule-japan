@@ -21467,6 +21467,42 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "Codex手動調査。出演者のCONCERTO MOON公式告知とeplusで2027-05-22、神戸CHICKEN GEORGE、16:00開場/17:00開演、TRIBUTE DEEP PURPLE ’72とCHASE THE Rainbow出演を照合。70年代ハードロックを再現するトリビュート公演としてジャンルをHard Rockに設定。公開前に通常の候補確認を行ってください。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+
+    // Codex manual research: confirmed domestic extreme metal show.
+    {
+        "id": "mazzy-nokosare-zima-1-2027-06-06-shimokitazawa",
+        "artists": [
+            "HELLCHILD",
+            "CRY",
+            "HYDROPHOBIA",
+            "BASSAIUM"
+        ],
+        "tourName": "MAZZY PRESENTS 『NOKOSARE-ZIMA.1』",
+        "date": "2027-06-06",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "下北沢SHELTER",
+        "genres": [
+            "Death Metal",
+            "Hardcore",
+            "Grindcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4641980001-P0030001P021001",
+        "imageUrl": null,
+        "organizerName": "MAZZY",
+        "organizerUrl": "https://eplus.jp/sf/detail/4641980001-P0030001P021001",
+        "officialUrl": "https://eplus.jp/sf/detail/4641980001-P0030001P021001",
+        "sourceUrl": "https://eplus.jp/sf/detail/4641980001-P0030001P021001",
+        "sourceType": "ticket",
+        "sourceName": "eplus / MAZZY event announcement",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。eplusと主催者MAZZYの告知で2027-06-06、下北沢SHELTER、18:00開場/18:30開演、HELLCHILD・CRY・HYDROPHOBIA・BASSAIUM出演を照合。HELLCHILD、HYDROPHOBIAなど国内エクストリームメタル／ハードコアの企画。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
 
 ];
