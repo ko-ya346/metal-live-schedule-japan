@@ -21835,6 +21835,30 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "Lonesome_Blue公式公演ページ、渋谷CLUB QUATTRO公式、eplusで2027-01-16、会場、16:30開場/17:30開演、通常6,000円・特典8,000円、一般販売を確認。King Records公式紹介ではメタル/ハードロックを基調とするバンドと説明。公開・候補データに同一日・会場の公演なし。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+    {
+        "id": "asterism-no-soul-no-technique-2027-kyoto",
+        "artists": ["ASTERISM", "THE&", "からし"],
+        "tourName": "NO SOUL,NO TECHNIQUE.",
+        "date": "2027-01-21",
+        "endDate": null,
+        "prefecture": "京都府",
+        "venue": "京都MOJO",
+        "genres": ["Heavy Metal"],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/535853",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://asterism.asia/schedule/?m=1&y=2027",
+        "sourceUrl": "https://asterism.asia/schedule/?m=1&y=2027",
+        "sourceType": "band_official",
+        "sourceName": "ASTERISM Official Web Site",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "ASTERISM公式スケジュールで2027-01-21のNO SOUL,NO TECHNIQUE.出演を確認。公式告知と京都MOJO公演情報で京都MOJO、ASTERISM / THE& / (O.A) からし、18:30開場/19:00開演、前売4,500円・当日5,000円（別途ドリンク代）を確認。TIGET受付ページを登録。単日イベントで、同ツアーの他日程はなし。国内メタル公演候補。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
-
 ];
