@@ -19180,4 +19180,144 @@ export const candidateEvents: CandidateEvent[] = [
         collectedAt: "2026-12-01",
         reviewedAt: null,
     },
+    {
+        "id": "drain-japan-tour-2027-2027-03-10-shibuya-clubasia",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-10",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷clubasia",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-11-daikanyama-unit",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-11",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "代官山UNIT",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-12-americamura-drop",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-12",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "アメリカ村DROP",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-13-imaike-club3star",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-13",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "今池CLUB 3STAR",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-14-shinjuku-antiknock",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-14",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
 ];
