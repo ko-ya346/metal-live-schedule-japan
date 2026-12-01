@@ -19484,4 +19484,144 @@ export const candidateEvents: CandidateEvent[] = [
         "collectedAt": "2026-12-01",
         "reviewedAt": null
     },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-19-tokyo-shinjuku-nine-spices",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-19",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿NINE SPICES",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceType": "promoter",
+        "sourceName": "ICE GRILL$ Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-20-kanagawa-yokohama-bb-street",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-20",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "横浜B.B.STREET",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceType": "promoter",
+        "sourceName": "ICE GRILL$ Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-21-osaka-shinsaibashi-pangea",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-21",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋PANGEA",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceType": "promoter",
+        "sourceName": "ICE GRILL$ Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-22-aichi-nagoya-partyz",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-22",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋PARTY’z",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceType": "promoter",
+        "sourceName": "ICE GRILL$ Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-23-tokyo-shindaita-fever",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-23",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新代田FEVER",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "sourceType": "promoter",
+        "sourceName": "ICE GRILL$ Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
 ];
