@@ -21860,5 +21860,30 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "ASTERISM公式スケジュールで2027-01-21のNO SOUL,NO TECHNIQUE.出演を確認。公式告知と京都MOJO公演情報で京都MOJO、ASTERISM / THE& / (O.A) からし、18:30開場/19:00開演、前売4,500円・当日5,000円（別途ドリンク代）を確認。TIGET受付ページを登録。単日イベントで、同ツアーの他日程はなし。国内メタル公演候補。公開前に通常の候補確認を行ってください。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+    {
+        "id": "melt4-10th-anniversary-2027-04-08-tokyo",
+        "artists": ["MELT4"],
+        "tourName": "MELT4 結成10周年記念公演",
+        "date": "2027-04-08",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷CLUB QUATTRO",
+        "genres": ["Heavy Metal", "Hard Rock"],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4592740001",
+        "imageUrl": null,
+        "organizerName": "SMASH",
+        "organizerUrl": "https://www.smash-jpn.com/live/?id=4774",
+        "officialUrl": "https://melt4.com/",
+        "sourceUrl": "https://melt4.com/",
+        "sourceType": "band_official",
+        "sourceName": "MELT4 Official Site",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "MELT4公式サイトで結成10周年記念公演の2027-04-08・渋谷CLUB QUATTROを確認。主催SMASH公式公演ページおよびe+で18:15開場/19:00開演、一般前売6,000円、U25前売3,000円（別途ドリンク代）を照合。単独記念公演で、同ツアーの他日程はなし。国内ヘヴィメタルバンドの候補。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
 ];
