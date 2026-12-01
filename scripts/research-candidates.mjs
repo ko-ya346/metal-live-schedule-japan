@@ -426,6 +426,18 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
   }
 
   const eventContextText = eventContexts.join(" ");
+  const explicitNonHeavyGenres = new Set(["pop", "kpop", "jpop", "dancepop", "idol", "hiphop", "r&b", "edm"]);
+  const normalizedCandidateGenres = candidate.genres.map(normalizeForMatch);
+  const hasCandidateHeavyGenre = normalizedCandidateGenres.some((genre) =>
+    heavySignalKeywords.some((keyword) => genre.includes(normalizeForMatch(keyword))),
+  );
+  if (
+    normalizedCandidateGenres.some((genre) => explicitNonHeavyGenres.has(genre)) &&
+    !hasCandidateHeavyGenre
+  ) {
+    return "候補のジャンルがPop等の明示的な非ヘヴィ系";
+  }
+
   const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText);
   if (locationFailureReason) return locationFailureReason;
 

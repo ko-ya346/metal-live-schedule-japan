@@ -43,6 +43,12 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/explicit-pop-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>TEST POP ACT Official Live</title><h1>TEST POP ACT</h1><p>2099-01-02 Tokyo TEST POP HALL</p>");
+    return;
+  }
+
   if (request.url === "/ambiguous-japan-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>SEX MACHINEGUNS Official schedule</title><h1>SEX MACHINEGUNS</h1><p>2099-01-02 仙台 MACANA</p>");
@@ -85,15 +91,32 @@ const server = createServer(async (request, response) => {
         : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
           : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
             : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event"
-              : receivedRequest.body.model === "ambiguous-japan-model" ? "ambiguous-japan-event" : "official-event";
+              : receivedRequest.body.model === "ambiguous-japan-model" ? "ambiguous-japan-event"
+                : receivedRequest.body.model === "explicit-pop-model" ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "ambiguous-japan-model"
+    const candidate = receivedRequest.body.model === "explicit-pop-model"
+      ? {
+          id: "test-pop-act-2099",
+          artists: ["TEST POP ACT"],
+          tourName: "TEST POP ACT Official Live",
+          date: "2099-01-02",
+          prefecture: "東京都",
+          venue: "TEST POP HALL",
+          genres: ["Pop"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "band_official",
+          sourceName: "TEST POP ACT official",
+          confidence: "high",
+          reviewNotes: "Pop concert.",
+        }
+      : receivedRequest.body.model === "ambiguous-japan-model"
       ? {
           id: "sex-machineguns-sendai-2099",
           artists: ["SEX MACHINEGUNS"],
@@ -507,6 +530,26 @@ try {
   assert.doesNotMatch(malformedJsonReport, /LLM batch 1 failed/, "a successful retry clears the transient parse failure");
   assert.match(malformedJsonReport, /test-metal-2099-tokyo/, "successful retry and later batches contribute candidates");
   await writeFile(candidateFile, candidatesBeforeTimeout);
+
+  const explicitPopInput = path.join(temp, "explicit-pop-links.md");
+  await writeFile(explicitPopInput, "#### Official band page\n\n- TEST POP ACT Official Live\nhttp://127.0.0.1:" + port + "/explicit-pop-event\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + explicitPopInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "explicit-pop-model",
+      },
+    },
+  );
+  const explicitPopReport = await readFile(report, "utf8");
+  assert.match(explicitPopReport, /追加候補数: 0/, "explicit Pop genre candidates are discarded");
+  assert.match(explicitPopReport, /候補のジャンルがPop等の明示的な非ヘヴィ系/, "the report explains the scope rejection");
 
   const ambiguousJapanInput = path.join(temp, "ambiguous-japan-links.md");
   await writeFile(ambiguousJapanInput, "#### Venue schedule\n\n- SEX MACHINEGUNS Live 2099\nhttp://127.0.0.1:" + port + "/ambiguous-japan-event\n");
