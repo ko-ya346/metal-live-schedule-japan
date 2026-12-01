@@ -21885,5 +21885,30 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "MELT4公式サイトで結成10周年記念公演の2027-04-08・渋谷CLUB QUATTROを確認。主催SMASH公式公演ページおよびe+で18:15開場/19:00開演、一般前売6,000円、U25前売3,000円（別途ドリンク代）を照合。単独記念公演で、同ツアーの他日程はなし。国内ヘヴィメタルバンドの候補。公開前に通常の候補確認を行ってください。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+    {
+        "id": "kinzoku-yebis-ryoki-ranman-fest-vol9-2027-04-17",
+        "artists": ["金属恵比須", "G-2.0"],
+        "tourName": "金属恵比須ワンマン・ライヴ「猟奇爛漫FEST Vol.9」G-2.0初来襲!",
+        "date": "2027-04-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺SILVER ELEPHANT",
+        "genres": ["Progressive Metal", "Hard Rock"],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4642380001",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://yebis-jp.com/",
+        "sourceUrl": "https://eplus.jp/sf/detail/4642380001",
+        "sourceType": "ticket",
+        "sourceName": "e+",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "e+公演ページで2027-04-17、吉祥寺SILVER ELEPHANT、金属恵比須ワンマン公演とG-2.0出演、17:15開場/18:00開演を確認。金属恵比須公式プロフィールではプログレ/ハードロックの融合を説明。同名イベントの前回公演が公式サイトに掲載されているが、本開催の詳細はe+の販売情報を根拠に登録。単独公演で他日程なし。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
 ];
