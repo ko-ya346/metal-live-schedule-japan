@@ -21810,6 +21810,31 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "CITTA'WORKS公式公演ページでVOW WOW「THE 40 YEARS OF V CELEBRATION」の2027-05-01公演、日本武道館、16:00開場/17:00開演、全席指定13,000円を確認。名古屋・大阪・東京の東名阪3公演すべてを確認し、日程ごとに登録。チケットぴあ公式先行ページを設定。日本が世界に誇るハードロックバンドの公演。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+    {
+        "id": "lonesome-blue-into-the-blue-sky-2027-tokyo",
+        "artists": ["Lonesome_Blue"],
+        "tourName": "Lonesome_Blue ONEMAN LIVE 2027「Into the Blue Sky」",
+        "date": "2027-01-16",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SHIBUYA CLUB QUATTRO",
+        "genres": ["Hard Rock", "Heavy Metal"],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/3772960001-P0030032P021001",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lonesomeblue.jp/intothebluesky_live/",
+        "sourceUrl": "https://lonesomeblue.jp/intothebluesky_live/",
+        "sourceType": "band_official",
+        "sourceName": "Lonesome_Blue Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Lonesome_Blue公式公演ページ、渋谷CLUB QUATTRO公式、eplusで2027-01-16、会場、16:30開場/17:30開演、通常6,000円・特典8,000円、一般販売を確認。King Records公式紹介ではメタル/ハードロックを基調とするバンドと説明。公開・候補データに同一日・会場の公演なし。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
 
 ];
