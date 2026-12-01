@@ -21503,6 +21503,38 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "Codex手動調査。eplusと主催者MAZZYの告知で2027-06-06、下北沢SHELTER、18:00開場/18:30開演、HELLCHILD・CRY・HYDROPHOBIA・BASSAIUM出演を照合。HELLCHILD、HYDROPHOBIAなど国内エクストリームメタル／ハードコアの企画。公開前に通常の候補確認を行ってください。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+
+    // Codex manual research: confirmed domestic anniversary show.
+    {
+        "id": "blood-stain-child-25th-anniversary-origin-2027-07-17-tokyo",
+        "artists": [
+            "BLOOD STAIN CHILD"
+        ],
+        "tourName": "BLOOD STAIN CHILD 25TH ANNIVERSARY SHOW “ORIGIN”",
+        "date": "2027-07-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "clubasia",
+        "genres": [
+            "Melodic Death Metal",
+            "Trance Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/1115300001-P0030006P021001",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/1115300001-P0030006P021001",
+        "sourceUrl": "https://eplus.jp/sf/detail/1115300001-P0030006P021001",
+        "sourceType": "ticket",
+        "sourceName": "eplus / BLOOD STAIN CHILD Official announcement",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。BLOOD STAIN CHILD公式Xの25周年記念公演告知とeplusで2027-07-17、clubasia、16:15開場/17:00開演を確認。7月開催のため通常の3〜6か月収集範囲より先だが、バンドのデビュー25周年を記念する単独公演として個別に登録。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
 
 ];
