@@ -20528,4 +20528,607 @@ export const candidateEvents: CandidateEvent[] = [
         "collectedAt": "2026-12-02",
         "reviewedAt": null
     },
+
+    // Codex manual research: official Japanese domestic band tour announcements.
+    {
+        "id": "matenrou-opera-tour-2027-04-04",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-04",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SPACE ODD",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-09",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-09",
+        "endDate": null,
+        "prefecture": "埼玉県",
+        "venue": "HEAVEN'S ROCK さいたま新都心",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-18",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-18",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋ボトムライン",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-24",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-24",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "福岡DRUM Be-1",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-25",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-25",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "福岡DRUM Be-1",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-04",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-04",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "キネマ倶楽部",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-08",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-08",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌近松",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-09",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-09",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌近松",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-15",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-15",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "広島セカンド・クラッチ",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-16",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-16",
+        "endDate": null,
+        "prefecture": "兵庫県",
+        "venue": "神戸VARIT.",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-23",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-23",
+        "endDate": null,
+        "prefecture": "茨城県",
+        "venue": "水戸LIGHT HOUSE",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-30",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-30",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "柏PALOOZA",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-05",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-05",
+        "endDate": null,
+        "prefecture": "岩手県",
+        "venue": "盛岡CLUB CHANGE WAVE",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-06",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-06",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "仙台darwin",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-19",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-19",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "BananaHall",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-20",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-20",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "BananaHall",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/",
+        "sourceUrl": "https://www.matenrou-opera.net/",
+        "sourceType": "band_official",
+        "sourceName": "摩天楼オペラ Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。バンド公式サイトのTOUR2027告知で日付・会場を確認。公式掲載の全日程を確認し、4月3日のFC限定公演を除く一般向け16公演を追加。開場・開演時刻は公式一覧に記載がないため未設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-14",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-14",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "DRUM Be-1",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://dollsboxx.site/",
+        "sourceUrl": "https://dollsboxx.site/",
+        "sourceType": "band_official",
+        "sourceName": "DOLL$BOXX Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-14の会場・開場15:30・開演16:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-20",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-20",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "BIGCAT",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://dollsboxx.site/",
+        "sourceUrl": "https://dollsboxx.site/",
+        "sourceType": "band_official",
+        "sourceName": "DOLL$BOXX Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-20の会場・開場16:00・開演17:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-22",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-22",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "Electric Lady Land",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://dollsboxx.site/",
+        "sourceUrl": "https://dollsboxx.site/",
+        "sourceType": "band_official",
+        "sourceName": "DOLL$BOXX Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-22の会場・開場15:30・開演16:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-28",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-28",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "EX THEATER ROPPONGI",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://dollsboxx.site/",
+        "sourceUrl": "https://dollsboxx.site/",
+        "sourceType": "band_official",
+        "sourceName": "DOLL$BOXX Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-28の会場・開場16:00・開演17:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+
 ];
