@@ -21131,4 +21131,75 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewedAt": null
     },
 
+
+    // Codex manual research: official Okayama hard rock party listings.
+    {
+        "id": "kingdom-new-year-hard-rock-party-2027-day1-okayama",
+        "artists": [
+            "紫の虹",
+            "DAYONE",
+            "Mockery Crew",
+            "Are you canzy?617"
+        ],
+        "tourName": "KINGDOM NEW YEAR HARD ROCK PARTY 2027 Day1 CEO HIRAI Birthday celebration live",
+        "date": "2027-01-10",
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "ticketUrl": "https://eplus.jp/sf/detail/4608130001-P0030001",
+        "endDate": null,
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "imageUrl": null,
+        "organizerName": "CRAZYMAMA KINGDOM / Banquet Union",
+        "organizerUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "officialUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "sourceUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "sourceType": "venue",
+        "sourceName": "CRAZYMAMA KINGDOM Official Schedule / eplus",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールとeplusで2027-01-10、岡山CRAZYMAMA KINGDOM、16:30開場/17:00開演、出演者4組を確認。出演者にトリビュートバンドを含むハードロック企画。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "kingdom-new-year-hard-rock-party-2027-day2-okayama",
+        "artists": [
+            "大山まき",
+            "久保田陽子",
+            "Kanちゃん",
+            "渋谷有希子",
+            "Rie a.k.a.Suzaku",
+            "独楽樹ハル",
+            "小川友希",
+            "欧州 (tb-Europe)"
+        ],
+        "tourName": "KINGDOM NEW YEAR HARD ROCK PARTY 2027 Day2 CEO HIRAI Birthday celebration live",
+        "date": "2027-01-16",
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "ticketUrl": "https://eplus.jp/sf/detail/4608190001-P0030001",
+        "endDate": null,
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "imageUrl": null,
+        "organizerName": "CRAZYMAMA KINGDOM / Banquet Union",
+        "organizerUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "officialUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "sourceUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "sourceType": "venue",
+        "sourceName": "CRAZYMAMA KINGDOM Official Schedule / eplus",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールとeplusで2027-01-16、岡山CRAZYMAMA KINGDOM、16:00開場/17:00開演、出演者8組を確認。ハードロック系ボーカリスト・バンドを中心とする企画。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+
 ];
