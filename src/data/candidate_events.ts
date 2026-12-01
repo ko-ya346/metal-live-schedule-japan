@@ -20322,4 +20322,210 @@ export const candidateEvents: CandidateEvent[] = [
         "collectedAt": "2026-12-02",
         "reviewedAt": null
     },
+
+    {
+        "id": "sleep-theory-asia-tour-2027-japan-tokyo",
+        "artists": [
+            "SLEEP THEORY"
+        ],
+        "tourName": "SLEEP THEORY ASIA TOUR 2027 JAPAN",
+        "date": "2027-02-24",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "Spotify O-EAST",
+        "genres": [
+            "Alternative Metal",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sleeptheory/",
+        "organizerName": "CREATIVEMAN PRODUCTIONS",
+        "organizerUrl": "https://www.creativeman.co.jp/",
+        "officialUrl": "https://www.creativeman.co.jp/event/sleep-theory_2027/",
+        "sourceUrl": "https://www.creativeman.co.jp/event/sleep-theory_2027/",
+        "sourceType": "promoter",
+        "sourceName": "CREATIVEMAN PRODUCTIONS / eplus",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。CREATIVEMAN公式ページとeplusで2027-02-24東京Spotify O-EAST、18:00開場/19:00開演を照合。主催者ページ掲載の日本公演全日程を確認し、掲載は東京1公演。モダンなヘヴィネスを持つ米国バンドの初来日公演。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "kks-priest-japan-tour-2027-tokyo-roppongi-ex-theater-2027-05-15",
+        "artists": [
+            "KK's Priest",
+            "TAILGUNNER"
+        ],
+        "tourName": "KK's Priest JAPAN TOUR 2027",
+        "date": "2027-05-15",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "EX THEATER ROPPONGI",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://w.pia.jp/t/kks-priest/",
+        "organizerName": "東京音協 / FULL METAL JAPAN",
+        "organizerUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "officialUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "sourceUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "sourceType": "promoter",
+        "sourceName": "東京音協 official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-15、EX THEATER ROPPONGI、KK's PriestとゲストTAILGUNNERを確認。開演は18:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "kks-priest-japan-tour-2027-tokyo-roppongi-ex-theater-2027-05-16",
+        "artists": [
+            "KK's Priest",
+            "TAILGUNNER"
+        ],
+        "tourName": "KK's Priest JAPAN TOUR 2027",
+        "date": "2027-05-16",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "EX THEATER ROPPONGI",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://w.pia.jp/t/kks-priest/",
+        "organizerName": "東京音協 / FULL METAL JAPAN",
+        "organizerUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "officialUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "sourceUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "sourceType": "promoter",
+        "sourceName": "東京音協 official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-16、EX THEATER ROPPONGI、KK's PriestとゲストTAILGUNNERを確認。開演は17:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "kks-priest-japan-tour-2027-osaka-zepp-namba-2027-05-18",
+        "artists": [
+            "KK's Priest",
+            "TAILGUNNER"
+        ],
+        "tourName": "KK's Priest JAPAN TOUR 2027",
+        "date": "2027-05-18",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "Zepp Namba",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://w.pia.jp/t/kks-priest/",
+        "organizerName": "東京音協 / FULL METAL JAPAN",
+        "organizerUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "officialUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "sourceUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "sourceType": "promoter",
+        "sourceName": "東京音協 official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-18、Zepp Namba、KK's PriestとゲストTAILGUNNERを確認。開演は19:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+
+    {
+        "id": "black-label-society-zakk-sabbath-japan-2027-2027-05-17-tokyo-sgc-hall-ariake",
+        "artists": [
+            "BLACK LABEL SOCIETY",
+            "ZAKK SABBATH"
+        ],
+        "tourName": "BLACK LABEL SOCIETY / ZAKK SABBATH Japan 2027",
+        "date": "2027-05-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SGCホール有明",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.udo.jp/shows/BLSZS27",
+        "organizerName": "ウドー音楽事務所",
+        "organizerUrl": "https://www.udo.jp/",
+        "officialUrl": "https://www.udo.jp/shows/BLSZS27",
+        "sourceUrl": "https://www.udo.jp/shows/BLSZS27",
+        "sourceType": "promoter",
+        "sourceName": "ウドー音楽事務所 official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。ウドー音楽事務所公式ページでBLACK LABEL SOCIETY / ZAKK SABBATHの2027-05-17公演、SGCホール有明、18:00開場/19:00開演を確認。東京・大阪の全日程を照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "black-label-society-zakk-sabbath-japan-2027-2027-05-18-osaka-festival-hall",
+        "artists": [
+            "BLACK LABEL SOCIETY",
+            "ZAKK SABBATH"
+        ],
+        "tourName": "BLACK LABEL SOCIETY / ZAKK SABBATH Japan 2027",
+        "date": "2027-05-18",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "フェスティバルホール",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.udo.jp/shows/BLSZS27",
+        "organizerName": "ウドー音楽事務所",
+        "organizerUrl": "https://www.udo.jp/",
+        "officialUrl": "https://www.udo.jp/shows/BLSZS27",
+        "sourceUrl": "https://www.udo.jp/shows/BLSZS27",
+        "sourceType": "promoter",
+        "sourceName": "ウドー音楽事務所 official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。ウドー音楽事務所公式ページでBLACK LABEL SOCIETY / ZAKK SABBATHの2027-05-18公演、フェスティバルホール、18:00開場/19:00開演を確認。東京・大阪の全日程を照合済み。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+
+    {
+        "id": "periphery-a-pale-white-dot-asia-tour-2027-tokyo-stellar-ball",
+        "artists": [
+            "PERIPHERY"
+        ],
+        "tourName": "A Pale White Dot Asia Tour 2027",
+        "date": "2027-04-07",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "品川ステラボール",
+        "genres": [
+            "Metalcore",
+            "Progressive Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.evp.jp/project/periphery27/",
+        "organizerName": "Evoken de Valhall Production / EVP4U",
+        "organizerUrl": "https://www.evp.jp/",
+        "officialUrl": "https://www.evp.jp/project/periphery27/",
+        "sourceUrl": "https://www.evp.jp/project/periphery27/",
+        "sourceType": "promoter",
+        "sourceName": "EVP4U / Evoken de Valhall Production official project",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元Evoken de Valhall Production / EVP4Uの公式プロジェクトで2027-04-07東京・品川ステラボール公演を確認。主催者の後日更新（2026-10-19告知）では17:30開場/18:30開演とありますが、初期のメーカー情報掲載には17:00開場/18:00開演と異なる時刻が残っています。日付・会場は一致。候補レビュー時に時刻を再確認してください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
 ];
