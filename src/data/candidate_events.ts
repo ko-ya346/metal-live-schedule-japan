@@ -19624,4 +19624,88 @@ export const candidateEvents: CandidateEvent[] = [
         "collectedAt": "2026-12-01",
         "reviewedAt": null
     },
+    {
+        "id": "headbussa-retribute-tour-2027-2027-01-22-osaka-shinsaibashi-hokage",
+        "artists": [
+            "HEADBUSSA"
+        ],
+        "tourName": "RETRIBUTE TOUR 2027 - HEADBUSSA Live in Japan",
+        "date": "2027-01-22",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋HOKAGE",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "organizerName": "RETRIBUTION NETWORK / RETRIBUTE RECORDS",
+        "organizerUrl": "https://retribution.ocnk.net/",
+        "officialUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "sourceUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "sourceType": "promoter",
+        "sourceName": "RETRIBUTION NETWORK Official Ticket Page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "headbussa-retribute-tour-2027-2027-01-23-nagoya-kamimaezu-club-zion",
+        "artists": [
+            "HEADBUSSA"
+        ],
+        "tourName": "RETRIBUTE TOUR 2027 - HEADBUSSA Live in Japan",
+        "date": "2027-01-23",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "上前津CLUB ZION",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "organizerName": "RETRIBUTION NETWORK / RETRIBUTE RECORDS",
+        "organizerUrl": "https://retribution.ocnk.net/",
+        "officialUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "sourceUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "sourceType": "promoter",
+        "sourceName": "RETRIBUTION NETWORK Official Ticket Page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
+    {
+        "id": "headbussa-retribute-tour-2027-2027-01-24-tokyo-nakano-moonstep",
+        "artists": [
+            "HEADBUSSA"
+        ],
+        "tourName": "RETRIBUTE TOUR 2027 - HEADBUSSA Live in Japan",
+        "date": "2027-01-24",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "中野MOONSTEP",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "organizerName": "RETRIBUTION NETWORK / RETRIBUTE RECORDS",
+        "organizerUrl": "https://retribution.ocnk.net/",
+        "officialUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "sourceUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "sourceType": "promoter",
+        "sourceName": "RETRIBUTION NETWORK Official Ticket Page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。",
+        "collectedAt": "2026-12-01",
+        "reviewedAt": null
+    },
 ];
