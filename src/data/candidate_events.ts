@@ -18603,4 +18603,45 @@ export const candidateEvents: CandidateEvent[] = [
         reviewedAt: "2026-11-30",
     },
 
+
+    {
+        id: "bruno-mars-the-romantic-tour-in-japan-2027",
+        artists: [
+            "Bruno Mars",
+        ],
+        tourName: "The Romantic Tour in Japan",
+        date: "2027-01-04",
+        endDate: null,
+        prefecture: "愛知県",
+        venue: "バンテリンドーム ナゴヤ",
+        genres: [
+            "ジャンル未確認",
+        ],
+        isInternational: true,
+        ticketUrl: null,
+        ticketLinks: [
+                        {
+                provider: "other",
+                url: "https://www.livenationhip.co.jp/all-events/bruno-mars-tickets-ae147754",
+                affiliateUrl: null,
+                saleStartsAt: null,
+                saleStatus: "unknown",
+                saleEndsAt: null,
+                priority: 1,
+            },
+        ],
+        imageUrl: "https://networksites.livenationinternational.com/networksites/txbbekpu/bmbanner1.jpg",
+        organizerName: null,
+        organizerUrl: null,
+        officialUrl: null,
+        sourceUrl: "https://www.livenationhip.co.jp/all-events/bruno-mars-tickets-ae147754",
+        sourceType: "promoter",
+        sourceName: "LIVE NATION H.I.P. tour schedule（国内広域確認）",
+        confidence: "low",
+        eventStatus: "scheduled",
+        reviewStatus: "review_needed",
+        reviewNotes: "Codex確認要（日本国内公演か）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない。公式ページで開催地を確認してください。 アーティストが金属/ヘヴィ音楽に該当しない可能性がある",
+        collectedAt: "2026-12-01",
+        reviewedAt: null,
+    },
 ];
