@@ -21399,6 +21399,74 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "Codex手動調査。eplus公演ページとELIZA公式スタッフ告知で2027-01-17、両国SUNRIZE、16:15開場/17:00開演、SABBRABELLS・ELIZA・RE-ARISE出演を確認。開場開演時刻は11/24の訂正告知に基づく。SABBRABELLS出演の国内メタル公演。公開前に通常の候補確認を行ってください。",
         "collectedAt": "2026-12-02",
         "reviewedAt": null
+    },
+
+    // Codex manual research: verified additional domestic metal and hard rock shows.
+    {
+        "id": "alive-in-earthdom-2027-03-06-tokyo",
+        "artists": [
+            "ABIGAIL",
+            "DRACONIS INFERNUM (from Malaysia)",
+            "BARBATOS",
+            "POISONED BLOOD",
+            "ASBESTOS",
+            "ORGASM 666"
+        ],
+        "tourName": "ALIVE in....EARTHDOM 2027",
+        "date": "2027-03-06",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新大久保EARTHDOM",
+        "genres": [
+            "Heavy Metal",
+            "Black Metal",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4622340001-P0030001P021001",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4622340001-P0030001P021001",
+        "sourceUrl": "https://eplus.jp/sf/detail/4622340001-P0030001P021001",
+        "sourceType": "ticket",
+        "sourceName": "eplus",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。eplus公演ページで2027-03-06、新大久保EARTHDOM、17:00開場/17:30開演、出演バンド6組を確認。ABIGAIL、BARBATOS等の国内ブラック/エクストリームメタル勢を含む企画で、DRACONIS INFERNUMはMalaysiaと明記されているため確認用に出自も注記。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "battle-deep-purple-rainbow-2027-05-22-kobe",
+        "artists": [
+            "TRIBUTE DEEP PURPLE ’72",
+            "CHASE THE Rainbow"
+        ],
+        "tourName": "Battle of DEEP PURPLE’72 & RAINBOW’76",
+        "date": "2027-05-22",
+        "endDate": null,
+        "prefecture": "兵庫県",
+        "venue": "神戸 CHICKEN GEORGE",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4592300001-P0030001P021001",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://concerto-moon.com/2026/10/01/%E5%B3%B6-%E7%B4%80%E5%8F%B2%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E5%87%BA%E6%BC%94%E6%83%85%E5%A0%B1%E3%80%9027-5-22-battle-of-deep-purple72-rainbow76/",
+        "sourceUrl": "https://concerto-moon.com/2026/10/01/%E5%B3%B6-%E7%B4%80%E5%8F%B2%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E5%87%BA%E6%BC%94%E6%83%85%E5%A0%B1%E3%80%9027-5-22-battle-of-deep-purple72-rainbow76/",
+        "sourceType": "band_official",
+        "sourceName": "Norifumi Shima / CONCERTO MOON Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。出演者のCONCERTO MOON公式告知とeplusで2027-05-22、神戸CHICKEN GEORGE、16:00開場/17:00開演、TRIBUTE DEEP PURPLE ’72とCHASE THE Rainbow出演を照合。70年代ハードロックを再現するトリビュート公演としてジャンルをHard Rockに設定。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
     }
 
 ];
