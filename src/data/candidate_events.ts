@@ -21202,4 +21202,102 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewedAt": null
     },
 
+
+    // Codex manual research: verified Japan metal and hard rock shows.
+    {
+        "id": "earthshaker-extra-valentines-show-2027-02-14-urawa",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "『浦和天臨〜愛をこめて永遠の絆を刻む熱き一撃を〜』－EXTRA Valentine’s SHOW－",
+        "date": "2027-02-14",
+        "endDate": null,
+        "prefecture": "埼玉県",
+        "venue": "浦和ナルシス",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4640390001-P0030001",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1229",
+        "sourceUrl": "https://earthshaker.jp/?p=1229",
+        "sourceType": "band_official",
+        "sourceName": "EARTHSHAKER Official / eplus",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。EARTHSHAKER公式の追加公演告知とeplusで2027-02-14、浦和ナルシス、15:30開場/16:00開演、出演EARTHSHAKERを照合。26-27ツアーの追加公演。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "okayama-kingdom-metal-battle-zone-2027-03-13",
+        "artists": [
+            "YAVA HALEN (tb VAN HALEN)",
+            "OZZIKI Osbourne (tb Ozzy Osbourne)",
+            "LOVEHUNTER (tb Whitesnake)",
+            "OKAYAMA RISING FORCE (tb Rising Force)"
+        ],
+        "tourName": "OKAYAMA CRAZY MAMA KINGDOM 20th Anniversary Metal Battle Zone 2027",
+        "date": "2027-03-13",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": "CRAZYMAMA KINGDOM / Banquet Union",
+        "organizerUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-03-01",
+        "officialUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-03-01",
+        "sourceUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-03-01",
+        "sourceType": "venue",
+        "sourceName": "CRAZYMAMA KINGDOM Official Schedule",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールで2027-03-13、岡山CRAZYMAMA KINGDOM、16:30開場/17:00開演、出演4組、チケット発売中を確認。Van Halen、Ozzy Osbourne、Whitesnake、Rising Forceのトリビュート出演者によるメタル/ハードロック企画。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    },
+    {
+        "id": "metal-illusion-kingdom-20th-show-vol2-2027-04-10",
+        "artists": [
+            "THE WORLD KISS (tb-KISS)",
+            "UudasPriest (tb-Judas Priest)",
+            "欧州 (tb-Europe)"
+        ],
+        "tourName": "METAL ILLUSION CEO HIRAI Presents KINGDOM 20th Anniversary SHOW Vol.2",
+        "date": "2027-04-10",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4622760001-P0030001P021001",
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4622760001-P0030001P021001",
+        "sourceUrl": "https://eplus.jp/sf/detail/4622760001-P0030001P021001",
+        "sourceType": "ticket",
+        "sourceName": "eplus",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "Codex手動調査。eplus公演ページで2027-04-10、岡山CRAZYMAMA KINGDOM、17:00開場/17:30開演、出演3組を確認。イベント名にMETAL ILLUSIONを掲げ、KISS、Judas Priest、Europeのトリビュート出演者が参加する企画。公開前に通常の候補確認を行ってください。",
+        "collectedAt": "2026-12-02",
+        "reviewedAt": null
+    }
+
 ];
