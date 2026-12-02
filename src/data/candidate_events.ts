@@ -21856,10 +21856,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ASTERISM Official Web Site",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "ASTERISM公式スケジュールで2027-01-21のNO SOUL,NO TECHNIQUE.出演を確認。公式告知と京都MOJO公演情報で京都MOJO、ASTERISM / THE& / (O.A) からし、18:30開場/19:00開演、前売4,500円・当日5,000円（別途ドリンク代）を確認。TIGET受付ページを登録。単日イベントで、同ツアーの他日程はなし。国内メタル公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "ASTERISM公式スケジュールで2027-01-21のNO SOUL,NO TECHNIQUE.出演を確認。公式告知と京都MOJO公演情報で京都MOJO、ASTERISM / THE& / (O.A) からし、18:30開場/19:00開演、前売4,500円・当日5,000円（別途ドリンク代）を確認。TIGET受付ページを登録。単日イベントで、同ツアーの他日程はなし。国内メタル公演候補。Codexが公式/販売情報と既存データを再確認し、2026-12-02に公開候補として承認。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-02"
     },
     {
         "id": "melt4-10th-anniversary-2027-04-08-tokyo",
@@ -21881,10 +21881,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "MELT4 Official Site",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "MELT4公式サイトで結成10周年記念公演の2027-04-08・渋谷CLUB QUATTROを確認。主催SMASH公式公演ページおよびe+で18:15開場/19:00開演、一般前売6,000円、U25前売3,000円（別途ドリンク代）を照合。単独記念公演で、同ツアーの他日程はなし。国内ヘヴィメタルバンドの候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "MELT4公式サイトで結成10周年記念公演の2027-04-08・渋谷CLUB QUATTROを確認。主催SMASH公式公演ページおよびe+で18:15開場/19:00開演、一般前売6,000円、U25前売3,000円（別途ドリンク代）を照合。単独記念公演で、同ツアーの他日程はなし。国内ヘヴィメタルバンドの候補。Codexが公式/販売情報と既存データを再確認し、2026-12-02に公開候補として承認。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-02"
     },
     {
         "id": "kinzoku-yebis-ryoki-ranman-fest-vol9-2027-04-17",
@@ -21906,9 +21906,9 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "e+",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "e+公演ページで2027-04-17、吉祥寺SILVER ELEPHANT、金属恵比須ワンマン公演とG-2.0出演、17:15開場/18:00開演を確認。金属恵比須公式プロフィールではプログレ/ハードロックの融合を説明。同名イベントの前回公演が公式サイトに掲載されているが、本開催の詳細はe+の販売情報を根拠に登録。単独公演で他日程なし。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "e+公演ページで2027-04-17、吉祥寺SILVER ELEPHANT、金属恵比須ワンマン公演とG-2.0出演、17:15開場/18:00開演を確認。金属恵比須公式プロフィールではプログレ/ハードロックの融合を説明。同名イベントの前回公演が公式サイトに掲載されているが、本開催の詳細はe+の販売情報を根拠に登録。単独公演で他日程なし。Codexが公式/販売情報と既存データを再確認し、2026-12-02に公開候補として承認。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-02"
     }
 ];
