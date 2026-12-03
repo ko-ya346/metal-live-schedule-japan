@@ -12179,6 +12179,146 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-02",
         updatedAt: "2026-12-02",
     },
+    {
+        "id": "acme-10th-anniversary-2027-01-31-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-01-31",
+        "prefecture": "東京都",
+        "venue": "西荻窪 BETTYROOM",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "updatedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-02-11-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-02-11",
+        "prefecture": "東京都",
+        "venue": "渋谷 GARRET udagawa",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "updatedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-03-27-埼玉県",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-03-27",
+        "prefecture": "埼玉県",
+        "venue": "ヘブンズロックさいたま新都心VJ-3",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "updatedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-04-10-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-04-10",
+        "prefecture": "東京都",
+        "venue": "下北沢 LIVE HOLIC",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "updatedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-04-24-愛知県",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-04-24",
+        "prefecture": "愛知県",
+        "venue": "名古屋 ell SIZE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "updatedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-04-25-大阪府",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-04-25",
+        "prefecture": "大阪府",
+        "venue": "大阪心斎橋 CLAPPER",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "updatedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-05-05-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-05-05",
+        "prefecture": "東京都",
+        "venue": "渋谷 CYCLONE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "updatedAt": "2026-12-03"
+    }
 ];
 
 export const publishedEvents = realEvents;

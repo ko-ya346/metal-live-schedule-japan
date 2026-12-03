@@ -21910,5 +21910,208 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "e+公演ページで2027-04-17、吉祥寺SILVER ELEPHANT、金属恵比須ワンマン公演とG-2.0出演、17:15開場/18:00開演を確認。金属恵比須公式プロフィールではプログレ/ハードロックの融合を説明。同名イベントの前回公演が公式サイトに掲載されているが、本開催の詳細はe+の販売情報を根拠に登録。単独公演で他日程なし。Codexが公式/販売情報と既存データを再確認し、2026-12-02に公開候補として承認。",
         "collectedAt": "2026-12-02",
         "reviewedAt": "2026-12-02"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-01-31-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-01-31",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "西荻窪 BETTYROOM",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "sourceUrl": "https://acme-official.com/news/6302/",
+        "sourceType": "band_official",
+        "sourceName": "ACME Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "ACME公式ツアー告知で開催日・会場・開場/開演を確認。公式告知の全7公演を日付ごとに登録。チケット販売詳細は未発表。ジャンルはACME公式の2026年シングル案内でメタルコアのサウンドと説明されていることを確認。2026-12-03に再確認し公開データへ追加。",
+        "collectedAt": "2026-12-03",
+        "reviewedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-02-11-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-02-11",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷 GARRET udagawa",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "sourceUrl": "https://acme-official.com/news/6302/",
+        "sourceType": "band_official",
+        "sourceName": "ACME Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "ACME公式ツアー告知で開催日・会場・開場/開演を確認。公式告知の全7公演を日付ごとに登録。チケット販売詳細は未発表。ジャンルはACME公式の2026年シングル案内でメタルコアのサウンドと説明されていることを確認。2026-12-03に再確認し公開データへ追加。",
+        "collectedAt": "2026-12-03",
+        "reviewedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-03-27-埼玉県",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-03-27",
+        "endDate": null,
+        "prefecture": "埼玉県",
+        "venue": "ヘブンズロックさいたま新都心VJ-3",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "sourceUrl": "https://acme-official.com/news/6302/",
+        "sourceType": "band_official",
+        "sourceName": "ACME Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "ACME公式ツアー告知で開催日・会場・開場/開演を確認。公式告知の全7公演を日付ごとに登録。チケット販売詳細は未発表。ジャンルはACME公式の2026年シングル案内でメタルコアのサウンドと説明されていることを確認。2026-12-03に再確認し公開データへ追加。",
+        "collectedAt": "2026-12-03",
+        "reviewedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-04-10-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-04-10",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "下北沢 LIVE HOLIC",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "sourceUrl": "https://acme-official.com/news/6302/",
+        "sourceType": "band_official",
+        "sourceName": "ACME Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "ACME公式ツアー告知で開催日・会場・開場/開演を確認。公式告知の全7公演を日付ごとに登録。チケット販売詳細は未発表。ジャンルはACME公式の2026年シングル案内でメタルコアのサウンドと説明されていることを確認。2026-12-03に再確認し公開データへ追加。",
+        "collectedAt": "2026-12-03",
+        "reviewedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-04-24-愛知県",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-04-24",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋 ell SIZE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "sourceUrl": "https://acme-official.com/news/6302/",
+        "sourceType": "band_official",
+        "sourceName": "ACME Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "ACME公式ツアー告知で開催日・会場・開場/開演を確認。公式告知の全7公演を日付ごとに登録。チケット販売詳細は未発表。ジャンルはACME公式の2026年シングル案内でメタルコアのサウンドと説明されていることを確認。2026-12-03に再確認し公開データへ追加。",
+        "collectedAt": "2026-12-03",
+        "reviewedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-04-25-大阪府",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-04-25",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "大阪心斎橋 CLAPPER",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "sourceUrl": "https://acme-official.com/news/6302/",
+        "sourceType": "band_official",
+        "sourceName": "ACME Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "ACME公式ツアー告知で開催日・会場・開場/開演を確認。公式告知の全7公演を日付ごとに登録。チケット販売詳細は未発表。ジャンルはACME公式の2026年シングル案内でメタルコアのサウンドと説明されていることを確認。2026-12-03に再確認し公開データへ追加。",
+        "collectedAt": "2026-12-03",
+        "reviewedAt": "2026-12-03"
+    },
+    {
+        "id": "acme-10th-anniversary-2027-05-05-東京都",
+        "artists": [
+            "ACME"
+        ],
+        "tourName": "ACME 10th Anniversary OneMan Live Tour 2027 -I’ll be your super hero-",
+        "date": "2027-05-05",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷 CYCLONE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://acme-official.com/news/6302/",
+        "sourceUrl": "https://acme-official.com/news/6302/",
+        "sourceType": "band_official",
+        "sourceName": "ACME Official Website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "ACME公式ツアー告知で開催日・会場・開場/開演を確認。公式告知の全7公演を日付ごとに登録。チケット販売詳細は未発表。ジャンルはACME公式の2026年シングル案内でメタルコアのサウンドと説明されていることを確認。2026-12-03に再確認し公開データへ追加。",
+        "collectedAt": "2026-12-03",
+        "reviewedAt": "2026-12-03"
     }
 ];
