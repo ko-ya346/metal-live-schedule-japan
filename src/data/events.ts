@@ -13318,6 +13318,112 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-12-02",
         "publishedAt": "2026-12-05",
         "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "dexcore-beyond-the-storm-tour-extra-show-osaka-2026",
+        "artists": [
+            "DEXCORE"
+        ],
+        "tourName": "Beyond the storm TOUR",
+        "date": "2026-12-21",
+        "prefecture": "大阪府",
+        "venue": "ODYSSEY",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/dexcore/",
+        "officialUrl": "https://dexcore.jp/schedule_oneman/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-15",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "dexcore-beyond-the-storm-tour-extra-show-nagoya-2026",
+        "artists": [
+            "DEXCORE"
+        ],
+        "tourName": "Beyond the storm TOUR",
+        "date": "2026-12-22",
+        "prefecture": "愛知県",
+        "venue": "ell.FITS ALL",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/dexcore/",
+        "officialUrl": "https://dexcore.jp/schedule_oneman/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-15",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "dexcore-2027-01-11-nagoya",
+        "artists": [
+            "DEVILOOF",
+            "DEXCORE",
+            "JILUKA"
+        ],
+        "tourName": "D×D×J 2027",
+        "date": "2027-01-11",
+        "prefecture": "愛知県",
+        "venue": "名古屋CLUB QUATTRO",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/ddj2027/",
+        "officialUrl": "https://dexcore.jp/schedule_event/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-20",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "dexcore-2027-01-17-osaka",
+        "artists": [
+            "DEVILOOF",
+            "DEXCORE",
+            "JILUKA"
+        ],
+        "tourName": "D×D×J 2027",
+        "date": "2027-01-17",
+        "prefecture": "大阪府",
+        "venue": "梅田CLUB QUATTRO",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/ddj2027/",
+        "officialUrl": "https://dexcore.jp/schedule_event/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-20",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "dexcore-2027-01-29-tokyo",
+        "artists": [
+            "DEVILOOF",
+            "DEXCORE",
+            "JILUKA"
+        ],
+        "tourName": "D×D×J 2027",
+        "date": "2027-01-29",
+        "prefecture": "東京都",
+        "venue": "渋谷CLUB QUATTRO",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/ddj2027/",
+        "officialUrl": "https://dexcore.jp/schedule_event/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-20",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
     }
 ];
 
