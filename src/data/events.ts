@@ -13033,6 +13033,291 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-12-04",
         "publishedAt": "2026-12-04",
         "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "earthshaker-2026-12-06-electric-lady-land",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "EARTHSHAKER TOUR PASSION 26-27",
+        "date": "2026-12-06",
+        "prefecture": "愛知県",
+        "venue": "Electric Lady Land",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "earthshaker-2026-12-12-zepp-sapporo",
+        "artists": [
+            "EARTHSHAKER",
+            "SABER TIGER",
+            "Carmen Maki & ELECTRIC MOTH",
+            "Punish",
+            "TEARS OF TRAGEDY"
+        ],
+        "tourName": "HAMMER BALL 2026",
+        "date": "2026-12-12",
+        "prefecture": "北海道",
+        "venue": "Zepp Sapporo",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "earthshaker-2026-12-13-crazy-monkey",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "PASSION 26-27 Special Edition",
+        "date": "2026-12-13",
+        "prefecture": "北海道",
+        "venue": "Crazy Monkey",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "earthshaker-2026-12-26-crazymama-kingdom",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "EARTHSHAKER TOUR PASSION 26-27",
+        "date": "2026-12-26",
+        "prefecture": "岡山県",
+        "venue": "CRAZYMAMA KINGDOM",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "earthshaker-2026-12-27-live-vanquish",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "EARTHSHAKER TOUR PASSION 26-27",
+        "date": "2026-12-27",
+        "prefecture": "広島県",
+        "venue": "LIVE VANQUISH",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "earthshaker-2027-01-09-浅草花劇場",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "EARTHSHAKER TOUR PASSION 26-27",
+        "date": "2027-01-09",
+        "prefecture": "東京都",
+        "venue": "浅草花劇場",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "earthshaker-2027-01-11-梅田banana-hall",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "EARTHSHAKER TOUR PASSION 26-27",
+        "date": "2027-01-11",
+        "prefecture": "大阪府",
+        "venue": "梅田BANANA HALL",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://earthshaker.jp/?p=1171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "graupel-exhale-release-tour-2027-01-09",
+        "artists": [
+            "Graupel"
+        ],
+        "tourName": "Graupel EXHALE RELEASE TOUR 2027",
+        "date": "2027-01-09",
+        "prefecture": "兵庫県",
+        "venue": "神戸 太陽と虎",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4571850001-P0030002P021001?P1=0175",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "graupel-exhale-release-tour-2027-01-10",
+        "artists": [
+            "Graupel"
+        ],
+        "tourName": "Graupel EXHALE RELEASE TOUR 2027",
+        "date": "2027-01-10",
+        "prefecture": "福岡県",
+        "venue": "LIVE HOUSE Queblick",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4571850001-P0030003P021001?P1=0175",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "graupel-exhale-release-tour-2027-01-17",
+        "artists": [
+            "Graupel"
+        ],
+        "tourName": "Graupel EXHALE RELEASE TOUR 2027",
+        "date": "2027-01-17",
+        "prefecture": "宮城県",
+        "venue": "仙台ROCKATERIA",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4571850001-P0030004P021001?P1=0175",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "graupel-exhale-release-tour-2027-01-30",
+        "artists": [
+            "Graupel"
+        ],
+        "tourName": "Graupel EXHALE RELEASE TOUR 2027",
+        "date": "2027-01-30",
+        "prefecture": "愛知県",
+        "venue": "RAD NINE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4571850001-P0030005P021001?P1=0175",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "graupel-exhale-release-tour-2027-01-31",
+        "artists": [
+            "Graupel"
+        ],
+        "tourName": "Graupel EXHALE RELEASE TOUR 2027",
+        "date": "2027-01-31",
+        "prefecture": "大阪府",
+        "venue": "Yogibo HOLY MOUNTAIN",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4571850001-P0030006P021001?P1=0175",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "graupel-exhale-release-tour-2027-02-20",
+        "artists": [
+            "Graupel"
+        ],
+        "tourName": "Graupel EXHALE RELEASE TOUR 2027",
+        "date": "2027-02-20",
+        "prefecture": "東京都",
+        "venue": "UNIT(代官山)",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4571850001-P0030007P021001?P1=0175",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "earthshaker-extra-valentines-show-2027-02-14-urawa",
+        "artists": [
+            "EARTHSHAKER"
+        ],
+        "tourName": "『浦和天臨〜愛をこめて永遠の絆を刻む熱き一撃を〜』－EXTRA Valentine’s SHOW－",
+        "date": "2027-02-14",
+        "prefecture": "埼玉県",
+        "venue": "浦和ナルシス",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4640390001-P0030001",
+        "officialUrl": "https://earthshaker.jp/?p=1229",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
     }
 ];
 

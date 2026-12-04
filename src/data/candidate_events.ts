@@ -14420,10 +14420,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "EARTHSHAKER公式告知で日付と会場を確認。多日程ツアーの全日程を確認済み。12/12は公式告知のHAMMER BALL出演者も記録。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "earthshaker-2026-12-12-zepp-sapporo",
@@ -14454,10 +14454,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "EARTHSHAKER公式告知で日付と会場を確認。多日程ツアーの全日程を確認済み。12/12は公式告知のHAMMER BALL出演者も記録。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "earthshaker-2026-12-13-crazy-monkey",
@@ -14484,10 +14484,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "EARTHSHAKER公式告知で日付と会場を確認。多日程ツアーの全日程を確認済み。12/12は公式告知のHAMMER BALL出演者も記録。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "earthshaker-2026-12-26-crazymama-kingdom",
@@ -14514,10 +14514,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "EARTHSHAKER公式告知で日付と会場を確認。多日程ツアーの全日程を確認済み。12/12は公式告知のHAMMER BALL出演者も記録。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "earthshaker-2026-12-27-live-vanquish",
@@ -14544,10 +14544,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "EARTHSHAKER公式告知で日付と会場を確認。多日程ツアーの全日程を確認済み。12/12は公式告知のHAMMER BALL出演者も記録。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "earthshaker-2027-01-09-浅草花劇場",
@@ -14574,10 +14574,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "EARTHSHAKER公式告知で日付と会場を確認。多日程ツアーの全日程を確認済み。12/12は公式告知のHAMMER BALL出演者も記録。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "earthshaker-2027-01-11-梅田banana-hall",
@@ -14604,10 +14604,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "EARTHSHAKER公式告知で日付と会場を確認。多日程ツアーの全日程を確認済み。12/12は公式告知のHAMMER BALL出演者も記録。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "graupel-exhale-release-tour-2027-01-09",
@@ -14644,10 +14644,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus Graupel tickets",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "eplusの公演別チケットページで日付・会場を確認。2027年1〜2月の全6公演を確認済み。",
+        "reviewStatus": "published",
+        "reviewNotes": "Graupelの全6公演をe+の公演別ページと音楽メディアの全日程・ゲスト一覧で照合。東京のメタルコア／ラウド系バンドとして紹介されていることも確認。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "graupel-exhale-release-tour-2027-01-10",
@@ -14684,10 +14684,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus Graupel tickets",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "eplusの公演別チケットページで日付・会場を確認。2027年1〜2月の全6公演を確認済み。",
+        "reviewStatus": "published",
+        "reviewNotes": "Graupelの全6公演をe+の公演別ページと音楽メディアの全日程・ゲスト一覧で照合。東京のメタルコア／ラウド系バンドとして紹介されていることも確認。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "graupel-exhale-release-tour-2027-01-17",
@@ -14724,10 +14724,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus Graupel tickets",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "eplusの公演別チケットページで日付・会場を確認。2027年1〜2月の全6公演を確認済み。",
+        "reviewStatus": "published",
+        "reviewNotes": "Graupelの全6公演をe+の公演別ページと音楽メディアの全日程・ゲスト一覧で照合。東京のメタルコア／ラウド系バンドとして紹介されていることも確認。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "graupel-exhale-release-tour-2027-01-30",
@@ -14764,10 +14764,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus Graupel tickets",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "eplusの公演別チケットページで日付・会場を確認。2027年1〜2月の全6公演を確認済み。",
+        "reviewStatus": "published",
+        "reviewNotes": "Graupelの全6公演をe+の公演別ページと音楽メディアの全日程・ゲスト一覧で照合。東京のメタルコア／ラウド系バンドとして紹介されていることも確認。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "graupel-exhale-release-tour-2027-01-31",
@@ -14804,10 +14804,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus Graupel tickets",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "eplusの公演別チケットページで日付・会場を確認。2027年1〜2月の全6公演を確認済み。",
+        "reviewStatus": "published",
+        "reviewNotes": "Graupelの全6公演をe+の公演別ページと音楽メディアの全日程・ゲスト一覧で照合。東京のメタルコア／ラウド系バンドとして紹介されていることも確認。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "graupel-exhale-release-tour-2027-02-20",
@@ -14844,10 +14844,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus Graupel tickets",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "eplusの公演別チケットページで日付・会場を確認。2027年1〜2月の全6公演を確認済み。",
+        "reviewStatus": "published",
+        "reviewNotes": "Graupelの全6公演をe+の公演別ページと音楽メディアの全日程・ゲスト一覧で照合。東京のメタルコア／ラウド系バンドとして紹介されていることも確認。レビュー後、公開データへ追加。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
 
     {
@@ -21229,10 +21229,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EARTHSHAKER Official / eplus",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。EARTHSHAKER公式の追加公演告知とeplusで2027-02-14、浦和ナルシス、15:30開場/16:00開演、出演EARTHSHAKERを照合。26-27ツアーの追加公演。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー告知・追加公演告知で日程と会場を確認し、ツアー全7公演と追加公演の全日程を照合。12/12 HAMMER BALLの出演者も公式告知記載に基づく。レビュー後、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "okayama-kingdom-metal-battle-zone-2027-03-13",
