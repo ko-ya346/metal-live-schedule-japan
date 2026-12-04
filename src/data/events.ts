@@ -12613,6 +12613,426 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-12-04",
         "publishedAt": "2026-12-04",
         "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-08-shiga",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-08",
+        "prefecture": "滋賀県",
+        "venue": "滋賀 U☆STONE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-10-okayama",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-10",
+        "prefecture": "岡山県",
+        "venue": "岡山 IMAGE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-11-hiroshima",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-11",
+        "prefecture": "広島県",
+        "venue": "広島 セカンドクラッチ",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-16-shizuoka",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-16",
+        "prefecture": "静岡県",
+        "venue": "浜松 FORCE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-17-aichi",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-17",
+        "prefecture": "愛知県",
+        "venue": "名古屋 E.L.L",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-20-kanagawa",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-20",
+        "prefecture": "神奈川県",
+        "venue": "新横浜 NEW SIDE BEACH!!",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-23-saitama",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-23",
+        "prefecture": "埼玉県",
+        "venue": "HEAVEN’S ROCK さいたま新都心 VJ-3",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-24-kanagawa",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-24",
+        "prefecture": "神奈川県",
+        "venue": "川崎セルビアンナイト",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-29-fukuoka",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-29",
+        "prefecture": "福岡県",
+        "venue": "福岡 DRUM Be-1",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-01-30-fukuoka",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-01-30",
+        "prefecture": "福岡県",
+        "venue": "福岡 DRUM Be-1",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-02-06-hyogo",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-02-06",
+        "prefecture": "兵庫県",
+        "venue": "神戸 VARIT.",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-02-07-ehime",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-02-07",
+        "prefecture": "愛媛県",
+        "venue": "松山 サロンキティ",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-02-10-osaka",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-02-10",
+        "prefecture": "大阪府",
+        "venue": "OSAKA MUSE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-02-11-kyoto",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-02-11",
+        "prefecture": "京都府",
+        "venue": "KYOTO MUSE",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-02-27-chiba",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-02-27",
+        "prefecture": "千葉県",
+        "venue": "柏 PALOOZA",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-02-28-ibaraki",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-02-28",
+        "prefecture": "茨城県",
+        "venue": "水戸ライトハウス",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-03-06-hokkaido",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-03-06",
+        "prefecture": "北海道",
+        "venue": "SPiCE SAPPORO",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-03-07-hokkaido",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-03-07",
+        "prefecture": "北海道",
+        "venue": "SPiCE SAPPORO",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-03-12-fukushima",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-03-12",
+        "prefecture": "福島県",
+        "venue": "郡山 CLUB #9",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-bleeding-black-mass-2027-03-13-miyagi",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie TOUR 2027「THE BLEEDING BLACK MASS」",
+        "date": "2027-03-13",
+        "prefecture": "宮城県",
+        "venue": "仙台 MACANA",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "sadie-devils-taboo-2027-03-21-tokyo",
+        "artists": [
+            "Sadie"
+        ],
+        "tourName": "Sadie 22nd Anniversary Live「DEVIL’S TABOO」",
+        "date": "2027-03-21",
+        "prefecture": "東京都",
+        "venue": "Zepp Shinjuku",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/sadie/",
+        "officialUrl": "https://sadierevival.com/news/30576",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
     }
 ];
 
