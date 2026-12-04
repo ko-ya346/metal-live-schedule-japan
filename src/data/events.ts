@@ -12318,6 +12318,301 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-12-03",
         "publishedAt": "2026-12-03",
         "updatedAt": "2026-12-03"
+    },
+    {
+        "id": "damned-cure-2026-12-11-tokyo東京",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2026-12-11",
+        "prefecture": "東京都",
+        "venue": "渋谷 Cyclone",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/d7b8d37b-930e-4e9e-b4e7-c9169b415a71",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2026-12-17-sapporo北海",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2026-12-17",
+        "prefecture": "北海道",
+        "venue": "札幌 Crazy Monkey",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/a131290e-f6c3-4eee-beea-dca0eff32567",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2026-12-18-sapporo北海",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2026-12-18",
+        "prefecture": "北海道",
+        "venue": "札幌 Crazy Monkey",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/c3d331a9-ac21-4d9a-8f4f-e803ef4df9d5",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-01-07-nagoya愛知",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-01-07",
+        "prefecture": "愛知県",
+        "venue": "名古屋 ELL SIZE",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/f28afa13-c4df-46ca-8163-4a61c5ff1674",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-01-08-shizuoka静岡",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-01-08",
+        "prefecture": "静岡県",
+        "venue": "静岡 Sunash",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/30a81af0-83b7-481f-988c-1a3c91bf1014",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-01-15-fukuoka福岡",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-01-15",
+        "prefecture": "福岡県",
+        "venue": "福岡 天神Graf",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/98918058-64a4-4dbe-a65c-26eb1dd2e8c8",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-01-16-fukuoka福岡",
+        "artists": [
+            "DAMNED",
+            "Opium"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-01-16",
+        "prefecture": "福岡県",
+        "venue": "福岡 天神Graf",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/73975aa3-43e2-4b50-a937-7f8f4ec71aa3",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-01-31-tokyo東京",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-01-31",
+        "prefecture": "東京都",
+        "venue": "新宿 club science",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/86cae729-f86d-4158-b2a7-2ab6d3182bf9",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-02-04-yokkaichi三重",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-02-04",
+        "prefecture": "三重県",
+        "venue": "四日市 club chaos",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/4c92e61c-f8d5-4bb5-a95d-b96a7e852d5b",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-02-05-osaka大阪",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-02-05",
+        "prefecture": "大阪府",
+        "venue": "心斎橋 CLAPPER",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live/73a6f8da-00c8-4f3f-896e-277b1747a502",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-02-18-niigata新潟",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-02-18",
+        "prefecture": "新潟県",
+        "venue": "新潟 CLUB RIVERST",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-02-19-sendai宮城",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-02-19",
+        "prefecture": "宮城県",
+        "venue": "仙台 space Zero",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-03-07-kyoto京都",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-03-07",
+        "prefecture": "京都府",
+        "venue": "京都 MOJO",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
+    },
+    {
+        "id": "damned-cure-2027-03-30-tokyo東京",
+        "artists": [
+            "DAMNED"
+        ],
+        "tourName": "DAMNED ONEMAN TOUR 2026～2027『Cure』",
+        "date": "2027-03-30",
+        "prefecture": "東京都",
+        "venue": "恵比寿 LIQUIDROOM",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/word/0000153652",
+        "officialUrl": "https://damned.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "updatedAt": "2026-12-04"
     }
 ];
 
