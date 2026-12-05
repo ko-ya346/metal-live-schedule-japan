@@ -15094,6 +15094,46 @@ const realEvents: Event[] = [
         "publishedAt": "2026-12-06",
         "updatedAt": "2026-12-06"
     },
+    {
+        "id": "gaisen-march-2027-tokyo",
+        "artists": [
+            "凱旋MARCH"
+        ],
+        "tourName": "BATTLE MARK Presents【鋼の者】其の拾「凱旋MARCH東京単独公演」",
+        "date": "2027-03-13",
+        "prefecture": "東京都",
+        "venue": "新宿CLUB SCIENCE",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://battlemark.net/2026/07/25/2027-3-13tokyotandokukouensinjukuclub-science/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "gaisen-march-2027-osaka",
+        "artists": [
+            "凱旋MARCH"
+        ],
+        "tourName": "BATTLE MARK Presents【鋼の者】其の拾壱「凱旋MARCH大阪単独公演」",
+        "date": "2027-04-10",
+        "prefecture": "大阪府",
+        "venue": "大阪西心斎橋PANHEAD GROOVE",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://battlemark.net/2026/08/19/2027-4-10-oosakakouen/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
 ];
 
 export const publishedEvents = realEvents;
