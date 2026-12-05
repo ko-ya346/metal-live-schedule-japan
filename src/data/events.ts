@@ -13841,6 +13841,251 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-12-02",
         "publishedAt": "2026-12-05",
         "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-14",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-14",
+        "prefecture": "福岡県",
+        "venue": "DRUM Be-1",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "officialUrl": "https://dollsboxx.site/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-20",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-20",
+        "prefecture": "大阪府",
+        "venue": "BIGCAT",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "officialUrl": "https://dollsboxx.site/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-22",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-22",
+        "prefecture": "愛知県",
+        "venue": "Electric Lady Land",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "officialUrl": "https://dollsboxx.site/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "doll-s-boxx-tour-2027-03-28",
+        "artists": [
+            "DOLL$BOXX"
+        ],
+        "tourName": "DOLL$BOXX TOUR 2027「DOLLS AETHER」",
+        "date": "2027-03-28",
+        "prefecture": "東京都",
+        "venue": "EX THEATER ROPPONGI",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://l-tike.com/dollsboxx/",
+        "officialUrl": "https://dollsboxx.site/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "kks-priest-japan-tour-2027-tokyo-roppongi-ex-theater-2027-05-15",
+        "artists": [
+            "KK's Priest",
+            "TAILGUNNER"
+        ],
+        "tourName": "KK's Priest JAPAN TOUR 2027",
+        "date": "2027-05-15",
+        "prefecture": "東京都",
+        "venue": "EX THEATER ROPPONGI",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://w.pia.jp/t/kks-priest/",
+        "officialUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "organizerName": "東京音協 / FULL METAL JAPAN",
+        "organizerUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "kks-priest-japan-tour-2027-tokyo-roppongi-ex-theater-2027-05-16",
+        "artists": [
+            "KK's Priest",
+            "TAILGUNNER"
+        ],
+        "tourName": "KK's Priest JAPAN TOUR 2027",
+        "date": "2027-05-16",
+        "prefecture": "東京都",
+        "venue": "EX THEATER ROPPONGI",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://w.pia.jp/t/kks-priest/",
+        "officialUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "organizerName": "東京音協 / FULL METAL JAPAN",
+        "organizerUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "kks-priest-japan-tour-2027-osaka-zepp-namba-2027-05-18",
+        "artists": [
+            "KK's Priest",
+            "TAILGUNNER"
+        ],
+        "tourName": "KK's Priest JAPAN TOUR 2027",
+        "date": "2027-05-18",
+        "prefecture": "大阪府",
+        "venue": "Zepp Namba",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://w.pia.jp/t/kks-priest/",
+        "officialUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "organizerName": "東京音協 / FULL METAL JAPAN",
+        "organizerUrl": "https://www.t-onkyo.co.jp/ticket/kkspriest2027",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "black-label-society-zakk-sabbath-japan-2027-2027-05-17-tokyo-sgc-hall-ariake",
+        "artists": [
+            "BLACK LABEL SOCIETY",
+            "ZAKK SABBATH"
+        ],
+        "tourName": "BLACK LABEL SOCIETY / ZAKK SABBATH Japan 2027",
+        "date": "2027-05-17",
+        "prefecture": "東京都",
+        "venue": "SGCホール有明",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.udo.jp/shows/BLSZS27",
+        "officialUrl": "https://www.udo.jp/shows/BLSZS27",
+        "organizerName": "ウドー音楽事務所",
+        "organizerUrl": "https://www.udo.jp/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "black-label-society-zakk-sabbath-japan-2027-2027-05-18-osaka-festival-hall",
+        "artists": [
+            "BLACK LABEL SOCIETY",
+            "ZAKK SABBATH"
+        ],
+        "tourName": "BLACK LABEL SOCIETY / ZAKK SABBATH Japan 2027",
+        "date": "2027-05-18",
+        "prefecture": "大阪府",
+        "venue": "フェスティバルホール",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.udo.jp/shows/BLSZS27",
+        "officialUrl": "https://www.udo.jp/shows/BLSZS27",
+        "organizerName": "ウドー音楽事務所",
+        "organizerUrl": "https://www.udo.jp/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "sleep-theory-asia-tour-2027-japan-tokyo",
+        "artists": [
+            "SLEEP THEORY"
+        ],
+        "tourName": "SLEEP THEORY ASIA TOUR 2027 JAPAN",
+        "date": "2027-02-24",
+        "prefecture": "東京都",
+        "venue": "Spotify O-EAST",
+        "genres": [
+            "Alternative Metal",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sleeptheory/",
+        "officialUrl": "https://www.creativeman.co.jp/event/sleep-theory_2027/",
+        "organizerName": "CREATIVEMAN PRODUCTIONS",
+        "organizerUrl": "https://www.creativeman.co.jp/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "periphery-a-pale-white-dot-asia-tour-2027-tokyo-stellar-ball",
+        "artists": [
+            "PERIPHERY"
+        ],
+        "tourName": "A Pale White Dot Asia Tour 2027",
+        "date": "2027-04-07",
+        "prefecture": "東京都",
+        "venue": "品川ステラボール",
+        "genres": [
+            "Metalcore",
+            "Progressive Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.evp.jp/project/periphery27/",
+        "officialUrl": "https://www.evp.jp/project/periphery27/",
+        "organizerName": "Evoken de Valhall Production / EVP4U",
+        "organizerUrl": "https://www.evp.jp/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
     }
 ];
 

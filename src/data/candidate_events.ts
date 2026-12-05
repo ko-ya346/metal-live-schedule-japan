@@ -20347,10 +20347,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "CREATIVEMAN PRODUCTIONS / eplus",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。CREATIVEMAN公式ページとeplusで2027-02-24東京Spotify O-EAST、18:00開場/19:00開演を照合。主催者ページ掲載の日本公演全日程を確認し、掲載は東京1公演。モダンなヘヴィネスを持つ米国バンドの初来日公演。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。CREATIVEMAN公式ページとeplusで2027-02-24東京Spotify O-EAST、18:00開場/19:00開演を照合。主催者ページ掲載の日本公演全日程を確認し、掲載は東京1公演。モダンなヘヴィネスを持つ米国バンドの初来日公演。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "kks-priest-japan-tour-2027-tokyo-roppongi-ex-theater-2027-05-15",
@@ -20376,10 +20376,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "東京音協 official event page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-15、EX THEATER ROPPONGI、KK's PriestとゲストTAILGUNNERを確認。開演は18:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-15、EX THEATER ROPPONGI、KK's PriestとゲストTAILGUNNERを確認。開演は18:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "kks-priest-japan-tour-2027-tokyo-roppongi-ex-theater-2027-05-16",
@@ -20405,10 +20405,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "東京音協 official event page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-16、EX THEATER ROPPONGI、KK's PriestとゲストTAILGUNNERを確認。開演は17:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-16、EX THEATER ROPPONGI、KK's PriestとゲストTAILGUNNERを確認。開演は17:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "kks-priest-japan-tour-2027-osaka-zepp-namba-2027-05-18",
@@ -20434,10 +20434,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "東京音協 official event page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-18、Zepp Namba、KK's PriestとゲストTAILGUNNERを確認。開演は19:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元の公式告知とチケット情報で日本公演の日付・会場を確認。東京音協公式ページで2027-05-18、Zepp Namba、KK's PriestとゲストTAILGUNNERを確認。開演は19:00、開場は開演60分前と同ページに記載。東京音協の公演一覧で日本公演3日程を全件照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
 
     {
@@ -20464,10 +20464,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ウドー音楽事務所 official event page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。ウドー音楽事務所公式ページでBLACK LABEL SOCIETY / ZAKK SABBATHの2027-05-17公演、SGCホール有明、18:00開場/19:00開演を確認。東京・大阪の全日程を照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。ウドー音楽事務所公式ページでBLACK LABEL SOCIETY / ZAKK SABBATHの2027-05-17公演、SGCホール有明、18:00開場/19:00開演を確認。東京・大阪の全日程を照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "black-label-society-zakk-sabbath-japan-2027-2027-05-18-osaka-festival-hall",
@@ -20493,10 +20493,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ウドー音楽事務所 official event page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。ウドー音楽事務所公式ページでBLACK LABEL SOCIETY / ZAKK SABBATHの2027-05-18公演、フェスティバルホール、18:00開場/19:00開演を確認。東京・大阪の全日程を照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。ウドー音楽事務所公式ページでBLACK LABEL SOCIETY / ZAKK SABBATHの2027-05-18公演、フェスティバルホール、18:00開場/19:00開演を確認。東京・大阪の全日程を照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
 
     {
@@ -20523,10 +20523,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "EVP4U / Evoken de Valhall Production official project",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元Evoken de Valhall Production / EVP4Uの公式プロジェクトで2027-04-07東京・品川ステラボール公演を確認。主催者の後日更新（2026-10-19告知）では17:30開場/18:30開演とありますが、初期のメーカー情報掲載には17:00開場/18:00開演と異なる時刻が残っています。日付・会場は一致。候補レビュー時に時刻を再確認してください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元Evoken de Valhall Production / EVP4Uの公式プロジェクトで2027-04-07東京・品川ステラボール公演を確認。主催者の後日更新（2026-10-19告知）では17:30開場/18:30開演とありますが、初期のメーカー情報掲載には17:00開場/18:00開演と異なる時刻が残っています。日付・会場は一致。開場開演時刻の掲載差異があるため、時刻は収録せず、日付・会場のみ公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
 
     // Codex manual research: official Japanese domestic band tour announcements.
@@ -21035,10 +21035,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "DOLL$BOXX Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-14の会場・開場15:30・開演16:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-14の会場・開場15:30・開演16:00を確認。公式掲載の全国4公演を全件照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "doll-s-boxx-tour-2027-03-20",
@@ -21065,10 +21065,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "DOLL$BOXX Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-20の会場・開場16:00・開演17:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-20の会場・開場16:00・開演17:00を確認。公式掲載の全国4公演を全件照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "doll-s-boxx-tour-2027-03-22",
@@ -21095,10 +21095,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "DOLL$BOXX Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-22の会場・開場15:30・開演16:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-22の会場・開場15:30・開演16:00を確認。公式掲載の全国4公演を全件照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "doll-s-boxx-tour-2027-03-28",
@@ -21125,10 +21125,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "DOLL$BOXX Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-28の会場・開場16:00・開演17:00を確認。公式掲載の全国4公演を全件照合済み。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。DOLL$BOXX公式サイトのツアー告知で2027-03-28の会場・開場16:00・開演17:00を確認。公式掲載の全国4公演を全件照合済み。公式情報を再確認し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
 
 
