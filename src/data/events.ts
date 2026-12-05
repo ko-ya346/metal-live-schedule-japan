@@ -14673,7 +14673,427 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-11-23",
         "publishedAt": "2026-12-06",
         "updatedAt": "2026-12-06"
-    }
+    },
+    {
+        "id": "paleneo-tour-2027-2027-04-11-shizuoka-sunash",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-04-11",
+        "prefecture": "静岡県",
+        "venue": "静岡Sunash",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-04-17-matsumoto-livehouse-alecx",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-04-17",
+        "prefecture": "長野県",
+        "venue": "松本LIVEHOUSE ALECX",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-04-18-takasaki-club-jammers",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-04-18",
+        "prefecture": "群馬県",
+        "venue": "高崎Club JAMMERS",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-05-15-kashiwa-thumbup",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-05-15",
+        "prefecture": "千葉県",
+        "venue": "柏ThumbUp",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-06-12-utsunomiya-heavens-rock-vj2",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-06-12",
+        "prefecture": "栃木県",
+        "venue": "宇都宮HEAVEN’S ROCK VJ-2",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-06-26-kofu-conviction",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-06-26",
+        "prefecture": "山梨県",
+        "venue": "甲府CONVICTION",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-07-03-osaka-live-space-conpass",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-07-03",
+        "prefecture": "大阪府",
+        "venue": "LIVE SPACE CONPASS",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-07-11-nagoya-ell-size",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-07-11",
+        "prefecture": "愛知県",
+        "venue": "名古屋ell.SIZE",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-07-24-yokohama-fad",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-07-24",
+        "prefecture": "神奈川県",
+        "venue": "F.A.D YOKOHAMA",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-08-15-sendai-rockateria",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-08-15",
+        "prefecture": "宮城県",
+        "venue": "仙台ROCKATERIA",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-08-21-saitama-heavens-rock-vj3",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-08-21",
+        "prefecture": "埼玉県",
+        "venue": "さいたま新都心HEAVEN’S ROCK VJ-3",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-09-04-okayama-crazymama-2ndroom",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-09-04",
+        "prefecture": "岡山県",
+        "venue": "CRAZYMAMA 2ndRoom",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-09-05-kobe-taiyo-to-tora",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-09-05",
+        "prefecture": "兵庫県",
+        "venue": "神戸 太陽と虎",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-10-02-kyoto-mojo",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-10-02",
+        "prefecture": "京都府",
+        "venue": "京都MOJO",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-10-03-shiga-bari-hari",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-10-03",
+        "prefecture": "滋賀県",
+        "venue": "BARI-HARI",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-10-16-sapporo-crazymonkey",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-10-16",
+        "prefecture": "北海道",
+        "venue": "札幌CrazyMonkey",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-10-23-kashiwa-thumbup",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-10-23",
+        "prefecture": "千葉県",
+        "venue": "柏ThumbUp",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-11-06-yokohama-fad",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-11-06",
+        "prefecture": "神奈川県",
+        "venue": "F.A.D YOKOHAMA",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-11-13-nagoya-ell-fits-all",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-11-13",
+        "prefecture": "愛知県",
+        "venue": "名古屋ell.FITS ALL",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "paleneo-tour-2027-2027-11-23-umeda-shangri-la",
+        "artists": [
+            "PaleNeØ"
+        ],
+        "tourName": "PaleNeØ ツアー2027(仮)",
+        "date": "2027-11-23",
+        "prefecture": "大阪府",
+        "venue": "梅田Shangri-La",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://paleneo.bitfan.id/contents/472633",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
 ];
 
 export const publishedEvents = realEvents;
