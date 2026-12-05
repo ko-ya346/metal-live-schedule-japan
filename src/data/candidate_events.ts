@@ -14134,7 +14134,7 @@ export const candidateEvents: CandidateEvent[] = [
         artists: [
             "SATAN",
         ],
-        tourName: null,
+        tourName: "SATAN LIVE IN JAPAN 2027",
         date: "2027-01-22",
         endDate: null,
         prefecture: "東京都",
@@ -14165,17 +14165,17 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings Official Shop",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "CHROSH公式チケットで日付・会場・価格を確認。SATAN公式BandcampにNWOBHMと記載。掲載されている他の日程は未確認。",
+        reviewStatus: "published",
+        reviewNotes: "CHROSH公式チケットで日付・会場・価格を確認。SATAN公式BandcampにNWOBHMと記載。CHROSH公式ショップに掲載されたSATANの2027年日本公演2日程（1/22・1/23）を全件確認。",
         collectedAt: "2026-11-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-05",
     },
     {
         id: "satan-live-in-japan-2027-tokyo-2",
         artists: [
             "SATAN",
         ],
-        tourName: null,
+        tourName: "SATAN LIVE IN JAPAN 2027",
         date: "2027-01-23",
         endDate: null,
         prefecture: "東京都",
@@ -14206,10 +14206,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings Official Shop",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "CHROSH公式チケットで日付・会場・価格を確認。SATAN公式BandcampにNWOBHMと記載。掲載されている他の日程は未確認。",
+        reviewStatus: "published",
+        reviewNotes: "CHROSH公式チケットで日付・会場・価格を確認。SATAN公式BandcampにNWOBHMと記載。CHROSH公式ショップに掲載されたSATANの2027年日本公演2日程（1/22・1/23）を全件確認。",
         collectedAt: "2026-11-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-05",
     },
 
     {
@@ -15821,7 +15821,7 @@ export const candidateEvents: CandidateEvent[] = [
         artists: [
             "SEX MACHINEGUNS",
         ],
-        tourName: null,
+        tourName: "ONE MAN LIVE - SUSSY BIRTHDAY",
         date: "2027-02-03",
         endDate: null,
         prefecture: "東京都",
@@ -15852,10 +15852,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SEX MACHINEGUNS official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
+        reviewStatus: "published",
         reviewNotes: "公式サイトで開催日時、会場、チケット情報が明記されているため、確認済み",
         collectedAt: "2026-11-22",
-        reviewedAt: null,
+        reviewedAt: "2026-12-05",
     },
 
     {
@@ -16478,10 +16478,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "246 LIVE HOUSE GABU",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
+        reviewStatus: "published",
         reviewNotes: "GABU公式スケジュールで公演名、出演者、日付、開場17:30／開演18:00を確認。e+でも同内容と一般発売を確認。東京公演を含むツアーの他日程も別途確認済み。",
         collectedAt: "2026-11-23",
-        reviewedAt: null,
+        reviewedAt: "2026-12-05",
     },
     {
         id: "devi-battle-2027-02-28-tokyo-clubasia",
@@ -16499,10 +16499,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "club asia",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
+        reviewStatus: "published",
         reviewNotes: "club asia公式イベントページで公演名、出演者、2027-02-28、開場17:30／開演18:00を確認。e+でも同内容を確認。大阪公演を含むツアーの他日程も別途確認済み。",
         collectedAt: "2026-11-23",
-        reviewedAt: null,
+        reviewedAt: "2026-12-05",
     },
     {
         id: "sace6-2027-01-29-tokyo-space-odd",
@@ -21395,10 +21395,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus / ELIZA event time correction",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。eplus公演ページとELIZA公式スタッフ告知で2027-01-17、両国SUNRIZE、16:15開場/17:00開演、SABBRABELLS・ELIZA・RE-ARISE出演を確認。開場開演時刻は11/24の訂正告知に基づく。SABBRABELLS出演の国内メタル公演。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。eplus公演ページとELIZA公式スタッフ告知で2027-01-17、両国SUNRIZE、16:15開場/17:00開演、SABBRABELLS・ELIZA・RE-ARISE出演を確認。開場開演時刻は11/24の訂正告知に基づく。SABBRABELLS出演の国内メタル公演。eplusとELIZA公式告知の日時訂正を照合し、公開データへ追加。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
 
     // Codex manual research: verified additional domestic metal and hard rock shows.
