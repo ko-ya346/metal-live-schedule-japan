@@ -505,7 +505,9 @@ async function appendPublishedEvents(newEvents) {
     "candidateCreatedAt", "publishedAt", "updatedAt",
   ];
   const insertion = newEvents.map((event) => `\n${formatObject(event, keys)},`).join("");
-  await writeFile(eventFilePath, `${fileContent.slice(0, insertIndex)}${insertion}${fileContent.slice(insertIndex)}`);
+  const precedingContent = fileContent.slice(0, insertIndex).trimEnd();
+  const separator = precedingContent.endsWith(",") ? "" : ",";
+  await writeFile(eventFilePath, `${precedingContent}${separator}${insertion}${fileContent.slice(insertIndex)}`);
 }
 
 function parseResearchSections(markdown) {
@@ -2016,7 +2018,9 @@ async function appendCandidates(candidates) {
   const insertion = candidates
     .map((candidate) => `\n${formatCandidateObject(candidate)}`)
     .join("");
-  const nextContent = `${fileContent.slice(0, insertIndex)}${insertion}\n${fileContent.slice(insertIndex)}`;
+  const precedingContent = fileContent.slice(0, insertIndex).trimEnd();
+  const separator = precedingContent.endsWith(",") ? "" : ",";
+  const nextContent = `${precedingContent}${separator}${insertion}\n${fileContent.slice(insertIndex)}`;
 
   await writeFile(candidateFilePath, nextContent);
 }
