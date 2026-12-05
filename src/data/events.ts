@@ -13424,6 +13424,363 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-11-20",
         "publishedAt": "2026-12-05",
         "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-04",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-04",
+        "prefecture": "東京都",
+        "venue": "SPACE ODD",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-09",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-09",
+        "prefecture": "埼玉県",
+        "venue": "HEAVEN'S ROCK さいたま新都心",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-18",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-18",
+        "prefecture": "愛知県",
+        "venue": "名古屋ボトムライン",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-24",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-24",
+        "prefecture": "福岡県",
+        "venue": "福岡DRUM Be-1",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-25",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-04-25",
+        "prefecture": "福岡県",
+        "venue": "福岡DRUM Be-1",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-04",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-04",
+        "prefecture": "東京都",
+        "venue": "キネマ倶楽部",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-08",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-08",
+        "prefecture": "北海道",
+        "venue": "札幌近松",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-09",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-09",
+        "prefecture": "北海道",
+        "venue": "札幌近松",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-15",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-15",
+        "prefecture": "広島県",
+        "venue": "広島セカンド・クラッチ",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-16",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-16",
+        "prefecture": "兵庫県",
+        "venue": "神戸VARIT.",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-23",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-23",
+        "prefecture": "茨城県",
+        "venue": "水戸LIGHT HOUSE",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-05-30",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-05-30",
+        "prefecture": "千葉県",
+        "venue": "柏PALOOZA",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-05",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-05",
+        "prefecture": "岩手県",
+        "venue": "盛岡CLUB CHANGE WAVE",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-06",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-06",
+        "prefecture": "宮城県",
+        "venue": "仙台darwin",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-19",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-19",
+        "prefecture": "大阪府",
+        "venue": "BananaHall",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-06-20",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027",
+        "date": "2027-06-20",
+        "prefecture": "大阪府",
+        "venue": "BananaHall",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/matenrou-opera2027/",
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "matenrou-opera-tour-2027-04-03-fc-limited",
+        "artists": [
+            "摩天楼オペラ"
+        ],
+        "tourName": "摩天楼オペラ TOUR2027 [FC LIMITED]",
+        "date": "2027-04-03",
+        "prefecture": "東京都",
+        "venue": "SPACE ODD",
+        "genres": [
+            "Power Metal",
+            "Symphonic Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "https://www.matenrou-opera.net/post/live-%E6%91%A9%E5%A4%A9%E6%A5%BC%E3%82%AA%E3%83%9A%E3%83%A9-%E5%85%A8%E5%9B%BD%E3%83%84%E3%82%A2%E3%83%BC-tour2027-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-05",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
     }
 ];
 
