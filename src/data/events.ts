@@ -14374,6 +14374,175 @@ const realEvents: Event[] = [
                 "priority": 1
             }
         ]
+    },
+    {
+        "id": "satan-live-in-japan-2027-tokyo-1",
+        "artists": [
+            "SATAN"
+        ],
+        "tourName": "SATAN LIVE IN JAPAN 2027",
+        "date": "2027-01-22",
+        "prefecture": "東京都",
+        "venue": "高円寺HIGH",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://chrosh.theshop.jp/items/133738182",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-15",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.theshop.jp/items/133738182",
+                "affiliateUrl": null,
+                "price": 8500,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/61b250dfeda711bbec2fad2234e368a4.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.theshop.jp/"
+    },
+    {
+        "id": "satan-live-in-japan-2027-tokyo-2",
+        "artists": [
+            "SATAN"
+        ],
+        "tourName": "SATAN LIVE IN JAPAN 2027",
+        "date": "2027-01-23",
+        "prefecture": "東京都",
+        "venue": "高円寺HIGH",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://chrosh.theshop.jp/items/133738317",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-15",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.theshop.jp/items/133738317",
+                "affiliateUrl": null,
+                "price": 8500,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/0f4ed3f0d30ec30c16efc30f02cf6b58.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.theshop.jp/"
+    },
+    {
+        "id": "sex-machineguns-sussy-birthday-2027-02-03",
+        "artists": [
+            "SEX MACHINEGUNS"
+        ],
+        "tourName": "ONE MAN LIVE - SUSSY BIRTHDAY",
+        "date": "2027-02-03",
+        "prefecture": "東京都",
+        "venue": "LIVE HOUSE Hearts",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4638440001-P0030001P021001",
+        "officialUrl": "http://sexmachineguns.smg-fire.com/?p=4149",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-22",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4638440001-P0030001P021001",
+                "affiliateUrl": null,
+                "price": 6000,
+                "saleStartsAt": "2026-12-12",
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "devi-battle-2027-02-11-osaka-gabu",
+        "artists": [
+            "Unlucky Morpheus",
+            "DEVILOOF"
+        ],
+        "tourName": "DEVI BATTLE TOUR～デビバトツアー～",
+        "date": "2027-02-11",
+        "prefecture": "大阪府",
+        "venue": "246 LIVE HOUSE GABU",
+        "genres": [
+            "Power Metal",
+            "Deathcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4609870001-P0030001P021001",
+        "officialUrl": "https://widewindows.com/gabu/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "devi-battle-2027-02-28-tokyo-clubasia",
+        "artists": [
+            "Unlucky Morpheus",
+            "DEVILOOF"
+        ],
+        "tourName": "DEVI BATTLE TOUR～デビバトツアー～",
+        "date": "2027-02-28",
+        "prefecture": "東京都",
+        "venue": "club asia",
+        "genres": [
+            "Power Metal",
+            "Deathcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4609950001-P0030001P021001",
+        "officialUrl": "https://clubasia.jp/events/devi-battle-tour~%E3%83%87%E3%83%93%E3%83%90%E3%83%88%E3%83%84%E3%82%A2%E3%83%BC~-unlucky-morpheus-%C3%97-deviloof",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "the-legendary-knights-return-2027-01-17-ryogoku",
+        "artists": [
+            "SABBRABELLS",
+            "ELIZA",
+            "RE-ARISE"
+        ],
+        "tourName": "The Legendary “K”night’s Return",
+        "date": "2027-01-17",
+        "prefecture": "東京都",
+        "venue": "両国SUNRIZE",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4637400001-P0030001P021002",
+        "officialUrl": "https://eplus.jp/sf/detail/4637400001-P0030001P021002",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "organizerName": "RE-ARISE"
     }
 ];
 
