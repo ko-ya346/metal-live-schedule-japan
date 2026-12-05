@@ -19804,10 +19804,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-04-11の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-04-17-matsumoto-livehouse-alecx",
@@ -19831,10 +19831,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-04-17の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-04-18-takasaki-club-jammers",
@@ -19858,10 +19858,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-04-18の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-05-15-kashiwa-thumbup",
@@ -19885,10 +19885,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-05-15の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-06-12-utsunomiya-heavens-rock-vj2",
@@ -19912,10 +19912,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-06-12の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-06-26-kofu-conviction",
@@ -19939,10 +19939,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-06-26の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-07-03-osaka-live-space-conpass",
@@ -19966,10 +19966,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-07-03の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-07-11-nagoya-ell-size",
@@ -19993,10 +19993,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-07-11の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-07-24-yokohama-fad",
@@ -20020,10 +20020,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-07-24の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-08-15-sendai-rockateria",
@@ -20047,10 +20047,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-08-15の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-08-21-saitama-heavens-rock-vj3",
@@ -20074,10 +20074,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-08-21の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-09-04-okayama-crazymama-2ndroom",
@@ -20101,10 +20101,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-09-04の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-09-05-kobe-taiyo-to-tora",
@@ -20128,10 +20128,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-09-05の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-10-02-kyoto-mojo",
@@ -20155,10 +20155,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-10-02の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-10-03-shiga-bari-hari",
@@ -20182,10 +20182,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-10-03の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-10-16-sapporo-crazymonkey",
@@ -20209,10 +20209,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-10-16の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-10-23-kashiwa-thumbup",
@@ -20236,10 +20236,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-10-23の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-11-06-yokohama-fad",
@@ -20263,10 +20263,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-11-06の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-11-13-nagoya-ell-fits-all",
@@ -20290,10 +20290,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-11-13の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "paleneo-tour-2027-2027-11-23-umeda-shangri-la",
@@ -20317,10 +20317,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PaleNeØ Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PaleNeØ公式サイトの全国ワンマンツアー告知で2027-11-23の会場を確認。公式発表の全20公演の日程・会場を照合済み。開場/開演時刻は公式発表時点で調整中のため未記載。前半公演のチケット先行受付は2026-12-12開始予定。国内HR/HMバンドの公演候補。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式告知で本公演の日程・会場を確認。全20公演の日程・会場を照合済み。激ロックの取材記事でメタルを軸とする国内バンドと確認。開場/開演時刻とチケット販売URLは公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
 
     {
