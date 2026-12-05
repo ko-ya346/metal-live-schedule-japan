@@ -14543,6 +14543,136 @@ const realEvents: Event[] = [
         "publishedAt": "2026-12-05",
         "updatedAt": "2026-12-05",
         "organizerName": "RE-ARISE"
+    },
+    {
+        "id": "the-hu-warrior-chant-tour-2027-tokyo",
+        "artists": [
+            "THE HU"
+        ],
+        "tourName": "WARRIOR CHANT TOUR JAPAN 2027",
+        "date": "2027-03-23",
+        "prefecture": "東京都",
+        "venue": "The Garden Hall",
+        "genres": [
+            "Heavy Metal",
+            "Folk Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/thehu/",
+        "officialUrl": "https://smash-jpn.com/live/?id=4813",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-19",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/thehu/",
+                "affiliateUrl": null,
+                "price": 9500,
+                "saleStartsAt": "2026-11-28",
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "organizerName": "SMASH",
+        "organizerUrl": "https://smash-jpn.com/"
+    },
+    {
+        "id": "the-hu-warrior-chant-tour-2027-osaka",
+        "artists": [
+            "THE HU"
+        ],
+        "tourName": "WARRIOR CHANT TOUR JAPAN 2027",
+        "date": "2027-03-24",
+        "prefecture": "大阪府",
+        "venue": "梅田クラブクアトロ",
+        "genres": [
+            "Heavy Metal",
+            "Folk Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/thehu/",
+        "officialUrl": "https://smash-jpn.com/live/?id=4813",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-19",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/thehu/",
+                "affiliateUrl": null,
+                "price": 9500,
+                "saleStartsAt": "2026-11-28",
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "organizerName": "SMASH",
+        "organizerUrl": "https://smash-jpn.com/"
+    },
+    {
+        "id": "crystal-lake-solaris-2027-02-21-nagoya",
+        "artists": [
+            "Crystal Lake"
+        ],
+        "tourName": "Solaris Tour 2027 -Where the light becomes the fire-",
+        "date": "2027-02-21",
+        "prefecture": "愛知県",
+        "venue": "新栄シャングリラ",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/1654150001-P0030128P021001?P6=001",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "crystal-lake-solaris-2027-02-23-osaka",
+        "artists": [
+            "Crystal Lake"
+        ],
+        "tourName": "Solaris Tour 2027 -Where the light becomes the fire-",
+        "date": "2027-02-23",
+        "prefecture": "大阪府",
+        "venue": "Yogibo HOLY MOUNTAIN",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/1654150001-P0030129P021001?P6=001",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
+    },
+    {
+        "id": "crystal-lake-solaris-2027-02-24-tokyo",
+        "artists": [
+            "Crystal Lake"
+        ],
+        "tourName": "Solaris Tour 2027 -Where the light becomes the fire-",
+        "date": "2027-02-24",
+        "prefecture": "東京都",
+        "venue": "UNIT（代官山）",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/1654150001-P0030130P021001?P6=001",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-06",
+        "updatedAt": "2026-12-06"
     }
 ];
 
