@@ -14086,6 +14086,294 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-12-02",
         "publishedAt": "2026-12-05",
         "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "show-ya-2026-12-12-kumagaya",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2026-12-12",
+        "prefecture": "埼玉県",
+        "venue": "HEAVEN’S ROCK KUMAGAYA VJ-1",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4541980001-P0030001P021001",
+        "officialUrl": "https://show-ya.jp/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4541980001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2026-12-19-shonan-bit",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2026-12-19",
+        "prefecture": "神奈川県",
+        "venue": "湘南 bit",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4545710001-P0030001P021001",
+        "officialUrl": "https://show-ya.jp/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4545710001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2026-12-26-nishieifuku-jam",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2026-12-26",
+        "prefecture": "東京都",
+        "venue": "西永福JAM",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4543870001-P0030001P021001",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4543870001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2027-01-23-live-theater-orpheus",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2027-01-23",
+        "prefecture": "東京都",
+        "venue": "LIVE THEATER ORPHEUS",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4604850001-P0030001P021001",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4604850001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2027-01-30-machida-classix",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2027-01-30",
+        "prefecture": "東京都",
+        "venue": "町田CLASSIX",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4607480001-P0030001P021001",
+        "officialUrl": null,
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4607480001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2027-02-20-urawa-narciss",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2027-02-20",
+        "prefecture": "埼玉県",
+        "venue": "浦和ナルシス",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4603280001-P0030001P021001",
+        "officialUrl": "https://show-ya.jp/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4603280001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2027-02-27-motoyawata-route-fourteen",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2027-02-27",
+        "prefecture": "千葉県",
+        "venue": "本八幡 Route Fourteen",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4604360001-P0030001P021001",
+        "officialUrl": "https://show-ya.jp/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4604360001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2027-03-20-akita-club-swindle",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2027-03-20",
+        "prefecture": "秋田県",
+        "venue": "秋田 Club SWINDLE",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4621540001-P0030001P021001",
+        "officialUrl": "https://show-ya.jp/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4621540001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
+    },
+    {
+        "id": "show-ya-2027-03-21-morioka-clubchange-wave",
+        "artists": [
+            "SHOW-YA"
+        ],
+        "tourName": "SHOW-YA 100 LIVE AGAIN",
+        "date": "2027-03-21",
+        "prefecture": "岩手県",
+        "venue": "盛岡 CLUBCHANGE WAVE",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4621780001-P0030001P021001",
+        "officialUrl": "https://show-ya.jp/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4621780001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ]
     }
 ];
 

@@ -14928,10 +14928,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus metal / hardcore",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧・告知とe+公演詳細で日付・会場・出演者を確認。公式発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "show-ya-2027-01-23-live-theater-orpheus",
@@ -14969,10 +14969,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus metal / hardcore",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "e+メタル・ハードコア公演一覧で日付・会場・出演者を確認。別公演日の有無は追加確認中。",
+        "reviewStatus": "published",
+        "reviewNotes": "SHOW-YA公式LIVE一覧とe+公演詳細で日付・会場・出演者を確認。公式に発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "show-ya-2027-01-30-machida-classix",
@@ -15010,10 +15010,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus metal / hardcore",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧・告知とe+公演詳細で日付・会場・出演者を確認。公式発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "schonberg-chaosberg-2027-01-24",
@@ -15136,10 +15136,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "SHOW-YA official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧と公演告知で確認。公式に発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "show-ya-2026-12-19-shonan-bit",
@@ -15177,10 +15177,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "SHOW-YA official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧と公演告知で確認。公式に発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "show-ya-2027-02-20-urawa-narciss",
@@ -15218,10 +15218,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "SHOW-YA official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧と公演告知で確認。公式に発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "show-ya-2027-02-27-motoyawata-route-fourteen",
@@ -15259,10 +15259,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "SHOW-YA official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧と公演告知で確認。公式に発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "show-ya-2027-03-20-akita-club-swindle",
@@ -15300,10 +15300,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "SHOW-YA official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧と公演告知で確認。公式に発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "show-ya-2027-03-21-morioka-clubchange-wave",
@@ -15341,10 +15341,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "SHOW-YA official LIVE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "SHOW-YA公式LIVE一覧と公演告知で確認。公式に発表済みの2026年12月〜2027年3月日程を全件照合済み。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         id: "heaven-in-her-arms-end-of-purification-2027-nagoya",
