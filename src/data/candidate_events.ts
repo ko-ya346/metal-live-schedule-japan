@@ -21556,10 +21556,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "凱旋MARCH Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "凱旋MARCH公式サイトで2027-03-13、新宿CLUB SCIENCEの東京単独公演を確認。公式LIVE一覧でも日程と会場を確認。開場・開演時刻とチケット販売方法は未発表のため、判明後に補完してください。公式告知によりメタルバンドの単独公演であることは明確です。",
+        "reviewStatus": "published",
+        "reviewNotes": "凱旋MARCH公式告知と公式LIVE一覧で本公演の日程・会場を確認。メタルバンドの単独公演。時刻・チケット情報は公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "gaisen-march-2027-osaka",
@@ -21581,10 +21581,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "凱旋MARCH Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "凱旋MARCH公式サイトで2027-04-10、大阪西心斎橋PANHEAD GROOVEの大阪単独公演を確認。公式LIVE一覧でも日程と会場を確認。開場・開演時刻とチケット販売方法は未発表のため、判明後に補完してください。公式告知によりメタルバンドの単独公演であることは明確です。",
+        "reviewStatus": "published",
+        "reviewNotes": "凱旋MARCH公式告知と公式LIVE一覧で本公演の日程・会場を確認。メタルバンドの単独公演。時刻・チケット情報は公式発表待ち。公開イベントへ追加済み。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-06"
     },
     {
         "id": "lumirise-release-tour-2027-01-08-tokyo",
