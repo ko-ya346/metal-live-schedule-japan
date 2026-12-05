@@ -13781,6 +13781,66 @@ const realEvents: Event[] = [
         "candidateCreatedAt": "2026-12-05",
         "publishedAt": "2026-12-05",
         "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "vow-wow-40-years-v-celebration-2027-nagoya",
+        "artists": [
+            "VOW WOW"
+        ],
+        "tourName": "VOW WOW「THE 40 YEARS OF V CELEBRATION」",
+        "date": "2027-03-13",
+        "prefecture": "愛知県",
+        "venue": "COMTEC PORTBASE",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/vowwow40th-5/",
+        "officialUrl": "https://www.cittaworks.com/event/vow-wow-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "vow-wow-40-years-v-celebration-2027-osaka",
+        "artists": [
+            "VOW WOW"
+        ],
+        "tourName": "VOW WOW「THE 40 YEARS OF V CELEBRATION」",
+        "date": "2027-03-27",
+        "prefecture": "大阪府",
+        "venue": "フェスティバルホール",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/vowwow40th-5/",
+        "officialUrl": "https://www.cittaworks.com/event/vow-wow-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
+    },
+    {
+        "id": "vow-wow-40-years-v-celebration-2027-tokyo",
+        "artists": [
+            "VOW WOW"
+        ],
+        "tourName": "VOW WOW「THE 40 YEARS OF V CELEBRATION」",
+        "date": "2027-05-01",
+        "prefecture": "東京都",
+        "venue": "日本武道館",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/vowwow40th-5/",
+        "officialUrl": "https://www.cittaworks.com/event/vow-wow-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-05",
+        "updatedAt": "2026-12-05"
     }
 ];
 
