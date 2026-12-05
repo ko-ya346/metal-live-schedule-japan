@@ -21756,10 +21756,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "CITTA'WORKS",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "CITTA'WORKS公式公演ページでVOW WOW「THE 40 YEARS OF V CELEBRATION」の2027-03-13公演、COMTEC PORTBASE、16:00開場/17:00開演、全席指定13,000円を確認。名古屋・大阪・東京の東名阪3公演すべてを確認し、日程ごとに登録。チケットぴあ公式先行ページを設定。日本が世界に誇るハードロックバンドの公演。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "vow-wow-40-years-v-celebration-2027-osaka",
@@ -21781,10 +21781,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "CITTA'WORKS",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "CITTA'WORKS公式公演ページでVOW WOW「THE 40 YEARS OF V CELEBRATION」の2027-03-27公演、フェスティバルホール、16:00開場/17:00開演、全席指定13,000円を確認。名古屋・大阪・東京の東名阪3公演すべてを確認し、日程ごとに登録。チケットぴあ公式先行ページを設定。日本が世界に誇るハードロックバンドの公演。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "vow-wow-40-years-v-celebration-2027-tokyo",
@@ -21806,10 +21806,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "CITTA'WORKS",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "CITTA'WORKS公式公演ページでVOW WOW「THE 40 YEARS OF V CELEBRATION」の2027-05-01公演、日本武道館、16:00開場/17:00開演、全席指定13,000円を確認。名古屋・大阪・東京の東名阪3公演すべてを確認し、日程ごとに登録。チケットぴあ公式先行ページを設定。日本が世界に誇るハードロックバンドの公演。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-05"
     },
     {
         "id": "lonesome-blue-into-the-blue-sky-2027-tokyo",
