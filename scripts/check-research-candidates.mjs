@@ -36,6 +36,18 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/baseball-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>WINTER EVENT 2099</title><h1>真中満 WINTER EVENT</h1><p>2099-01-02 東京都 TEST HALL 出演者：真中満（東京ヤクルトスワローズ元監督、プロ野球解説者）。ゲスト：球団マスコット。</p>");
+    return;
+  }
+
+  if (request.url === "/undated-kit-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>KEEP IT TRUE JAPAN 2027</title><h1>KEEP IT TRUE JAPAN 2027</h1><p>Heavy Metal festival in Japan. More details to follow.</p>");
+    return;
+  }
+
   if (request.url === "/known-band-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>SEX MACHINEGUNS 愛知公演</title><h1>SEX MACHINEGUNS</h1><p>2099-01-02 愛知県 TEST HALL / Zepp Nagoya</p>");
@@ -99,20 +111,54 @@ const server = createServer(async (request, response) => {
 
     const isKnownBandCase = receivedRequest.body.model === "auto-adopt-model" || receivedRequest.body.model === "mismatch-model";
     const sourcePath = isKnownBandCase ? "known-band-event"
-      : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
-        : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
-          : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
-            : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event"
-              : receivedRequest.body.model === "ambiguous-japan-model" ? "ambiguous-japan-event"
-                : receivedRequest.body.model === "explicit-pop-model" ? "explicit-pop-event" : "official-event";
+      : receivedRequest.body.model === "baseball-event-model" ? "baseball-event"
+        : receivedRequest.body.model === "undated-kit-duplicate-model" ? "undated-kit-event"
+          : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
+            : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
+              : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
+                : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event"
+                  : receivedRequest.body.model === "ambiguous-japan-model" ? "ambiguous-japan-event"
+                    : receivedRequest.body.model === "explicit-pop-model" ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "explicit-pop-model"
+    const candidate = receivedRequest.body.model === "baseball-event-model"
+      ? {
+          id: "manaka-baseball-talk-2099",
+          artists: ["真中満"],
+          tourName: "真中満 WINTER EVENT 2099",
+          date: "2099-01-02",
+          prefecture: "東京都",
+          venue: "TEST HALL",
+          genres: ["Heavy Music"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "ticket",
+          sourceName: "Ticket listing",
+          confidence: "high",
+          reviewNotes: "fixture",
+        }
+      : receivedRequest.body.model === "undated-kit-duplicate-model"
+      ? {
+          id: "keep-it-true-japan-2027-undated-duplicate",
+          artists: ["KEEP IT TRUE"],
+          tourName: null,
+          date: null,
+          prefecture: null,
+          venue: null,
+          genres: ["Heavy Metal"],
+          isInternational: true,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "promoter",
+          sourceName: "CHROSH Bookings",
+          confidence: "low",
+          reviewNotes: "fixture",
+        }
+      : receivedRequest.body.model === "explicit-pop-model"
       ? {
           id: "test-pop-act-2099",
           artists: ["TEST POP ACT"],
@@ -582,6 +628,51 @@ try {
   const explicitPopReport = await readFile(report, "utf8");
   assert.match(explicitPopReport, /追加候補数: 0/, "explicit Pop genre candidates are discarded");
   assert.match(explicitPopReport, /候補のジャンルがPop等の明示的な非ヘヴィ系/, "the report explains the scope rejection");
+
+  const baseballInput = path.join(temp, "baseball-event-links.md");
+  await writeFile(baseballInput, "#### Ticket listing\n\n- 真中満 WINTER EVENT 2099\nhttp://127.0.0.1:" + port + "/baseball-event\n");
+  requestHistory.length = 0;
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + baseballInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "baseball-event-model",
+      },
+    },
+  );
+  const baseballReport = await readFile(report, "utf8");
+  assert.match(baseballReport, /追加候補数: 0/, "explicit sports/entertainment appearances are rejected");
+  assert.match(baseballReport, /スポーツ・芸能イベント/, "the report explains the evidence-based rejection");
+  assert.match(baseballReport, /QA対象候補数: 0/, "clearly out-of-scope proposals do not consume reviewer calls");
+  assert.deepEqual(requestHistory.map((item) => item.body.model), ["baseball-event-model"], "the independent reviewer is not called for deterministic rejects");
+
+  const duplicateKitInput = path.join(temp, "undated-kit-duplicate-links.md");
+  await writeFile(duplicateKitInput, "#### Official promoter\n\n- KEEP IT TRUE JAPAN 2027\nhttp://127.0.0.1:" + port + "/undated-kit-event\n");
+  requestHistory.length = 0;
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + duplicateKitInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "undated-kit-duplicate-model",
+      },
+    },
+  );
+  const duplicateKitReport = await readFile(report, "utf8");
+  assert.match(duplicateKitReport, /追加候補数: 0/, "an undated entry for an already-listed festival is discarded");
+  assert.match(duplicateKitReport, /QA対象候補数: 0/, "known duplicates do not consume reviewer calls");
+  assert.deepEqual(requestHistory.map((item) => item.body.model), ["undated-kit-duplicate-model"], "known duplicates are removed before the independent reviewer");
 
   const ambiguousJapanInput = path.join(temp, "ambiguous-japan-links.md");
   await writeFile(ambiguousJapanInput, "#### Venue schedule\n\n- SEX MACHINEGUNS Live 2099\nhttp://127.0.0.1:" + port + "/ambiguous-japan-event\n");
