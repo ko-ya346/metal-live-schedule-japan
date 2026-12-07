@@ -464,23 +464,22 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     return "根拠ページがスポーツ・芸能イベントを示し、音楽公演の根拠がない";
   }
 
-  const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText);
-  if (locationFailureReason) return locationFailureReason;
-
-  if (candidate.artists.some((artist) => knownScopeArtistNames.has(normalizeForMatch(artist)))) {
-    return null;
-  }
-
   const hasExplicitHeavyEvidence = heavySignalKeywords.some((keyword) =>
     eventContextText.includes(keyword.toLowerCase()),
   );
   const hasExplicitNonHeavyEvidence =
-    /\b(?:indie|independent|pop(?:-rock)?|idol|singer[- ]songwriter|alternative rock)\b/i.test(eventContextText) ||
-    /インディー|ポップ(?:ロック|ス)?|アイドル|シンガーソングライター/.test(eventContextText);
+    /\b(?:indie|independent|pop(?:[ -]?rock)?|k[ -]?pop|j[ -]?pop|idol|girl group|boy band|singer[- ]songwriter|alternative rock)\b/i.test(eventContextText) ||
+    /インディー|ポップ[\s・･-]*(?:ロック|ス)?|アイドル|ガール(?:ズ)?グループ|シンガーソングライター/.test(eventContextText);
 
-  if (hasExplicitNonHeavyEvidence && !hasExplicitHeavyEvidence) {
+  if (hasExplicitNonHeavyEvidence && !hasExplicitHeavyEvidence && !isKnownHeavyArtist) {
     return "公式ページにポップ／インディー等の明示があり、ヘヴィ系の根拠がない";
   }
+
+  const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText);
+  if (locationFailureReason) return locationFailureReason;
+
+  if (isKnownHeavyArtist) return null;
+
   if (!hasExplicitHeavyEvidence && !hasOfficialBandMetalEvidence(candidate, summaries, source, heavySignalKeywords)) {
     return "既知の対象アーティストも、ページ本文のメタル／ヘヴィ系根拠も確認できない";
   }
@@ -1024,7 +1023,7 @@ function summarizeHtml(html, pageContext) {
 
   const bodyText = stripTags(html);
   const scopeEvidence = [];
-  const scopeSignalPattern = /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター/gi;
+  const scopeSignalPattern = /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター|ポップ[\s・･-]*(?:ロック|ス)?|k[\s-]?pop|j[\s-]?pop|pop(?:[ -]?rock)?|girl group|boy band|アイドル|ガール(?:ズ)?グループ/gi;
   let scopeSignalMatch;
   while ((scopeSignalMatch = scopeSignalPattern.exec(bodyText)) !== null && scopeEvidence.length < 8) {
     scopeEvidence.push(getContextWindow(bodyText, scopeSignalMatch.index, 600));
@@ -1601,29 +1600,38 @@ async function stopLocalModelAfterTimeout(modelToStop = model) {
   }
 }
 
-function buildCandidateReviewPrompt(rawCandidates, summaries, knownArtistNames) {
-  const reviewInput = rawCandidates.map((candidate) => {
-    const artistNames = Array.isArray(candidate?.artists) ? candidate.artists : [];
-    const exactUrl = normalizeUrl(candidate?.sourceUrl || "");
-    const matchingSummaries = summaries
-      .filter((summary) => {
-        if (exactUrl && normalizeUrl(summary.url || "") === exactUrl) return true;
-        const content = [summary.title, summary.linkTitle, summary.text, summary.bodyText].join(" ");
-        return artistNames.some((artist) =>
-          normalizeForMatch(content).includes(normalizeForMatch(String(artist))) &&
-          (!candidate.date || content.includes(candidate.date)),
-        );
-      })
-      .slice(0, 2)
-      .map((summary) => ({
-        sourceName: summary.sourceName,
-        title: summary.linkTitle || summary.title || null,
-        url: summary.url,
-        description: summary.description || null,
-        headings: (summary.headings || []).slice(0, 5),
-        excerpt: truncateText(summary.text || summary.bodyText || "", 5000),
-      }));
-    return {
+function buildCandidateReviewPrompt(candidate, summaries, knownArtistNames) {
+  const artistNames = Array.isArray(candidate?.artists) ? candidate.artists : [];
+  const exactUrl = normalizeUrl(candidate?.sourceUrl || "");
+  const matchingSummaries = summaries
+    .filter((summary) => {
+      if (exactUrl && normalizeUrl(summary.url || "") === exactUrl) return true;
+      const content = [summary.title, summary.linkTitle, summary.text, summary.bodyText].join(" ");
+      return artistNames.some((artist) =>
+        normalizeForMatch(content).includes(normalizeForMatch(String(artist))) &&
+        (!candidate.date || content.includes(candidate.date)),
+      );
+    })
+    .slice(0, 2)
+    .map((summary) => ({
+      sourceName: summary.sourceName,
+      title: summary.linkTitle || summary.title || null,
+      url: summary.url,
+      description: summary.description || null,
+      headings: (summary.headings || []).slice(0, 5),
+      excerpt: truncateText(summary.text || summary.bodyText || "", 3500),
+    }));
+
+  return [
+    "Open-weightの独立イベントQA。候補は1件だけ。出典の記述だけで判定する。",
+    "supported: 日本公演の出演者・日付・会場・都道府県が出典に一致し、メタル/ハードロック/関連ヘヴィ音楽の根拠もある。",
+    "reject: 出典が明確にポップ、K-pop、アイドル、スポーツ、トーク等を示し、ヘヴィ系根拠がない。",
+    "codex_review: ジャンルが不明、出典と候補に矛盾、または開催地を出典から確認できない。",
+    "knownHeavyArtist=trueは登録済みヘヴィ系アーティスト。会場名やチケット分類だけでジャンルを推定しない。",
+    "候補の値を修正しない。JSON objectのみで返す。decisionはsupported/codex_review/rejectのいずれか。",
+    '形式: {"decision":"supported|codex_review|reject","reason":"短い日本語"}',
+    "candidate_and_evidence:",
+    JSON.stringify({
       candidate: {
         id: candidate?.id,
         artists: candidate?.artists,
@@ -1635,30 +1643,16 @@ function buildCandidateReviewPrompt(rawCandidates, summaries, knownArtistNames) 
         isInternational: candidate?.isInternational,
         sourceName: candidate?.sourceName,
         sourceUrl: candidate?.sourceUrl,
-        confidence: candidate?.confidence,
       },
       knownHeavyArtist: artistNames.some((artist) =>
         knownArtistNames.has(normalizeForMatch(String(artist))),
       ),
       evidence: matchingSummaries,
-    };
-  });
-  return [
-    "独立したOpen-weight Candidate QA Reviewerとして、各候補を根拠ページと照合する。",
-    "公開・採用を決める役割ではない。明白な非音楽イベントだけrejectし、情報矛盾やジャンル不明はcodex_reviewにする。",
-    "supportedは日本公演で、出演者・日付・会場・都道府県が根拠に一致し、かつメタル/ハードロック/関連ヘヴィ音楽の根拠がある場合のみ。",
-    "knownHeavyArtistがtrueなら既存データで国内ヘヴィ系アーティストとして確認済み。未確認アーティストについて会場やチケット分類だけからメタルと推定しない。",
-    "会場と都道府県が矛盾、日付や出演者が根拠にない、開催地が国外/不明、ジャンル根拠が弱い場合はcodex_review。明白な野球、芸能、トーク、一般ポップ公演などはreject。",
-    "候補値を勝手に修正しない。根拠に明記された修正案だけsuggestedCorrectionsへ入れる。",
-    "reasonは短い日本語。出力JSONのみ。",
-    '形: {"reviews":[{"id":"candidate-id","decision":"supported|codex_review|reject","reasons":["..."],"suggestedCorrections":{}}]}',
-    "候補と公式ページ抜粋:",
-    JSON.stringify(reviewInput),
+    }),
   ].join("\n");
 }
 
 async function reviewRawCandidatesWithOpenWeight(rawCandidates, summaries, knownArtistNames) {
-  const batchSize = 4;
   const records = [];
   let promptTokens = 0;
   const reviewerConfigured = Boolean(candidateReviewModel && candidateReviewModel !== model);
@@ -1676,9 +1670,8 @@ async function reviewRawCandidatesWithOpenWeight(rawCandidates, summaries, known
     };
   }
 
-  for (let start = 0; start < rawCandidates.length; start += batchSize) {
-    const batch = rawCandidates.slice(start, start + batchSize);
-    const prompt = buildCandidateReviewPrompt(batch, summaries, knownArtistNames);
+  for (const candidate of rawCandidates) {
+    const prompt = buildCandidateReviewPrompt(candidate, summaries, knownArtistNames);
     promptTokens += estimateTokens(prompt);
     let parsed;
     try {
@@ -1686,48 +1679,52 @@ async function reviewRawCandidatesWithOpenWeight(rawCandidates, summaries, known
         requestModel: candidateReviewModel,
         stage: "openweight_qa",
         systemPrompt:
-          "You are a skeptical independent event-data reviewer. /no_think Return JSON only. Use only supplied source evidence. Never invent or silently fix facts.",
+          "You are a skeptical independent event-data reviewer. /no_think Return one JSON object only. Use only supplied source evidence. Never invent facts.",
       });
     } catch (error) {
       const reason = "独立レビューの呼び出し失敗: " +
         (error instanceof Error ? error.message : "unknown");
-      records.push(...batch.map((candidate) => ({
+      records.push({
         id: candidate?.id || "unknown",
         decision: "codex_review",
         reasons: [reason],
         suggestedCorrections: {},
-      })));
+      });
       continue;
     }
 
-    const reviews = Array.isArray(parsed?.reviews) ? parsed.reviews : [];
-    const byId = new Map(reviews.filter((review) => typeof review?.id === "string").map((review) => [review.id, review]));
-    for (const candidate of batch) {
-      const review = byId.get(candidate?.id);
-      const allowed = new Set(["supported", "codex_review", "reject"]);
-      if (!review || !allowed.has(review.decision)) {
-        records.push({
-          id: candidate?.id || "unknown",
-          decision: "codex_review",
-          reasons: [
-            reviews.length === 0
-              ? "独立QAの応答にreviews配列がありません。"
-              : "独立QAの応答に一致する候補IDがありません。返却ID: " + ([...byId.keys()].slice(0, 5).join(", ") || "なし"),
-          ],
-          suggestedCorrections: {},
-        });
-        continue;
-      }
+    const review = parsed?.decision
+      ? parsed
+      : Array.isArray(parsed?.reviews)
+        ? parsed.reviews[0]
+        : null;
+    const allowed = new Set(["supported", "codex_review", "reject"]);
+    if (!review || !allowed.has(review.decision)) {
+      const responseKeys = Object.keys(parsed ?? {}).slice(0, 8).join(", ");
       records.push({
-        id: candidate.id,
-        decision: review.decision,
-        reasons: Array.isArray(review.reasons) ? review.reasons.map(String).slice(0, 3) : [],
-        suggestedCorrections:
-          review.suggestedCorrections && typeof review.suggestedCorrections === "object"
-            ? review.suggestedCorrections
-            : {},
+        id: candidate?.id || "unknown",
+        decision: "codex_review",
+        reasons: [
+          "独立QAの形式不一致。返却キー: " + (responseKeys || "なし"),
+        ],
+        suggestedCorrections: {},
       });
+      continue;
     }
+
+    records.push({
+      id: candidate.id,
+      decision: review.decision,
+      reasons: Array.isArray(review.reasons)
+        ? review.reasons.map(String).slice(0, 3)
+        : typeof review.reason === "string"
+          ? [review.reason].slice(0, 3)
+          : [],
+      suggestedCorrections:
+        review.suggestedCorrections && typeof review.suggestedCorrections === "object"
+          ? review.suggestedCorrections
+          : {},
+    });
   }
   return { model: candidateReviewModel, promptTokens, records };
 }

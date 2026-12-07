@@ -74,7 +74,7 @@ const server = createServer(async (request, response) => {
 
   if (request.url === "/explicit-pop-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>TEST POP ACT Official Live</title><h1>TEST POP ACT</h1><p>2099-01-02 Tokyo TEST POP HALL</p>");
+    response.end("<title>TEST POP ACT Official Live</title><h1>TEST POP ACT TEST POP ROCK ACT</h1><p>2099-01-02 Tokyo TEST POP HALL</p><p>日本のポップ・ロック・バンド</p>");
     return;
   }
 
@@ -125,7 +125,7 @@ const server = createServer(async (request, response) => {
               : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
                 : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event"
                   : receivedRequest.body.model === "ambiguous-japan-model" ? "ambiguous-japan-event"
-                    : receivedRequest.body.model === "explicit-pop-model" ? "explicit-pop-event" : "official-event";
+                    : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model) ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
       /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
     )?.[0];
@@ -181,15 +181,15 @@ const server = createServer(async (request, response) => {
           confidence: "low",
           reviewNotes: "fixture",
         }
-      : receivedRequest.body.model === "explicit-pop-model"
+      : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model)
       ? {
-          id: "test-pop-act-2099",
-          artists: ["TEST POP ACT"],
-          tourName: "TEST POP ACT Official Live",
+          id: receivedRequest.body.model === "explicit-pop-model" ? "test-pop-act-2099" : "test-pop-rock-act-2099",
+          artists: [receivedRequest.body.model === "explicit-pop-model" ? "TEST POP ACT" : "TEST POP ROCK ACT"],
+          tourName: receivedRequest.body.model === "explicit-pop-model" ? "TEST POP ACT Official Live" : "TEST POP ROCK ACT Official Live",
           date: "2099-01-02",
           prefecture: "東京都",
           venue: "TEST POP HALL",
-          genres: ["Pop"],
+          genres: receivedRequest.body.model === "explicit-pop-model" ? ["Pop"] : ["ジャンル未確認"],
           isInternational: false,
           sourceUrl: groundedSourceUrl,
           sourceType: "band_official",
@@ -330,12 +330,8 @@ const server = createServer(async (request, response) => {
       .map((match) => match[1]);
     const content = receivedRequest.body.model === "fixture-reviewer"
       ? JSON.stringify({
-          reviews: reviewerIds.map((id) => ({
-            id,
-            decision: "supported",
-            reasons: ["fixture reviewer passed"],
-            suggestedCorrections: {},
-          })),
+          decision: "supported",
+          reason: reviewerIds.length > 0 ? "fixture reviewer passed" : "fixture reviewer received one candidate",
         })
       : shouldReturnMalformedJson ? "{\"candidates\": [}" : JSON.stringify({ candidates: [candidate] });
     response.writeHead(200, { "Content-Type": "text/event-stream" });
@@ -396,6 +392,8 @@ try {
   assert.match(JSON.stringify(generatorRequest.body.messages), /Every non-null event date, venue, and prefecture must be visible/, "event location fields must be grounded in the captured source");
   assert.match(reviewerRequest.body.messages[0].content, /independent event-data reviewer/);
   assert.match(reviewerRequest.body.messages[1].content, /test-metal-2099-tokyo/);
+  assert.match(reviewerRequest.body.messages[1].content, /候補は1件だけ/);
+  assert.match(reviewerRequest.body.messages[1].content, /decision/);
   assert.deepEqual(generatorRequest.body.response_format, { type: "json_object" });
   const reportText = await readFile(report, "utf8");
   assert.match(reportText, /生成モデル: fixture-model/);
@@ -651,6 +649,29 @@ try {
   const explicitPopReport = await readFile(report, "utf8");
   assert.match(explicitPopReport, /追加候補数: 0/, "explicit Pop genre candidates are discarded");
   assert.match(explicitPopReport, /候補のジャンルがPop等の明示的な非ヘヴィ系/, "the report explains the scope rejection");
+
+  const popRockInput = path.join(temp, "unknown-pop-rock-links.md");
+  await writeFile(popRockInput, "#### Official artist page\n\n- TEST POP ROCK ACT Official Live\nhttp://127.0.0.1:" + port + "/explicit-pop-event\n");
+  requestHistory.length = 0;
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + popRockInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "explicit-pop-rock-model",
+      },
+    },
+  );
+  const popRockReport = await readFile(report, "utf8");
+  assert.match(popRockReport, /追加候補数: 0/, "explicit pop-rock context rejects unknown-genre candidates");
+  assert.match(popRockReport, /公式ページにポップ／インディー等の明示/, "the source's pop-rock wording is recorded as scope evidence");
+  assert.match(popRockReport, /QA対象候補数: 0/, "pop-rock candidates do not consume reviewer calls");
+  assert.deepEqual(requestHistory.map((item) => item.body.model), ["explicit-pop-rock-model"], "the independent reviewer is not called for explicit pop-rock");
 
   const baseballInput = path.join(temp, "baseball-event-links.md");
   await writeFile(baseballInput, "#### Ticket listing\n\n- 真中満 WINTER EVENT 2099\nhttp://127.0.0.1:" + port + "/baseball-event\n");
