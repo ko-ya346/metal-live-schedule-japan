@@ -412,17 +412,26 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     return "根拠ページの文字化けにより出演者・会場を確認できない";
   }
 
-  const sourceText = [source.title, source.description, ...(source.headings ?? []), source.text, source.bodyText]
+  const sourceText = [source.linkTitle, source.title, source.description, ...(source.headings ?? []), source.scopeEvidence ?? [], source.text, source.bodyText]
     .filter(Boolean)
     .join(" ");
   const lowerSourceText = sourceText.toLowerCase();
   const candidateNames = [...candidate.artists, candidate.tourName].filter(Boolean);
   const eventContexts = candidateNames.flatMap((name) => {
     const needle = String(name).toLowerCase();
-    const position = lowerSourceText.indexOf(needle);
-    return position < 0
-      ? []
-      : [lowerSourceText.slice(Math.max(0, position - 180), position + needle.length + 180)];
+    if (!needle) return [];
+    const contexts = [];
+    let position = 0;
+    let occurrences = 0;
+    while ((position = lowerSourceText.indexOf(needle, position)) >= 0 && occurrences < 8) {
+      contexts.push(lowerSourceText.slice(
+        Math.max(0, position - 600),
+        position + needle.length + 600,
+      ));
+      position += needle.length;
+      occurrences += 1;
+    }
+    return contexts;
   });
   if (eventContexts.length === 0) {
     return "根拠ページ本文に候補の出演者名・公演名が見つからない";
@@ -450,7 +459,7 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
   if (
     !isKnownHeavyArtist &&
     !hasHeavySourceContext &&
-    /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター/i.test(eventContextText)
+    /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター/i.test(sourceText)
   ) {
     return "根拠ページがスポーツ・芸能イベントを示し、音楽公演の根拠がない";
   }
@@ -682,6 +691,7 @@ function isKnownEvent(candidate, knownEvents, summaries) {
     !summary.error && normalizeUrl(summary.url) === normalizeUrl(candidate.sourceUrl),
   );
   const sourceTitle = normalizeForMatch([
+    source?.linkTitle,
     source?.title,
     ...(source?.headings ?? []).slice(0, 3),
   ].filter(Boolean).join(" "));
@@ -1013,11 +1023,18 @@ function summarizeHtml(html, pageContext) {
   }
 
   const bodyText = stripTags(html);
+  const scopeEvidence = [];
+  const scopeSignalPattern = /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター/gi;
+  let scopeSignalMatch;
+  while ((scopeSignalMatch = scopeSignalPattern.exec(bodyText)) !== null && scopeEvidence.length < 8) {
+    scopeEvidence.push(getContextWindow(bodyText, scopeSignalMatch.index, 600));
+  }
   const summary = {
     title,
     description,
     imageUrl,
     headings: headings.slice(0, isCompactPrompt ? 8 : 12),
+    scopeEvidence,
   };
 
   if (!isCompactPrompt) {
@@ -1692,7 +1709,11 @@ async function reviewRawCandidatesWithOpenWeight(rawCandidates, summaries, known
         records.push({
           id: candidate?.id || "unknown",
           decision: "codex_review",
-          reasons: ["独立レビューが候補の判定を返さなかったため確認が必要です。"],
+          reasons: [
+            reviews.length === 0
+              ? "独立QAの応答にreviews配列がありません。"
+              : "独立QAの応答に一致する候補IDがありません。返却ID: " + ([...byId.keys()].slice(0, 5).join(", ") || "なし"),
+          ],
           suggestedCorrections: {},
         });
         continue;
