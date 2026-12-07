@@ -441,6 +441,20 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     return "候補のジャンルがPop等の明示的な非ヘヴィ系";
   }
 
+  const isKnownHeavyArtist = candidate.artists.some((artist) =>
+    knownScopeArtistNames.has(normalizeForMatch(artist)),
+  );
+  const hasHeavySourceContext = heavySignalKeywords.some((keyword) =>
+    eventContextText.toLowerCase().includes(keyword.toLowerCase()),
+  );
+  if (
+    !isKnownHeavyArtist &&
+    !hasHeavySourceContext &&
+    /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター/i.test(eventContextText)
+  ) {
+    return "根拠ページがスポーツ・芸能イベントを示し、音楽公演の根拠がない";
+  }
+
   const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText);
   if (locationFailureReason) return locationFailureReason;
 
@@ -626,9 +640,11 @@ function buildKnownEvents() {
   return [...publishedEvents, ...candidateEvents].map((event) => ({
     id: event.id,
     date: event.date ?? null,
+    endDate: event.endDate ?? null,
     prefecture: normalizeForMatch(event.prefecture),
     venue: normalizeForMatch(event.venue),
     artists: event.artists.map((artist) => normalizeForMatch(artist)),
+    tourName: normalizeForMatch(event.tourName),
   }));
 }
 
@@ -655,32 +671,53 @@ function isSameVenue(leftVenue, rightVenue) {
   );
 }
 
-function isKnownEvent(candidate, knownEvents) {
-  if (!candidate.date) {
-    return false;
-  }
-
+function isKnownEvent(candidate, knownEvents, summaries) {
   const candidateArtists = candidate.artists.map((artist) => normalizeForMatch(artist));
   const candidatePrefecture = normalizeForMatch(candidate.prefecture);
   const candidateVenue = normalizeForMatch(candidate.venue);
+  const candidateLabels = [...candidate.artists, candidate.tourName]
+    .map(normalizeForMatch)
+    .filter(Boolean);
+  const source = summaries.find((summary) =>
+    !summary.error && normalizeUrl(summary.url) === normalizeUrl(candidate.sourceUrl),
+  );
+  const sourceTitle = normalizeForMatch([
+    source?.title,
+    ...(source?.headings ?? []).slice(0, 3),
+  ].filter(Boolean).join(" "));
 
   return knownEvents.some((knownEvent) => {
-    if (knownEvent.date !== candidate.date) {
-      return false;
+    const knownTitle = knownEvent.tourName ?? "";
+    const candidateTitle = normalizeForMatch(candidate.tourName || source?.title || "");
+
+    // An undated announcement can duplicate a dated event already recorded
+    // when the event/festival title itself overlaps, not merely the artist.
+    if (!candidate.date) {
+      return candidateTitle.length >= 12 &&
+        knownTitle.length >= 12 &&
+        (knownTitle.includes(candidateTitle) || candidateTitle.includes(knownTitle));
     }
 
-    if (!hasSharedArtist(candidateArtists, knownEvent.artists)) {
-      return false;
+    const knownStart = knownEvent.date;
+    const knownEnd = knownEvent.endDate ?? knownStart;
+    const datesOverlap = Boolean(
+      knownStart && candidate.date >= knownStart && candidate.date <= knownEnd,
+    );
+    if (!datesOverlap) return false;
+
+    if (hasSharedArtist(candidateArtists, knownEvent.artists)) {
+      if (isSameVenue(candidateVenue, knownEvent.venue)) return true;
+      return Boolean(candidatePrefecture && candidatePrefecture === knownEvent.prefecture);
     }
 
-    if (isSameVenue(candidateVenue, knownEvent.venue)) {
-      return true;
-    }
-
-    return Boolean(candidatePrefecture && candidatePrefecture === knownEvent.prefecture);
+    const sourceNamesKnownPerformer = knownEvent.artists.some((artist) =>
+      artist.length >= 4 && sourceTitle.includes(artist),
+    );
+    // A solo/member page can name a performer whose band is already listed
+    // for the same event, even though the candidate uses the band's name.
+    return isSameVenue(candidateVenue, knownEvent.venue) && sourceNamesKnownPerformer;
   });
 }
-
 function getKnownSummary() {
   const published = publishedEvents.slice(-80).map((event) =>
     [
@@ -1298,7 +1335,7 @@ function normalizePriceValue(value) {
   return Number.isFinite(price) && price >= 0 ? price : undefined;
 }
 
-function normalizeCandidate(candidate, knownIds, knownEvents) {
+function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
   const artists = Array.isArray(candidate.artists)
     ? candidate.artists.map((artist) => String(artist).trim()).filter(Boolean)
     : [];
@@ -1427,7 +1464,7 @@ function normalizeCandidate(candidate, knownIds, knownEvents) {
       normalizedCandidate.reviewNotes;
   }
 
-  if (isKnownEvent(normalizedCandidate, knownEvents)) {
+  if (isKnownEvent(normalizedCandidate, knownEvents, summaries)) {
     return null;
   }
 
@@ -1938,6 +1975,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- プロンプトモード: " + promptMode,
     "- 候補生成モデル: " + model,
     "- 独立QAモデル: " + candidateReview.model,
+    "- QA対象候補数: " + candidateReview.records.length,
     "- QA入力概算: 約" + candidateReview.promptTokens.toLocaleString() + " tokens",
     "- QA結果: supported " + candidateReview.records.filter((item) => item.decision === "supported").length +
       " / Codex確認 " + candidateReview.records.filter((item) => item.decision === "codex_review").length +
@@ -2258,15 +2296,12 @@ async function main() {
   const candidateRejectionReasons = [];
   let skipped = skippedReasons.length ? 1 : 0;
   const knownEvents = buildKnownEvents();
-  const candidateReview = await reviewRawCandidatesWithOpenWeight(
-    rawCandidates,
-    summaries,
-    knownArtistNames,
-  );
-  const candidateReviewById = new Map(candidateReview.records.map((review) => [review.id, review]));
+  const eligibleCandidates = [];
 
+  // Remove malformed, past, known-duplicate, and clearly out-of-scope events
+  // before calling the more expensive independent reviewer.
   for (const rawCandidate of rawCandidates) {
-    const candidate = normalizeCandidate(rawCandidate, knownIds, knownEvents);
+    const candidate = normalizeCandidate(rawCandidate, knownIds, knownEvents, summaries);
 
     if (!candidate) {
       skipped += 1;
@@ -2289,7 +2324,29 @@ async function main() {
       candidateRejectionReasons.push(candidate.id + ": " + scopeFailureReason);
       continue;
     }
+    eligibleCandidates.push({ candidate, scopeFailureReason, needsCodexJapanReview });
+  }
 
+  const candidateReview = await reviewRawCandidatesWithOpenWeight(
+    eligibleCandidates.map(({ candidate }) => ({
+      id: candidate.id,
+      artists: candidate.artists,
+      tourName: candidate.tourName,
+      date: candidate.date,
+      prefecture: candidate.prefecture,
+      venue: candidate.venue,
+      genres: candidate.genres,
+      isInternational: candidate.isInternational,
+      sourceName: candidate.sourceName,
+      sourceUrl: candidate.sourceUrl,
+      confidence: candidate.confidence,
+    })),
+    summaries,
+    knownArtistNames,
+  );
+  const candidateReviewById = new Map(candidateReview.records.map((review) => [review.id, review]));
+
+  for (const { candidate, scopeFailureReason, needsCodexJapanReview } of eligibleCandidates) {
     const modelReview = candidateReviewById.get(candidate.id) ?? {
       decision: "codex_review",
       reasons: ["独立レビュー結果が見つかりません。"],
@@ -2304,7 +2361,7 @@ async function main() {
 
     const needsCodexReview =
       needsCodexJapanReview || modelReview.decision === "codex_review";
-    if (needsCodexJapanReview || modelReview.decision === "codex_review") {
+    if (needsCodexReview) {
       candidate.confidence = "low";
       const scopeReason = needsCodexJapanReview
         ? scopeFailureReason.replace(/^Codex確認要:\s*/, "")
@@ -2333,9 +2390,11 @@ async function main() {
     knownEvents.push({
       id: candidate.id,
       date: candidate.date,
+      endDate: candidate.endDate,
       prefecture: normalizeForMatch(candidate.prefecture),
       venue: normalizeForMatch(candidate.venue),
       artists: candidate.artists.map((artist) => normalizeForMatch(artist)),
+      tourName: normalizeForMatch(candidate.tourName),
     });
     candidates.push(candidate);
   }
