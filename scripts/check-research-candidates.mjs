@@ -38,7 +38,7 @@ const server = createServer(async (request, response) => {
 
   if (request.url === "/baseball-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>WINTER EVENT 2099</title><h1>真中満 WINTER EVENT</h1><p>2099-01-02 東京都 TEST HALL 出演者：真中満（東京ヤクルトスワローズ元監督、プロ野球解説者）。ゲスト：球団マスコット。</p>");
+    response.end("<title>WINTER EVENT 2099</title><h1>真中満 WINTER EVENT</h1><p>2099-01-02 東京都 TEST HALL 出演者：真中満。</p><p>" + "イベント概要の補足説明です。 ".repeat(30) + "東京ヤクルトスワローズ元監督、プロ野球解説者。ゲスト：球団マスコット。</p>");
     return;
   }
 
@@ -51,6 +51,12 @@ const server = createServer(async (request, response) => {
   if (request.url === "/known-band-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>SEX MACHINEGUNS 愛知公演</title><h1>SEX MACHINEGUNS</h1><p>2099-01-02 愛知県 TEST HALL / Zepp Nagoya</p>");
+    return;
+  }
+
+  if (request.url === "/member-alias-duplicate-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>人間椅子倶楽部</title><h1>12/20 EVENT 鈴木研一 個人活動情報</h1><p>2026-12-20 神奈川県 CLUB CITTA’ 出演：伊藤政則。GUEST DJ：鈴木研一（人間椅子）。</p>");
     return;
   }
 
@@ -111,7 +117,8 @@ const server = createServer(async (request, response) => {
 
     const isKnownBandCase = receivedRequest.body.model === "auto-adopt-model" || receivedRequest.body.model === "mismatch-model";
     const sourcePath = isKnownBandCase ? "known-band-event"
-      : receivedRequest.body.model === "baseball-event-model" ? "baseball-event"
+      : receivedRequest.body.model === "member-alias-duplicate-model" ? "member-alias-duplicate-event"
+        : receivedRequest.body.model === "baseball-event-model" ? "baseball-event"
         : receivedRequest.body.model === "undated-kit-duplicate-model" ? "undated-kit-event"
           : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
             : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
@@ -126,7 +133,23 @@ const server = createServer(async (request, response) => {
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "baseball-event-model"
+    const candidate = receivedRequest.body.model === "member-alias-duplicate-model"
+      ? {
+          id: "test-ningen-isu-member-event-2026-12-20",
+          artists: ["人間椅子"],
+          tourName: null,
+          date: "2026-12-20",
+          prefecture: "神奈川県",
+          venue: "CLUB CITTA’",
+          genres: ["Heavy Metal"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "band_official",
+          sourceName: "人間椅子 official schedule",
+          confidence: "high",
+          reviewNotes: "鈴木研一が出演する年末イベント。",
+        }
+      : receivedRequest.body.model === "baseball-event-model"
       ? {
           id: "manaka-baseball-talk-2099",
           artists: ["真中満"],
@@ -673,6 +696,29 @@ try {
   assert.match(duplicateKitReport, /追加候補数: 0/, "an undated entry for an already-listed festival is discarded");
   assert.match(duplicateKitReport, /QA対象候補数: 0/, "known duplicates do not consume reviewer calls");
   assert.deepEqual(requestHistory.map((item) => item.body.model), ["undated-kit-duplicate-model"], "known duplicates are removed before the independent reviewer");
+
+  const memberAliasInput = path.join(temp, "member-alias-duplicate-links.md");
+  await writeFile(memberAliasInput, "#### Artist official schedule\n\n- 鈴木研一 個人活動情報\nhttp://127.0.0.1:" + port + "/member-alias-duplicate-event\n");
+  requestHistory.length = 0;
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + memberAliasInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "member-alias-duplicate-model",
+      },
+    },
+  );
+  const memberAliasReport = await readFile(report, "utf8");
+  assert.match(memberAliasReport, /追加候補数: 0/, "a band member's appearance at an already-listed date and venue is discarded");
+  assert.match(memberAliasReport, /重複\/不正で除外: 1/, "the member-name duplicate is discarded before the QA stage");
+  assert.match(memberAliasReport, /QA対象候補数: 0/, "member-name duplicates do not consume reviewer calls");
+  assert.deepEqual(requestHistory.map((item) => item.body.model), ["member-alias-duplicate-model"], "the independent reviewer is not called for a member-name duplicate");
 
   const ambiguousJapanInput = path.join(temp, "ambiguous-japan-links.md");
   await writeFile(ambiguousJapanInput, "#### Venue schedule\n\n- SEX MACHINEGUNS Live 2099\nhttp://127.0.0.1:" + port + "/ambiguous-japan-event\n");
