@@ -110,6 +110,9 @@ const llmBaseUrl = (
   process.env.OPENAI_BASE_URL ||
   "https://api.openai.com/v1"
 ).replace(/\/+$/, "");
+const candidateReviewModel =
+  process.env.CANDIDATE_REVIEW_LLM_MODEL ||
+  (isLoopbackUrl(llmBaseUrl) ? "qwen3:8b" : null);
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const today = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Tokyo",
@@ -1529,22 +1532,155 @@ function discardResponseBody(body) {
   }
 }
 
-async function stopLocalModelAfterTimeout() {
+async function stopLocalModelAfterTimeout(modelToStop = model) {
   const cli = process.env.OLLAMA_CLI_PATH || "ollama";
-  console.error(`[candidate-collection] stage=llm_runner_stop status=start model=${model}`);
+  console.error("[candidate-collection] stage=llm_runner_stop status=start model=" + modelToStop);
 
   try {
-    await runFile(cli, ["stop", model], { timeout: 30_000 });
-    console.error(`[candidate-collection] stage=llm_runner_stop status=complete model=${model}`);
+    await runFile(cli, ["stop", modelToStop], { timeout: 30_000 });
+    console.error("[candidate-collection] stage=llm_runner_stop status=complete model=" + modelToStop);
   } catch (error) {
     console.error(
-      `[candidate-collection] stage=llm_runner_stop status=failed model=${model} error=${error instanceof Error ? error.name : "unknown"}`,
+      "[candidate-collection] stage=llm_runner_stop status=failed model=" +
+        modelToStop + " error=" + (error instanceof Error ? error.name : "unknown"),
     );
   }
 }
 
-async function callCandidateLlm(prompt) {
-  if (promptOnly) {
+function buildCandidateReviewPrompt(rawCandidates, summaries, knownArtistNames) {
+  const reviewInput = rawCandidates.map((candidate) => {
+    const artistNames = Array.isArray(candidate?.artists) ? candidate.artists : [];
+    const exactUrl = normalizeUrl(candidate?.sourceUrl || "");
+    const matchingSummaries = summaries
+      .filter((summary) => {
+        if (exactUrl && normalizeUrl(summary.url || "") === exactUrl) return true;
+        const content = [summary.title, summary.linkTitle, summary.text, summary.bodyText].join(" ");
+        return artistNames.some((artist) =>
+          normalizeForMatch(content).includes(normalizeForMatch(String(artist))) &&
+          (!candidate.date || content.includes(candidate.date)),
+        );
+      })
+      .slice(0, 2)
+      .map((summary) => ({
+        sourceName: summary.sourceName,
+        title: summary.linkTitle || summary.title || null,
+        url: summary.url,
+        description: summary.description || null,
+        headings: (summary.headings || []).slice(0, 5),
+        excerpt: truncateText(summary.text || summary.bodyText || "", 5000),
+      }));
+    return {
+      candidate: {
+        id: candidate?.id,
+        artists: candidate?.artists,
+        tourName: candidate?.tourName,
+        date: candidate?.date,
+        prefecture: candidate?.prefecture,
+        venue: candidate?.venue,
+        genres: candidate?.genres,
+        isInternational: candidate?.isInternational,
+        sourceName: candidate?.sourceName,
+        sourceUrl: candidate?.sourceUrl,
+        confidence: candidate?.confidence,
+      },
+      knownHeavyArtist: artistNames.some((artist) =>
+        knownArtistNames.has(normalizeForMatch(String(artist))),
+      ),
+      evidence: matchingSummaries,
+    };
+  });
+  return [
+    "独立したOpen-weight Candidate QA Reviewerとして、各候補を根拠ページと照合する。",
+    "公開・採用を決める役割ではない。明白な非音楽イベントだけrejectし、情報矛盾やジャンル不明はcodex_reviewにする。",
+    "supportedは日本公演で、出演者・日付・会場・都道府県が根拠に一致し、かつメタル/ハードロック/関連ヘヴィ音楽の根拠がある場合のみ。",
+    "knownHeavyArtistがtrueなら既存データで国内ヘヴィ系アーティストとして確認済み。未確認アーティストについて会場やチケット分類だけからメタルと推定しない。",
+    "会場と都道府県が矛盾、日付や出演者が根拠にない、開催地が国外/不明、ジャンル根拠が弱い場合はcodex_review。明白な野球、芸能、トーク、一般ポップ公演などはreject。",
+    "候補値を勝手に修正しない。根拠に明記された修正案だけsuggestedCorrectionsへ入れる。",
+    "reasonは短い日本語。出力JSONのみ。",
+    '形: {"reviews":[{"id":"candidate-id","decision":"supported|codex_review|reject","reasons":["..."],"suggestedCorrections":{}}]}',
+    "候補と公式ページ抜粋:",
+    JSON.stringify(reviewInput),
+  ].join("\n");
+}
+
+async function reviewRawCandidatesWithOpenWeight(rawCandidates, summaries, knownArtistNames) {
+  const batchSize = 4;
+  const records = [];
+  let promptTokens = 0;
+  const reviewerConfigured = Boolean(candidateReviewModel && candidateReviewModel !== model);
+
+  if (!reviewerConfigured) {
+    return {
+      model: candidateReviewModel || "未設定",
+      promptTokens,
+      records: rawCandidates.map((candidate) => ({
+        id: candidate?.id || "unknown",
+        decision: "codex_review",
+        reasons: ["独立レビュー用の別モデルが設定されていません。"],
+        suggestedCorrections: {},
+      })),
+    };
+  }
+
+  for (let start = 0; start < rawCandidates.length; start += batchSize) {
+    const batch = rawCandidates.slice(start, start + batchSize);
+    const prompt = buildCandidateReviewPrompt(batch, summaries, knownArtistNames);
+    promptTokens += estimateTokens(prompt);
+    let parsed;
+    try {
+      parsed = await callCandidateLlm(prompt, {
+        requestModel: candidateReviewModel,
+        stage: "openweight_qa",
+        systemPrompt:
+          "You are a skeptical independent event-data reviewer. /no_think Return JSON only. Use only supplied source evidence. Never invent or silently fix facts.",
+      });
+    } catch (error) {
+      const reason = "独立レビューの呼び出し失敗: " +
+        (error instanceof Error ? error.message : "unknown");
+      records.push(...batch.map((candidate) => ({
+        id: candidate?.id || "unknown",
+        decision: "codex_review",
+        reasons: [reason],
+        suggestedCorrections: {},
+      })));
+      continue;
+    }
+
+    const reviews = Array.isArray(parsed?.reviews) ? parsed.reviews : [];
+    const byId = new Map(reviews.filter((review) => typeof review?.id === "string").map((review) => [review.id, review]));
+    for (const candidate of batch) {
+      const review = byId.get(candidate?.id);
+      const allowed = new Set(["supported", "codex_review", "reject"]);
+      if (!review || !allowed.has(review.decision)) {
+        records.push({
+          id: candidate?.id || "unknown",
+          decision: "codex_review",
+          reasons: ["独立レビューが候補の判定を返さなかったため確認が必要です。"],
+          suggestedCorrections: {},
+        });
+        continue;
+      }
+      records.push({
+        id: candidate.id,
+        decision: review.decision,
+        reasons: Array.isArray(review.reasons) ? review.reasons.map(String).slice(0, 3) : [],
+        suggestedCorrections:
+          review.suggestedCorrections && typeof review.suggestedCorrections === "object"
+            ? review.suggestedCorrections
+            : {},
+      });
+    }
+  }
+  return { model: candidateReviewModel, promptTokens, records };
+}
+
+async function callCandidateLlm(prompt, options = {}) {
+  const requestModel = options.requestModel ?? model;
+  const systemPrompt = options.systemPrompt ??
+    "You extract Japan metal and heavy music live event candidates. /no_think Return JSON only. Never invent facts.";
+  const stage = options.stage ?? "llm";
+
+  if (promptOnly && stage === "llm") {
     return { candidates: [], skippedReason: "prompt-only mode; candidate LLM request was skipped." };
   }
 
@@ -1556,57 +1692,47 @@ async function callCandidateLlm(prompt) {
   }
 
   const headers = { "Content-Type": "application/json" };
-  if (apiKey) {
-    headers.Authorization = `Bearer ${apiKey}`;
-  }
-
+  if (apiKey) headers.Authorization = "Bearer " + apiKey;
   if (!Number.isFinite(llmTimeoutMs) || llmTimeoutMs <= 0) {
     throw new Error("CANDIDATE_LLM_TIMEOUT_MS must be a positive finite number");
   }
 
-  const outputTokenLimit = Math.min(
-    4096,
-    Math.max(3072, 8192 - estimateTokens(prompt) - 512),
-  );
+  const outputTokenLimit = Math.min(4096, Math.max(3072, 8192 - estimateTokens(prompt) - 512));
   const startedAt = Date.now();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), llmTimeoutMs);
-  console.error(`[candidate-collection] stage=llm status=start model=${model} timeout_ms=${llmTimeoutMs} output_tokens=${outputTokenLimit}`);
+  console.error(
+    "[candidate-collection] stage=" + stage + " status=start model=" + requestModel +
+      " timeout_ms=" + llmTimeoutMs + " output_tokens=" + outputTokenLimit,
+  );
   let response;
 
   try {
-    response = await sendChatCompletionRequest(`${llmBaseUrl}/chat/completions`, {
+    response = await sendChatCompletionRequest(llmBaseUrl + "/chat/completions", {
       method: "POST",
       signal: controller.signal,
       headers,
       body: JSON.stringify({
-        model,
+        model: requestModel,
         temperature: 0.1,
         ...(isLoopbackUrl(llmBaseUrl) ? { reasoning_effort: "none" } : {}),
         max_tokens: outputTokenLimit,
         stream: true,
         response_format: { type: "json_object" },
         messages: [
-          {
-            role: "system",
-            content:
-              "You extract Japan metal and heavy music live event candidates. /no_think Return JSON only. Never invent facts.",
-          },
-          {
-            role: "user",
-            content: prompt,
-          },
+          { role: "system", content: systemPrompt },
+          { role: "user", content: prompt },
         ],
       }),
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
+    if (!response.ok) throw new Error("HTTP " + response.status);
     const content = await readChatCompletionStream(response);
     response.cleanup();
-    console.error(`[candidate-collection] stage=llm status=complete model=${model} elapsed_ms=${Date.now() - startedAt}`);
+    console.error(
+      "[candidate-collection] stage=" + stage + " status=complete model=" + requestModel +
+        " elapsed_ms=" + (Date.now() - startedAt),
+    );
     return extractJsonObject(content);
   } catch (error) {
     response?.cleanup();
@@ -1614,14 +1740,15 @@ async function callCandidateLlm(prompt) {
     const elapsedMs = Date.now() - startedAt;
     const timedOut = controller.signal.aborted;
     console.error(
-      `[candidate-collection] stage=llm status=failed model=${model} elapsed_ms=${elapsedMs} timeout_ms=${llmTimeoutMs} reason=${timedOut ? "timeout" : "request_error"}`,
+      "[candidate-collection] stage=" + stage + " status=failed model=" + requestModel +
+        " elapsed_ms=" + elapsedMs + " timeout_ms=" + llmTimeoutMs +
+        " reason=" + (timedOut ? "timeout" : "request_error"),
     );
-    if (timedOut && isLoopbackUrl(llmBaseUrl)) {
-      await stopLocalModelAfterTimeout();
-    }
+    if (timedOut && isLoopbackUrl(llmBaseUrl)) await stopLocalModelAfterTimeout(requestModel);
     const message = timedOut
-      ? `Candidate LLM request timed out after ${llmTimeoutMs}ms (model=${model})`
-      : `Candidate LLM request failed (model=${model}, error=${error instanceof Error ? error.name : "unknown"})`;
+      ? "Candidate LLM request timed out after " + llmTimeoutMs + "ms (model=" + requestModel + ")"
+      : "Candidate LLM request failed (model=" + requestModel + ", error=" +
+        (error instanceof Error ? error.name : "unknown") + ")";
     throw new Error(message, { cause: error });
   } finally {
     clearTimeout(timeout);
@@ -1772,7 +1899,7 @@ function buildPromptBatches(summaries, knownSummary, tokenBudget) {
   return batches;
 }
 
-function buildReport({ sections, summaries, candidates, autoAdoptedCount, skipped, skippedReason, prompt, promptBatches, promptBatchTokenCounts, completedLlmBatchCount, failedLlmBatchIndex }) {
+function buildReport({ sections, summaries, candidates, autoAdoptedCount, skipped, skippedReason, prompt, promptBatches, promptBatchTokenCounts, completedLlmBatchCount, failedLlmBatchIndex, candidateReview }) {
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
   const pilotSourceNames = new Set([
     "仙台MACANA（国内広域確認）",
@@ -1809,7 +1936,12 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- リンク候補ゼロのソース数: " + sections.filter((section) => section.entries.length === 0 && !section.error).length,
     "- リンク収集失敗ソース数: " + sections.filter((section) => section.error).length,
     "- プロンプトモード: " + promptMode,
-    "- 生成モデル: " + model,
+    "- 候補生成モデル: " + model,
+    "- 独立QAモデル: " + candidateReview.model,
+    "- QA入力概算: 約" + candidateReview.promptTokens.toLocaleString() + " tokens",
+    "- QA結果: supported " + candidateReview.records.filter((item) => item.decision === "supported").length +
+      " / Codex確認 " + candidateReview.records.filter((item) => item.decision === "codex_review").length +
+      " / reject " + candidateReview.records.filter((item) => item.decision === "reject").length,
     "- モデル入力バッチ数: " + promptBatches.length,
     "- バッチ実行・完了数: " + promptBatchTokenCounts.length + " / " + completedLlmBatchCount,
     "- 失敗バッチ: " + (failedLlmBatchIndex ? failedLlmBatchIndex + " / " + promptBatches.length : "なし"),
@@ -1825,6 +1957,11 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "",
     "発見用ソースは候補探索の入口です。公演情報が具体的でも範囲が曖昧な候補は低確信度・要確認として表示します。",
     "",
+    "## Open-weight QA reviewer",
+    "",
+    ...candidateReview.records.map((item) => "- " + item.id + " — " + item.decision + ": " + item.reasons.join(" / ") +
+      (Object.keys(item.suggestedCorrections || {}).length ? "（修正案: " + JSON.stringify(item.suggestedCorrections) + "）" : "")),
+    ...(candidateReview.records.length ? [""] : ["- QA対象なし", ""]),
     "## ソース別結果",
     "",
     "| ソース | リンク | 要約成功 | 要約失敗 | 未選定 | 候補 | 状態 |",
@@ -1963,7 +2100,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     lines.push("- 候補生成スキップ理由: " + skippedReason, "");
   }
 
-  lines.push("## 今回の候補と確認先", "");
+  lines.push("## Open-weight candidate generator — 候補と確認先", "");
   if (candidates.length === 0) {
     lines.push("- 新規候補なし");
   } else {
@@ -2121,6 +2258,12 @@ async function main() {
   const candidateRejectionReasons = [];
   let skipped = skippedReasons.length ? 1 : 0;
   const knownEvents = buildKnownEvents();
+  const candidateReview = await reviewRawCandidatesWithOpenWeight(
+    rawCandidates,
+    summaries,
+    knownArtistNames,
+  );
+  const candidateReviewById = new Map(candidateReview.records.map((review) => [review.id, review]));
 
   for (const rawCandidate of rawCandidates) {
     const candidate = normalizeCandidate(rawCandidate, knownIds, knownEvents);
@@ -2147,13 +2290,33 @@ async function main() {
       continue;
     }
 
-    if (needsCodexJapanReview) {
-      candidate.confidence = "low";
-      candidate.reviewNotes = "Codex確認要（日本国内公演か）: " + scopeFailureReason.replace(/^Codex確認要:\s*/, "") +
-        "。公式ページで開催地を確認してください。 " + candidate.reviewNotes;
+    const modelReview = candidateReviewById.get(candidate.id) ?? {
+      decision: "codex_review",
+      reasons: ["独立レビュー結果が見つかりません。"],
+    };
+    if (modelReview.decision === "reject") {
+      skipped += 1;
+      candidateRejectionReasons.push(
+        candidate.id + ": Open-weight QA reject — " + modelReview.reasons.join(" / "),
+      );
+      continue;
     }
 
-    const autoAdoptionEvidence = needsCodexJapanReview
+    const needsCodexReview =
+      needsCodexJapanReview || modelReview.decision === "codex_review";
+    if (needsCodexJapanReview || modelReview.decision === "codex_review") {
+      candidate.confidence = "low";
+      const scopeReason = needsCodexJapanReview
+        ? scopeFailureReason.replace(/^Codex確認要:\s*/, "")
+        : modelReview.reasons.join(" / ");
+      candidate.reviewNotes = "Codex確認要（Open-weight QA）: " + scopeReason +
+        "。公式ページで確認してください。 " + candidate.reviewNotes;
+    } else {
+      candidate.reviewNotes = "Open-weight QA（" + candidateReview.model +
+        "）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 " + candidate.reviewNotes;
+    }
+
+    const autoAdoptionEvidence = needsCodexReview
       ? null
       : getAutoAdoptionEvidence(candidate, summaries, knownArtistNames);
     if (autoAdoptionEvidence) {
@@ -2195,6 +2358,7 @@ async function main() {
       promptBatchTokenCounts,
       completedLlmBatchCount,
       failedLlmBatchIndex,
+      candidateReview,
     }),
   );
   if (failedLlmBatchIndex && completedLlmBatchCount === 0) {
