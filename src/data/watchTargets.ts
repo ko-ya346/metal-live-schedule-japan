@@ -64,6 +64,9 @@ export const priorityArtistKeywords = [
     "Mardelas",
     "Tears Of Tragedy",
     "ASTERISM",
+    "兀突骨",
+    "Gotsu Totsu Kotsu",
+    "GOTSU TOTSU KOTSU",
 ] as const;
 
 export const discoveryArtistKeywords = [
@@ -96,6 +99,14 @@ export const priorityArtistSources: WatchSource[] = [
         region: "nationwide",
         priority: "high",
         notes: "人間椅子の公式ライブ情報。毎回確認する。",
+    },
+    {
+        name: "兀突骨 eplus",
+        url: "https://eplus.jp/sf/word/0000037160",
+        type: "ticket",
+        region: "nationwide",
+        priority: "high",
+        notes: "兀突骨の公演一覧。公式Xの手動確認とあわせて毎回確認する。",
     },
     {
         name: "SEX MACHINEGUNS official",
@@ -455,6 +466,14 @@ export const manualSnsSources: WatchSource[] = [
         region: "nationwide",
         priority: "medium",
         notes: "H.I.P.の来日告知を手動で確認する。",
+    },
+    {
+        name: "兀突骨 official X",
+        url: "https://x.com/GotsuMetal",
+        type: "sns",
+        region: "nationwide",
+        priority: "high",
+        notes: "兀突骨のライブ告知を手動で毎回確認する。",
     },
     {
         name: "アイリフドーパ official X",
