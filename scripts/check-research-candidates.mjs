@@ -7,11 +7,22 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 
-const run = promisify(execFile);
+const exec = promisify(execFile);
+const run = (file, args, options = {}) => {
+  const environment = options.env || process.env;
+  return exec(file, args, {
+    ...options,
+    env: {
+      ...environment,
+      CANDIDATE_REVIEW_LLM_MODEL: "fixture-reviewer",
+    },
+  });
+};
 const batchPromptTokenBudget = 3000;
 const temp = await mkdtemp(path.join(tmpdir(), "research-candidates-check-"));
 let receivedRequest = null;
 let receivedRequestCount = 0;
+const requestHistory = [];
 let partialTimeoutRequestCount = 0;
 let malformedJsonRequestCount = 0;
 let timedOutConnectionClosed = false;
@@ -71,7 +82,8 @@ const server = createServer(async (request, response) => {
     let body = "";
     for await (const chunk of request) body += chunk;
     receivedRequest = { headers: request.headers, body: JSON.parse(body) };
-    receivedRequestCount += 1;
+    requestHistory.push(receivedRequest);
+    if (receivedRequest.body.model !== "fixture-reviewer") receivedRequestCount += 1;
     const shouldTimeout = receivedRequest.body.model === "timeout-model" ||
       (receivedRequest.body.model === "partial-timeout-model" && ++partialTimeoutRequestCount === 2);
     const shouldReturnMalformedJson = receivedRequest.body.model === "malformed-json-model" &&
@@ -245,7 +257,18 @@ const server = createServer(async (request, response) => {
           confidence: "high",
           reviewNotes: "公式ページで全日程確認済み。",
         };
-    const content = shouldReturnMalformedJson ? "{\"candidates\": [}" : JSON.stringify({ candidates: [candidate] });
+    const reviewerIds = [...receivedRequest.body.messages[1].content.matchAll(/"id":"([^"]+)"/g)]
+      .map((match) => match[1]);
+    const content = receivedRequest.body.model === "fixture-reviewer"
+      ? JSON.stringify({
+          reviews: reviewerIds.map((id) => ({
+            id,
+            decision: "supported",
+            reasons: ["fixture reviewer passed"],
+            suggestedCorrections: {},
+          })),
+        })
+      : shouldReturnMalformedJson ? "{\"candidates\": [}" : JSON.stringify({ candidates: [candidate] });
     response.writeHead(200, { "Content-Type": "text/event-stream" });
     response.write(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`);
     response.end("data: [DONE]\n\n");
@@ -281,26 +304,35 @@ try {
         CANDIDATE_LLM_API_KEY: "",
         CANDIDATE_LLM_BASE_URL: `http://127.0.0.1:${port}/v1`,
         CANDIDATE_LLM_MODEL: "fixture-model",
+        CANDIDATE_REVIEW_LLM_MODEL: "fixture-reviewer",
       },
     },
   );
 
   assert.ok(receivedRequest, "local candidate LLM was called");
-  assert.equal(receivedRequest.headers.authorization, undefined, "localhost does not require an API key");
-  assert.equal(receivedRequest.body.model, "fixture-model");
-  assert.equal(receivedRequest.body.stream, true);
-  assert.equal(receivedRequest.body.reasoning_effort, "none");
-  assert.ok(receivedRequest.body.max_tokens > 3072 && receivedRequest.body.max_tokens <= 4096, "available context is allocated to concise model output");
-  assert.match(receivedRequest.body.messages[0].content, /\/no_think/);
-  assert.match(JSON.stringify(receivedRequest.body.messages), /direct ticket purchase\/application URL/, "the model receives ticket-link grounding rules");
-  assert.match(JSON.stringify(receivedRequest.body.messages), /explicitly state the current status/, "the model must ground ticket availability in captured pages");
-  assert.match(JSON.stringify(receivedRequest.body.messages), /Do not infer it from a venue name/, "the model must not guess a prefecture from the venue name");
-  assert.match(JSON.stringify(receivedRequest.body.messages), /Only create candidates for events in Japan/, "the model must exclude foreign-only tours");
-  assert.match(JSON.stringify(receivedRequest.body.messages), /Every non-null event date, venue, and prefecture must be visible/, "event location fields must be grounded in the captured source");
-  assert.deepEqual(receivedRequest.body.response_format, { type: "json_object" });
+  assert.equal(requestHistory.length, 2, "generator and independent reviewer are called separately");
+  const generatorRequest = requestHistory[0];
+  const reviewerRequest = requestHistory[1];
+  assert.equal(generatorRequest.headers.authorization, undefined, "localhost does not require an API key");
+  assert.equal(generatorRequest.body.model, "fixture-model");
+  assert.equal(reviewerRequest.body.model, "fixture-reviewer");
+  assert.equal(generatorRequest.body.stream, true);
+  assert.equal(generatorRequest.body.reasoning_effort, "none");
+  assert.ok(generatorRequest.body.max_tokens > 3072 && generatorRequest.body.max_tokens <= 4096, "available context is allocated to concise model output");
+  assert.match(generatorRequest.body.messages[0].content, /\/no_think/);
+  assert.match(JSON.stringify(generatorRequest.body.messages), /direct ticket purchase\/application URL/, "the model receives ticket-link grounding rules");
+  assert.match(JSON.stringify(generatorRequest.body.messages), /explicitly state the current status/, "the model must ground ticket availability in captured pages");
+  assert.match(JSON.stringify(generatorRequest.body.messages), /Do not infer it from a venue name/, "the model must not guess a prefecture from the venue name");
+  assert.match(JSON.stringify(generatorRequest.body.messages), /Only create candidates for events in Japan/, "the model must exclude foreign-only tours");
+  assert.match(JSON.stringify(generatorRequest.body.messages), /Every non-null event date, venue, and prefecture must be visible/, "event location fields must be grounded in the captured source");
+  assert.match(reviewerRequest.body.messages[0].content, /independent event-data reviewer/);
+  assert.match(reviewerRequest.body.messages[1].content, /test-metal-2099-tokyo/);
+  assert.deepEqual(generatorRequest.body.response_format, { type: "json_object" });
   const reportText = await readFile(report, "utf8");
   assert.match(reportText, /生成モデル: fixture-model/);
+  assert.match(reportText, /独立QAモデル: fixture-reviewer/);
   assert.match(reportText, /test-metal-2099-tokyo/);
+  assert.match(reportText, /supported: fixture reviewer passed/);
 
   const batchInput = path.join(temp, "batch-research-links.md");
   await writeFile(
@@ -571,7 +603,7 @@ try {
   const ambiguousJapanBlock = ambiguousJapanCandidates.split('id: "sex-machineguns-sendai-2099"')[1]?.split("\n    },")[0] ?? "";
   assert.match(ambiguousJapanBlock, /reviewStatus: "review_needed"/, "unclear domestic locations stay in the review queue");
   assert.match(ambiguousJapanBlock, /confidence: "low"/, "unclear or inferred prefectures are marked low confidence");
-  assert.match(ambiguousJapanBlock, /Codex確認要（日本国内公演か）/, "Codex is asked to verify unclear domestic locations");
+  assert.match(ambiguousJapanBlock, /Codex確認要（Open-weight QA）/, "Codex is asked to verify unclear domestic locations");
   assert.doesNotMatch(ambiguousJapanBlock, /reviewStatus: "published"/, "Codex review candidates cannot be auto-adopted");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
@@ -596,7 +628,7 @@ try {
     const candidateBlock = writtenCandidates.split('id: "sex-machineguns-2099-aichi-test"')[1]?.split("\n    },")[0] ?? "";
     assert.match(candidateBlock, new RegExp(`reviewStatus: "${expectedStatus}"`));
     if (fixtureModel === "mismatch-model") {
-      assert.match(candidateBlock, /Codex確認要（日本国内公演か）/, "an unsupported prefecture is routed to Codex instead of auto-adopted");
+      assert.match(candidateBlock, /Codex確認要（Open-weight QA）/, "an unsupported prefecture is routed to Codex instead of auto-adopted");
     }
     const writtenEvents = await readFile(eventsFile, "utf8");
     if (expectedStatus === "published") {

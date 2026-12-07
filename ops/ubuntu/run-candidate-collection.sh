@@ -70,14 +70,14 @@ npm run build
   echo
   echo "Ubuntuのopen-weightモデルが定期収集した候補と、自動採用条件を満たした公開イベントの提案です。公開サイトへの反映はこのPRを人間がマージした後です。"
   echo
-  echo "## Open-weight output"
+  echo "## Open-weight candidate generator"
   echo
   cat candidate-report.md
   echo
-  if grep -Fq "Codex確認要（日本国内公演か）" candidate-report.md; then
+  if grep -Fq "Codex確認要（" candidate-report.md; then
     echo "## Codex review requested"
     echo
-    echo "開催地から日本公演かを機械判定できなかった候補があります。Codexが根拠ページを確認し、海外公演または根拠不足なら対象外、国内公演なら根拠をコメントしてください。Codex review は自動起動されないため、このラベルはレビュー待ちの目印です。"
+    echo "独立Open-weight QAが情報の不一致や対象範囲の不確実さを検出しました。Codexが該当候補の根拠ページを確認し、修正・対象外・候補維持をPRで判断してください。このラベルはレビュー待ちの目印です。"
     echo
   fi
   echo "## Human review"
@@ -123,11 +123,11 @@ pr_url="$(gh pr create --repo "$repo" --base main --head "$branch" \
   --title "候補イベントを追加する $today" --body-file candidate-pr.md)"
 echo "$pr_url"
 
-if grep -Fq "Codex確認要（日本国内公演か）" candidate-report.md; then
+if grep -Fq "Codex確認要（" candidate-report.md; then
   codex_label="needs-codex-review"
   if ! gh label list --repo "$repo" --limit 100 --json name --jq '.[].name' | grep -Fxq "$codex_label"; then
     gh label create "$codex_label" --repo "$repo" --color "6f42c1" \
-      --description "Codex must verify ambiguous Japan-event location evidence before human merge."
+      --description "Codex must verify candidate facts or scope flagged by the independent open-weight reviewer."
   fi
   gh pr edit "$pr_url" --repo "$repo" --add-label "$codex_label"
 fi
