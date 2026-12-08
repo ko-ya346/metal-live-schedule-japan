@@ -323,8 +323,22 @@ const japaneseCityNames = [
 const japanShowAnnouncementPattern = /\b(?:japan(?:\s+(?:tour|shows?|dates?|gigs?|concerts?|leg|festival|20\d{2}))|(?:tour|shows?|dates?|gigs?|concerts?|leg)\s+in\s+japan)\b|日本(?:公演|ツアー|開催|上陸)|来日(?:公演|決定|ツアー)|国内(?:公演|ツアー|開催)/i;
 const explicitForeignTourPattern = /\b(?:north america|south america|european? tour|europe|united states|usa|canada|mexico|uk tour|united kingdom|australia|new zealand)\b/i;
 
+function hasKnownVenuePrefecture(candidate) {
+  if (!candidate.venue || !candidate.prefecture) return false;
+  const candidateVenue = normalizeForMatch(candidate.venue);
+  if (candidateVenue.length < 5) return false;
+
+  return publishedEvents.some((event) => {
+    if (event.prefecture !== candidate.prefecture || !event.venue) return false;
+    const knownVenue = normalizeForMatch(event.venue);
+    return knownVenue.length >= 5 &&
+      (knownVenue === candidateVenue || knownVenue.includes(candidateVenue) || candidateVenue.includes(knownVenue));
+  });
+}
+
 function getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText) {
   const normalizedSource = normalizeForMatch(sourceText);
+  const knownVenueMatchesPrefecture = hasKnownVenuePrefecture(candidate);
   if (candidate.date && !hasExplicitDateEvidence(sourceText, candidate.date)) {
     return "根拠ページに候補の日付が確認できない";
   }
@@ -332,7 +346,7 @@ function getCandidateJapanLocationFailureReason(candidate, sourceText, eventCont
     return "根拠ページに候補の会場名が確認できない";
   }
   const hasGroundedPrefecture = !candidate.prefecture ||
-    normalizedSource.includes(normalizeForMatch(candidate.prefecture));
+    normalizedSource.includes(normalizeForMatch(candidate.prefecture)) || knownVenueMatchesPrefecture;
 
   const normalizedContext = normalizeForMatch(eventContextText);
   const hasJapanesePrefecture = japanesePrefectureNames.some((name) =>
@@ -343,7 +357,8 @@ function getCandidateJapanLocationFailureReason(candidate, sourceText, eventCont
   );
   const hasExplicitJapanShow = japanShowAnnouncementPattern.test(eventContextText);
   const hasDateAndVenue = Boolean(candidate.date && candidate.venue);
-  const hasJapaneseLocation = hasJapanesePrefecture || hasExplicitJapanShow || (hasDateAndVenue && hasJapaneseCity);
+  const hasJapaneseLocation = hasJapanesePrefecture || hasExplicitJapanShow ||
+    (hasDateAndVenue && hasJapaneseCity) || knownVenueMatchesPrefecture;
 
   if (!hasJapaneseLocation && explicitForeignTourPattern.test(eventContextText)) {
     return candidate.date || candidate.venue
