@@ -23029,5 +23029,46 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "摩天楼オペラ公式告知で2027-04-03、SPACE ODD、17:00開場/17:30開演を確認。FC Club摩天楼会員限定で一般発売なしと明記。条件をページ内に示す前提で公開データへ追加。",
         "collectedAt": "2026-12-05",
         "reviewedAt": "2026-12-05"
-    }
+    },
+    {
+        id: "harem-scarem-japan-tour-2027-04-08-tokyo",
+        artists: [
+            "HAREM SCAREM",
+        ],
+        tourName: "HAREM SCAREM JAPAN TOUR 2027 「Rise From The Wreckage」",
+        date: "2027-04-08",
+        endDate: null,
+        prefecture: "東京都",
+        venue: "CLUB CITTA'",
+        genres: [
+            "Hard Rock",
+        ],
+        isInternational: true,
+        ticketUrl: "https://clubcitta.co.jp/schedule/1871",
+        ticketLinks: [
+                        {
+                provider: "pia",
+                url: "https://ticket-pia.com/",
+                affiliateUrl: null,
+                price: 12500,
+                saleStartsAt: "2026-12-13",
+                saleStatus: "on_sale",
+                saleEndsAt: null,
+                priority: 1,
+            },
+        ],
+        imageUrl: "https://s3-citta-contents.s3.ap-northeast-1.amazonaws.com/laravel/clubcitta.co.jp/news/main_images/UtGmnTT4O9itHd9iysaVM4RJAL3POLOevJBrlHKW.webp",
+        organizerName: "CLUB CITTA'",
+        organizerUrl: "https://clubcitta.co.jp/",
+        officialUrl: null,
+        sourceUrl: "https://clubcitta.co.jp/information/447",
+        sourceType: "venue",
+        sourceName: "Club Citta NEWS",
+        confidence: "low",
+        eventStatus: "scheduled",
+        reviewStatus: "review_needed",
+        reviewNotes: "Codex確認要（Open-weight QA）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない。公式ページで確認してください。 Open-weight生成メモ（未検証）: 国際アーティストの日本公演。",
+        collectedAt: "2026-12-08",
+        reviewedAt: null,
+    },
 ];
