@@ -1800,6 +1800,7 @@ async function callCandidateLlm(prompt, options = {}) {
       " timeout_ms=" + llmTimeoutMs + " output_tokens=" + outputTokenLimit,
   );
   let response;
+  let content = "";
 
   try {
     response = await sendChatCompletionRequest(llmBaseUrl + "/chat/completions", {
@@ -1821,13 +1822,14 @@ async function callCandidateLlm(prompt, options = {}) {
     });
 
     if (!response.ok) throw new Error("HTTP " + response.status);
-    const content = await readChatCompletionStream(response);
+    content = await readChatCompletionStream(response);
     response.cleanup();
+    const parsed = extractJsonObject(content);
     console.error(
       "[candidate-collection] stage=" + stage + " status=complete model=" + requestModel +
         " elapsed_ms=" + (Date.now() - startedAt),
     );
-    return extractJsonObject(content);
+    return parsed;
   } catch (error) {
     response?.cleanup();
     discardResponseBody(response?.body);
@@ -1836,7 +1838,8 @@ async function callCandidateLlm(prompt, options = {}) {
     console.error(
       "[candidate-collection] stage=" + stage + " status=failed model=" + requestModel +
         " elapsed_ms=" + elapsedMs + " timeout_ms=" + llmTimeoutMs +
-        " reason=" + (timedOut ? "timeout" : "request_error"),
+        " reason=" + (timedOut ? "timeout" : error instanceof SyntaxError ? "malformed_json" : "request_error") +
+        " output_chars=" + content.length,
     );
     if (timedOut && isLoopbackUrl(llmBaseUrl)) await stopLocalModelAfterTimeout(requestModel);
     const safeErrorDetail = error instanceof SyntaxError
