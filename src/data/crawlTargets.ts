@@ -55,11 +55,11 @@ export const crawlTargets: CrawlTarget[] = [
         id: "club-citta",
         name: "Club Citta",
         type: "venue",
-        url: "https://clubcitta.co.jp/",
+        url: "https://clubcitta.co.jp/information",
         region: "kanto",
         enabled: true,
         priority: "medium",
-        notes: "会場スケジュールから国内メタル公演を見つけるために使う。",
+        notes: "公式NEWS一覧から新しい公演告知を確認する。",
         lastCheckedAt: "2026-05-13",
     },
     {

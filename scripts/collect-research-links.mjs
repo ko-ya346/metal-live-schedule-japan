@@ -72,10 +72,10 @@ const curatedSources = [
     maxLinks: 6,
   },
   {
-    name: "Club Citta",
-    url: "https://clubcitta.co.jp/",
+    name: "Club Citta NEWS",
+    url: "https://clubcitta.co.jp/information",
     region: "kanto",
-    maxLinks: 4,
+    maxLinks: 24,
   },
   {
     name: "SHINJUKU ANTIKNOCK",
