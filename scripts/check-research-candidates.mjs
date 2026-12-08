@@ -328,10 +328,13 @@ const server = createServer(async (request, response) => {
         };
     const reviewerIds = [...receivedRequest.body.messages[1].content.matchAll(/"id":"([^"]+)"/g)]
       .map((match) => match[1]);
+    const isAmbiguousLocationReview = receivedRequest.body.messages[1].content.includes("sex-machineguns-sendai-2099");
     const content = receivedRequest.body.model === "fixture-reviewer"
       ? JSON.stringify({
-          decision: "supported",
-          reason: reviewerIds.length > 0 ? "fixture reviewer passed" : "fixture reviewer received one candidate",
+          decision: isAmbiguousLocationReview ? "codex_review" : "supported",
+          reason: isAmbiguousLocationReview
+            ? "fixture QA: genre evidence is missing"
+            : reviewerIds.length > 0 ? "fixture reviewer passed" : "fixture reviewer received one candidate",
         })
       : shouldReturnMalformedJson ? "{\"candidates\": [}" : JSON.stringify({ candidates: [candidate] });
     response.writeHead(200, { "Content-Type": "text/event-stream" });
@@ -762,6 +765,9 @@ try {
   assert.match(ambiguousJapanBlock, /reviewStatus: "review_needed"/, "unclear domestic locations stay in the review queue");
   assert.match(ambiguousJapanBlock, /confidence: "low"/, "unclear or inferred prefectures are marked low confidence");
   assert.match(ambiguousJapanBlock, /Codex確認要（Open-weight QA）/, "Codex is asked to verify unclear domestic locations");
+  assert.match(ambiguousJapanBlock, /根拠ページから日本国内の開催地・都道府県を明確に判断できない/, "the deterministic location warning is retained");
+  assert.match(ambiguousJapanBlock, /fixture QA: genre evidence is missing/, "the independent QA reason is also shown");
+  assert.match(ambiguousJapanBlock, /Open-weight生成メモ（未検証）: Official schedule\./, "the generator note is labeled as unverified");
   assert.doesNotMatch(ambiguousJapanBlock, /reviewStatus: "published"/, "Codex review candidates cannot be auto-adopted");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
