@@ -1817,10 +1817,17 @@ async function callCandidateLlm(prompt, options = {}) {
         " reason=" + (timedOut ? "timeout" : "request_error"),
     );
     if (timedOut && isLoopbackUrl(llmBaseUrl)) await stopLocalModelAfterTimeout(requestModel);
+    const safeErrorDetail = error instanceof SyntaxError
+      ? "malformed_json"
+      : (error instanceof Error ? error.message : String(error))
+        .replace(/https?:\/\/\S+/g, "[url]")
+        .replace(/\bBearer[ =:]+[^\s,;]+|\b(?:api[_-]?key|access[_-]?token)[ =:]+[^\s,;]+/gi, "[redacted]")
+        .replace(/[\r\n\t]+/g, " ")
+        .slice(0, 160);
     const message = timedOut
       ? "Candidate LLM request timed out after " + llmTimeoutMs + "ms (model=" + requestModel + ")"
       : "Candidate LLM request failed (model=" + requestModel + ", error=" +
-        (error instanceof Error ? error.name : "unknown") + ")";
+        (error instanceof Error ? error.name : "unknown") + ", detail=" + safeErrorDetail + ")";
     throw new Error(message, { cause: error });
   } finally {
     clearTimeout(timeout);

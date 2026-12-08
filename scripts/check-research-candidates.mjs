@@ -119,8 +119,11 @@ const server = createServer(async (request, response) => {
     if (receivedRequest.body.model !== "fixture-reviewer") receivedRequestCount += 1;
     const shouldTimeout = receivedRequest.body.model === "timeout-model" ||
       (receivedRequest.body.model === "partial-timeout-model" && ++partialTimeoutRequestCount === 2);
-    const shouldReturnMalformedJson = receivedRequest.body.model === "malformed-json-model" &&
-      ++malformedJsonRequestCount === 1;
+    const isMalformedJsonFixture = ["malformed-json-model", "persistently-malformed-json-model"].includes(receivedRequest.body.model);
+    const malformedJsonAttempt = isMalformedJsonFixture ? ++malformedJsonRequestCount : 0;
+    const shouldReturnMalformedJson = receivedRequest.body.model === "malformed-json-model"
+      ? malformedJsonAttempt === 1
+      : receivedRequest.body.model === "persistently-malformed-json-model" && malformedJsonAttempt <= 2;
     if (shouldTimeout) {
       response.writeHead(200, { "Content-Type": "text/event-stream" });
       response.flushHeaders();
@@ -646,6 +649,35 @@ try {
   assert.equal(receivedRequestCount, malformedReportedBatchCount + 1, "a malformed JSON response is retried once");
   assert.doesNotMatch(malformedJsonReport, /LLM batch 1 failed/, "a successful retry clears the transient parse failure");
   assert.match(malformedJsonReport, /test-metal-2099-tokyo/, "successful retry and later batches contribute candidates");
+
+  malformedJsonRequestCount = 0;
+  await run(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON",
+      "scripts/research-candidates.mjs",
+      "--input=" + batchInput,
+      "--report=" + partialReport,
+      "--prompt-token-budget=" + batchPromptTokenBudget,
+    ],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "persistently-malformed-json-model",
+      },
+    },
+  );
+  const persistentMalformedReport = await readFile(partialReport, "utf8");
+  assert.match(persistentMalformedReport, /LLM batch 1 failed/);
+  assert.match(persistentMalformedReport, /detail=malformed_json/,
+    "a persistent structured-response failure reports the parser error category");
+  assert.doesNotMatch(persistentMalformedReport, /detail=[^\n]*candidates/,
+    "diagnostic details do not expose the model response body");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
   const explicitPopInput = path.join(temp, "explicit-pop-links.md");
