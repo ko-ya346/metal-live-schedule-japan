@@ -9,6 +9,7 @@ import { rejectedCandidateSources } from "../src/data/rejected_candidate_sources
 import { publishedEvents } from "../src/data/events.ts";
 import { canFetchUrl } from "./lib/robots-policy.mjs";
 import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
+import { selectVisitingAnnouncementEntries } from "./lib/visiting-announcement-selection.mjs";
 import { hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 import {
   scheduledArtistNames,
@@ -1288,6 +1289,20 @@ async function buildPageSummaries(sections) {
     }
   }
 
+  const visitingAnnouncementBudget = Math.min(2, Math.floor(maxTotalPages / 16));
+  const visitingAnnouncements = selectVisitingAnnouncementEntries(entries, {
+    budget: visitingAnnouncementBudget,
+    seenUrls,
+    sourceCounts,
+    pageLimitForSource,
+  });
+  for (const item of visitingAnnouncements) {
+    if (selections.length >= maxTotalPages) break;
+    seenUrls.add(item.entry.url);
+    sourceCounts.set(item.section.sourceName, (sourceCounts.get(item.section.sourceName) ?? 0) + 1);
+    selections.push({ ...item, selectionReason: "visiting-announcement-reserve" });
+  }
+
   for (const item of entries) {
     if (selections.length >= maxTotalPages) break;
     const sourceCount = sourceCounts.get(item.section.sourceName) ?? 0;
@@ -2040,6 +2055,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- 人間確認待ち: " + (candidates.length - autoAdoptedCount),
     "- 登録済み対象: アーティスト " + scheduledArtistNames.length + " / 会場 " + scheduledVenueNames.length + " / チケットサイト " + scheduledTicketDomains.length,
     "- 登録済み対象ページ枠: " + trackedSchedulePageBudget + "ページ / 選定 " + trackedReservedPages.length + "ページ",
+    "- 来日告知優先枠: 最大 " + Math.min(2, Math.floor(maxTotalPages / 16)) + "ページ / 選定 " + summaries.filter((item) => item.selectionReason === "visiting-announcement-reserve").length + "ページ",
     "- 重複/不正で除外: " + skipped,
     "",
     "発見用ソースは候補探索の入口です。公演情報が具体的でも範囲が曖昧な候補は低確信度・要確認として表示します。",
@@ -2149,7 +2165,9 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
       const page = pages.find((item) => item.url === entry.url);
       const selectionLabel = page?.selectionReason === "regional-reserve"
         ? "地方優先枠"
-        : "通常スコア";
+        : page?.selectionReason === "visiting-announcement-reserve"
+          ? "来日告知優先枠"
+          : "通常スコア";
       const state = page
         ? page.error ? "取得失敗: " + page.error : "取得成功・モデル入力済み（" + selectionLabel + "）"
         : "未選定: " + unselectedReason(section, entry);
