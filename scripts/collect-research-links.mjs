@@ -58,12 +58,21 @@ const curatedSources = [
     url: "https://eplus.jp/sf/live/metal-core",
     region: "nationwide",
     maxLinks: 8,
+    broadDiscovery: true,
   },
   {
     name: "eplus metal / hardcore page 2",
     url: "https://eplus.jp/sf/live/metal-core/p2",
     region: "nationwide",
     maxLinks: 8,
+    broadDiscovery: true,
+  },
+  {
+    name: "eplus metal / hardcore page 3",
+    url: "https://eplus.jp/sf/live/metal-core/p3",
+    region: "nationwide",
+    maxLinks: 8,
+    broadDiscovery: true,
   },
   {
     name: "amass live news",
@@ -394,6 +403,14 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
         globalSeenUrls.has(link.url) ||
         knownUrls.has(link.url) ||
         isExcluded(link.title, link.url)
+      ) {
+        continue;
+      }
+
+      const isEplusMetalListing = /^https:\/\/eplus\.jp\/sf\/live\/metal-core(?:\/p\d+)?\/?$/i.test(source.url);
+      if (
+        isEplusMetalListing &&
+        !/^https:\/\/eplus\.jp\/sf\/detail\//i.test(link.url)
       ) {
         continue;
       }
