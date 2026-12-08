@@ -2381,11 +2381,16 @@ async function main() {
       needsCodexJapanReview || modelReview.decision === "codex_review";
     if (needsCodexReview) {
       candidate.confidence = "low";
-      const scopeReason = needsCodexJapanReview
-        ? scopeFailureReason.replace(/^Codex確認要:\s*/, "")
-        : modelReview.reasons.join(" / ");
-      candidate.reviewNotes = "Codex確認要（Open-weight QA）: " + scopeReason +
-        "。公式ページで確認してください。 " + candidate.reviewNotes;
+      const reviewReasons = [
+        ...(needsCodexJapanReview
+          ? [scopeFailureReason.replace(/^Codex確認要:\s*/, "")]
+          : []),
+        ...(modelReview.decision === "codex_review" ? modelReview.reasons : []),
+      ].filter(Boolean);
+      candidate.reviewNotes = "Codex確認要（Open-weight QA）: " +
+        [...new Set(reviewReasons)].join(" / ") +
+        "。公式ページで確認してください。 Open-weight生成メモ（未検証）: " +
+        candidate.reviewNotes;
     } else {
       candidate.reviewNotes = "Open-weight QA（" + candidateReview.model +
         "）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 " + candidate.reviewNotes;
