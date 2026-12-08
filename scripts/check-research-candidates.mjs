@@ -7,8 +7,34 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
+import { selectVisitingAnnouncementEntries } from "./lib/visiting-announcement-selection.mjs";
 
 const exec = promisify(execFile);
+const announcementItems = [
+  { section: { sourceName: "Club Citta NEWS" }, entry: { title: "4/8,9 HAREM SCAREM 来日公演決定！", url: "https://clubcitta.co.jp/information/447" } },
+  { section: { sourceName: "Club Citta NEWS" }, entry: { title: "4/14,15 TX2 初来日公演決定！", url: "https://clubcitta.co.jp/information/450" } },
+  { section: { sourceName: "Other source" }, entry: { title: "Generic live schedule 2027", url: "https://example.test/schedule" } },
+];
+assert.deepEqual(
+  selectVisitingAnnouncementEntries(announcementItems, {
+    budget: 2,
+    seenUrls: new Set(),
+    sourceCounts: new Map(),
+    pageLimitForSource: () => 3,
+  }).map((item) => item.entry.url),
+  ["https://clubcitta.co.jp/information/447", "https://clubcitta.co.jp/information/450"],
+  "explicit Japan tour announcements are reserved even when ordinary scoring would exclude them",
+);
+assert.equal(
+  selectVisitingAnnouncementEntries(announcementItems, {
+    budget: 2,
+    seenUrls: new Set(["https://clubcitta.co.jp/information/447"]),
+    sourceCounts: new Map([["Club Citta NEWS", 3]]),
+    pageLimitForSource: () => 3,
+  }).length,
+  0,
+  "already selected URLs and sources at their page limit are skipped",
+);
 const run = (file, args, options = {}) => {
   const environment = options.env || process.env;
   return exec(file, args, {
