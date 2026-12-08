@@ -2401,6 +2401,12 @@ async function main() {
       continue;
     }
 
+    if (!candidate.date && !candidate.venue && !candidate.tourName) {
+      skipped += 1;
+      candidateRejectionReasons.push(candidate.id + ": no specific event details (date, venue, or event name)");
+      continue;
+    }
+
     const scopeFailureReason = getCandidateScopeFailureReason(
       candidate,
       summaries,
