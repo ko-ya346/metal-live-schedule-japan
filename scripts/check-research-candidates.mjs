@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
+import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
 
 const exec = promisify(execFile);
 const run = (file, args, options = {}) => {
@@ -18,6 +19,20 @@ const run = (file, args, options = {}) => {
     },
   });
 };
+const rejectedSourceFixture = {
+  sourceUrl: "https://example.test/event/metal-show",
+  reason: "Codex reviewed this exact source and rejected it.",
+};
+assert.equal(
+  findRejectedCandidateSource("https://example.test/event/metal-show#tickets", [rejectedSourceFixture]),
+  rejectedSourceFixture,
+  "an exact rejected source URL is skipped even when only the fragment differs",
+);
+assert.equal(
+  findRejectedCandidateSource("https://example.test/event/another-show", [rejectedSourceFixture]),
+  null,
+  "rejecting one source does not exclude another event by the same artist",
+);
 const batchPromptTokenBudget = 3000;
 const temp = await mkdtemp(path.join(tmpdir(), "research-candidates-check-"));
 let receivedRequest = null;
