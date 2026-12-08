@@ -83,10 +83,15 @@ const reportPath = args.get("report") ?? null;
 const shouldWrite = args.has("write");
 const promptOnly = args.has("prompt-only");
 const maxPagesPerSource = Number(args.get("max-pages") ?? "3");
-const pageLimitForSource = (sourceName) =>
-  normalizeForMatch(sourceName).includes("livenationhip")
+const pageLimitForSource = (sourceName) => {
+  const normalizedSourceName = normalizeForMatch(sourceName);
+  if (normalizedSourceName.includes("eplusmetal/hardcorepage3")) {
+    return Math.max(maxPagesPerSource, 6);
+  }
+  return normalizedSourceName.includes("livenationhip")
     ? Math.max(maxPagesPerSource, 5)
     : maxPagesPerSource;
+};
 const maxTotalPages = Number(args.get("max-total-pages") ?? "24");
 const promptMode = args.get("prompt-mode") === "full" ? "full" : "compact";
 const isCompactPrompt = promptMode === "compact";
