@@ -856,6 +856,13 @@ function scoreResearchEntry(section, entry) {
     score += 5;
   }
 
+  // Explicit Japan-tour announcements are high-value discovery signals even
+  // when the artist is not already in the watch list. Keep them ahead of
+  // generic news pages when the global summary-page budget is reached.
+  if (/来日|初来日|japan\s*(?:tour|debut)|日本公演決定/i.test(value)) {
+    score += 14;
+  }
+
   if (/eplus|pia|l-tike|ticket|creativeman|udo|smash|evp|hip|swd|official|公式/i.test(value)) {
     score += 3;
   }
