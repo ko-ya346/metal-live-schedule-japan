@@ -124,13 +124,13 @@ const server = createServer(async (request, response) => {
             : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
               : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
                 : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event"
-                  : receivedRequest.body.model === "ambiguous-japan-model" ? "ambiguous-japan-event"
+                  : ["ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model) ? "ambiguous-japan-event"
                     : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model) ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
       /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
-    const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model"].includes(receivedRequest.body.model)
+    const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
     const candidate = receivedRequest.body.model === "member-alias-duplicate-model"
@@ -197,13 +197,13 @@ const server = createServer(async (request, response) => {
           confidence: "high",
           reviewNotes: "Pop concert.",
         }
-      : receivedRequest.body.model === "ambiguous-japan-model"
+      : ["ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? {
-          id: "sex-machineguns-sendai-2099",
+          id: receivedRequest.body.model === "ambiguous-japan-model" ? "sex-machineguns-sendai-2099" : "sex-machineguns-sendai-known-2099",
           artists: ["SEX MACHINEGUNS"],
           tourName: "SEX MACHINEGUNS Live 2099",
           date: "2099-01-02",
-          prefecture: "宮城県",
+          prefecture: receivedRequest.body.model === "ambiguous-japan-model" ? "青森県" : "宮城県",
           venue: "MACANA",
           genres: ["Heavy Metal"],
           isInternational: false,
@@ -769,6 +769,28 @@ try {
   assert.match(ambiguousJapanBlock, /fixture QA: genre evidence is missing/, "the independent QA reason is also shown");
   assert.match(ambiguousJapanBlock, /Open-weight生成メモ（未検証）: Official schedule\./, "the generator note is labeled as unverified");
   assert.doesNotMatch(ambiguousJapanBlock, /reviewStatus: "published"/, "Codex review candidates cannot be auto-adopted");
+  await writeFile(candidateFile, candidatesBeforeTimeout);
+
+  const knownVenueLocationInput = path.join(temp, "known-venue-location-links.md");
+  await writeFile(knownVenueLocationInput, "#### Venue schedule\n\n- SEX MACHINEGUNS Live 2099\nhttp://127.0.0.1:" + port + "/ambiguous-japan-event\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + knownVenueLocationInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "known-venue-location-model",
+      },
+    },
+  );
+  const knownVenueLocationCandidates = await readFile(candidateFile, "utf8");
+  const knownVenueLocationBlock = knownVenueLocationCandidates.split('id: "sex-machineguns-sendai-known-2099"')[1]?.split("\n    },")[0] ?? "";
+  assert.match(knownVenueLocationBlock, /reviewStatus: "review_needed"/, "verified venue keeps the event reviewable");
+  assert.doesNotMatch(knownVenueLocationBlock, /根拠ページから日本国内の開催地・都道府県を明確に判断できない/, "a known venue confirms its prefecture despite the page using only its city name");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
   const knownInput = path.join(temp, "known-band-links.md");
