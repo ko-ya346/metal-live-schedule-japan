@@ -5,8 +5,10 @@ import { request as httpsRequest } from "node:https";
 import { readFile, writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { candidateEvents } from "../src/data/candidate_events.ts";
+import { rejectedCandidateSources } from "../src/data/rejected_candidate_sources.ts";
 import { publishedEvents } from "../src/data/events.ts";
 import { canFetchUrl } from "./lib/robots-policy.mjs";
+import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
 import { hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 import {
   scheduledArtistNames,
@@ -2343,6 +2345,15 @@ async function main() {
     if (candidate.date && candidate.date < today) {
       skipped += 1;
       candidateRejectionReasons.push(candidate.id + ": 過去の公演日（" + candidate.date + "）");
+      continue;
+    }
+
+    const rejectedSource = findRejectedCandidateSource(candidate.sourceUrl, rejectedCandidateSources);
+    if (rejectedSource) {
+      skipped += 1;
+      candidateRejectionReasons.push(
+        candidate.id + ": Codexが却下した出典のため除外（" + rejectedSource.reason + "）",
+      );
       continue;
     }
 
