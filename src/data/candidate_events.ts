@@ -23200,9 +23200,9 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SOCORE FACTORY",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認要（Open-weight QA）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない / ジャンルが不明。公式ページで確認してください。 Open-weight生成メモ（未検証）: DEATHMIX は金属系イベントの可能性あり",
+        reviewStatus: "ignored",
+        reviewNotes: "対象外（2026-12-08 Codex確認）。SOCORE FACTORY公式告知はJuri Suzue＋ミニ・ザンゲのライブ、DJ、LiveArtとして掲載。Juri Suzue公式BandcampはDJ/音楽家、ダブテクノ中心と説明。イベント案内からメタル／ヘヴィ系の根拠を確認できない。再生成を避けるためignoredで記録。",
         collectedAt: "2026-12-08",
-        reviewedAt: null,
+        reviewedAt: "2026-12-08",
     },
 ];
