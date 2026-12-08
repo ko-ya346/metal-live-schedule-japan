@@ -11,9 +11,10 @@ import { selectVisitingAnnouncementEntries } from "./lib/visiting-announcement-s
 
 const exec = promisify(execFile);
 const announcementItems = [
-  { section: { sourceName: "Club Citta NEWS" }, entry: { title: "4/8,9 HAREM SCAREM 来日公演決定！", url: "https://clubcitta.co.jp/information/447" } },
-  { section: { sourceName: "Club Citta NEWS" }, entry: { title: "4/14,15 TX2 初来日公演決定！", url: "https://clubcitta.co.jp/information/450" } },
-  { section: { sourceName: "Other source" }, entry: { title: "Generic live schedule 2027", url: "https://example.test/schedule" } },
+  { section: { sourceName: "Club Citta NEWS" }, entry: { title: "2026.11.28 公演情報 4/14,15 TX2 初来日公演決定！", url: "https://clubcitta.co.jp/information/450" }, score: 30, sectionIndex: 0, entryIndex: 1 },
+  { section: { sourceName: "CHROSH ticket shop" }, entry: { title: "SATAN来日公演2日通し券", url: "https://chrosh.theshop.jp/items/133737080" }, score: 80, sectionIndex: 1, entryIndex: 0 },
+  { section: { sourceName: "Club Citta NEWS" }, entry: { title: "2026.12.06 公演情報 4/8,9 HAREM SCAREM 来日公演決定！", url: "https://clubcitta.co.jp/information/447" }, score: 27, sectionIndex: 0, entryIndex: 2 },
+  { section: { sourceName: "Other source" }, entry: { title: "Generic live schedule 2027", url: "https://example.test/schedule" }, score: 99, sectionIndex: 2, entryIndex: 0 },
 ];
 assert.deepEqual(
   selectVisitingAnnouncementEntries(announcementItems, {
@@ -23,11 +24,11 @@ assert.deepEqual(
     pageLimitForSource: () => 3,
   }).map((item) => item.entry.url),
   ["https://clubcitta.co.jp/information/447", "https://clubcitta.co.jp/information/450"],
-  "explicit Japan tour announcements are reserved even when ordinary scoring would exclude them",
+  "recent official Japan announcements outrank older tour links and ticket products",
 );
 assert.equal(
   selectVisitingAnnouncementEntries(announcementItems, {
-    budget: 2,
+    budget: 4,
     seenUrls: new Set(["https://clubcitta.co.jp/information/447"]),
     sourceCounts: new Map([["Club Citta NEWS", 3]]),
     pageLimitForSource: () => 3,

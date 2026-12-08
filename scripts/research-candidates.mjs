@@ -1289,7 +1289,7 @@ async function buildPageSummaries(sections) {
     }
   }
 
-  const visitingAnnouncementBudget = Math.min(2, Math.floor(maxTotalPages / 16));
+  const visitingAnnouncementBudget = Math.min(4, Math.floor(maxTotalPages / 8));
   const visitingAnnouncements = selectVisitingAnnouncementEntries(entries, {
     budget: visitingAnnouncementBudget,
     seenUrls,
@@ -2055,10 +2055,19 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- 人間確認待ち: " + (candidates.length - autoAdoptedCount),
     "- 登録済み対象: アーティスト " + scheduledArtistNames.length + " / 会場 " + scheduledVenueNames.length + " / チケットサイト " + scheduledTicketDomains.length,
     "- 登録済み対象ページ枠: " + trackedSchedulePageBudget + "ページ / 選定 " + trackedReservedPages.length + "ページ",
-    "- 来日告知優先枠: 最大 " + Math.min(2, Math.floor(maxTotalPages / 16)) + "ページ / 選定 " + summaries.filter((item) => item.selectionReason === "visiting-announcement-reserve").length + "ページ",
+    "- 来日告知優先枠: 最大 " + Math.min(4, Math.floor(maxTotalPages / 8)) + "ページ / 選定 " + summaries.filter((item) => item.selectionReason === "visiting-announcement-reserve").length + "ページ",
     "- 重複/不正で除外: " + skipped,
     "",
     "発見用ソースは候補探索の入口です。公演情報が具体的でも範囲が曖昧な候補は低確信度・要確認として表示します。",
+    "",
+    "## 来日公演告知の優先選定",
+    "",
+    ...(() => {
+      const announcementPages = summaries.filter((item) => item.selectionReason === "visiting-announcement-reserve");
+      return announcementPages.length
+        ? announcementPages.map((item) => "- " + (item.linkTitle || item.title || "タイトルなし") + " — " + item.url)
+        : ["- 選定なし"];
+    })(),
     "",
     "## Open-weight QA reviewer",
     "",
