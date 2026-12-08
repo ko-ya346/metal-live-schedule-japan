@@ -23029,5 +23029,45 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "摩天楼オペラ公式告知で2027-04-03、SPACE ODD、17:00開場/17:30開演を確認。FC Club摩天楼会員限定で一般発売なしと明記。条件をページ内に示す前提で公開データへ追加。",
         "collectedAt": "2026-12-05",
         "reviewedAt": "2026-12-05"
-    }
+    },
+    {
+        id: "3rdeprelease-tour-2026-12-08",
+        artists: [
+            "終生、顔を成し。",
+        ],
+        tourName: null,
+        date: "2026-12-08",
+        endDate: null,
+        prefecture: "福岡県",
+        venue: "Queblick",
+        genres: [
+            "ジャンル未確認",
+        ],
+        isInternational: false,
+        ticketUrl: null,
+        ticketLinks: [
+                        {
+                provider: "other",
+                url: "https://queblick.com/schedule/%e7%b5%82%e7%94%9f%e3%80%81%e9%a1%94%e3%82%92%e6%88%90%e3%81%97%e3%80%823rd-ep-release-tour-%e3%80%8c%e5%85%b1%e9%b3%b4%e4%ba%a4%e5%b7%ae%e7%82%b9%e3%80%8d/",
+                affiliateUrl: null,
+                saleStartsAt: null,
+                saleStatus: "unknown",
+                saleEndsAt: null,
+                priority: 1,
+            },
+        ],
+        imageUrl: "https://queblick.com/wp-content/uploads/2026/10/504ce2d945be3e3731a5aa98f9750a47.jpg",
+        organizerName: null,
+        organizerUrl: null,
+        officialUrl: null,
+        sourceUrl: "https://queblick.com/schedule/%e7%b5%82%e7%94%9f%e3%80%81%e9%a1%94%e3%82%92%e6%88%90%e3%81%97%e3%80%823rd-ep-release-tour-%e3%80%8c%e5%85%b1%e9%b3%b4%e4%ba%a4%e5%b7%ae%e7%82%b9%e3%80%8d/",
+        sourceType: "promoter",
+        sourceName: "LIVEHOUSE Queblick（国内広域確認）",
+        confidence: "low",
+        eventStatus: "scheduled",
+        reviewStatus: "review_needed",
+        reviewNotes: "Codex確認要（Open-weight QA）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない / ジャンル未確認。公式ページで確認してください。 Open-weight生成メモ（未検証）: 対象範囲要確認: 一部出演者が変更・キャンセル",
+        collectedAt: "2026-12-08",
+        reviewedAt: null,
+    },
 ];
