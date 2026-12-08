@@ -54,7 +54,7 @@ CANDIDATE_LLM_BASE_URL="$base_url" CANDIDATE_LLM_MODEL="$model" \
   --input=research-links.md \
   --report=candidate-report.md \
   --write \
-  --max-total-pages=32
+  --max-total-pages=40
 
 if git diff --quiet -- src/data/candidate_events.ts src/data/events.ts; then
   echo "No new candidate events."
