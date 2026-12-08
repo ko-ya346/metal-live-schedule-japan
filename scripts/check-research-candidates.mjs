@@ -678,7 +678,7 @@ try {
   assert.match(malformedJsonReport, /test-metal-2099-tokyo/, "successful retry and later batches contribute candidates");
 
   malformedJsonRequestCount = 0;
-  await run(
+  const persistentMalformedRun = await run(
     process.execPath,
     [
       "--experimental-strip-types",
@@ -703,6 +703,15 @@ try {
   assert.match(persistentMalformedReport, /LLM batch 1 failed/);
   assert.match(persistentMalformedReport, /detail=malformed_json/,
     "a persistent structured-response failure reports the parser error category");
+  assert.match(persistentMalformedRun.stderr, /stage=llm status=failed model=persistently-malformed-json-model[^\n]*reason=malformed_json output_chars=\d+/,
+    "execution logs classify invalid JSON and record output length");
+  const firstMalformedFailureIndex = persistentMalformedRun.stderr.indexOf(
+    "stage=llm status=failed model=persistently-malformed-json-model",
+  );
+  assert.ok(firstMalformedFailureIndex >= 0);
+  assert.doesNotMatch(persistentMalformedRun.stderr.slice(0, firstMalformedFailureIndex),
+    /stage=llm status=complete model=persistently-malformed-json-model/,
+    "the malformed batch is not logged as complete before later batches run");
   assert.doesNotMatch(persistentMalformedReport, /detail=[^\n]*candidates/,
     "diagnostic details do not expose the model response body");
   await writeFile(candidateFile, candidatesBeforeTimeout);
