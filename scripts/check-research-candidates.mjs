@@ -473,7 +473,16 @@ try {
 
   const splitDateInput = path.join(temp, "split-date-links.md");
   const splitDateReport = path.join(temp, "split-date-report.md");
-  await writeFile(splitDateInput, "#### Club Citta official event\\n\\n- KNOSIS 2/23 EXDEUS RELEASE SHOW\\nhttp://127.0.0.1:" + port + "/split-date-event\\n");
+  await writeFile(
+    splitDateInput,
+    [
+      "#### Club Citta official event",
+      "",
+      "- KNOSIS 2/23 EXDEUS RELEASE SHOW",
+      "http://127.0.0.1:" + port + "/split-date-event",
+      "",
+    ].join(String.fromCharCode(10)),
+  );
   await run(
     process.execPath,
     ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + splitDateInput, "--report=" + splitDateReport],
