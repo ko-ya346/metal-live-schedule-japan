@@ -60,7 +60,7 @@ assert.equal(
   null,
   "rejecting one source does not exclude another event by the same artist",
 );
-const batchPromptTokenBudget = 3000;
+const batchPromptTokenBudget = 3200;
 const temp = await mkdtemp(path.join(tmpdir(), "research-candidates-check-"));
 let receivedRequest = null;
 let receivedRequestCount = 0;
@@ -126,6 +126,18 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/talk-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>伊藤政則の遺言 Vol.25</title><h1>伊藤政則の遺言 Vol.25</h1><p>日本のメタル・ゴッドがHM/HRの歴史を語り尽くす話題のトークイベント。2026-12-15 東京都 文京シビックホール 小ホール。</p>");
+    return;
+  }
+
+  if (request.url === "/reggae-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>Ragga Channel</title><h1>Ragga Channel</h1><p>2026-12-27 東京都 SOCORE FACTORY。Reggae and Dancehall party.</p>");
+    return;
+  }
+
   if (request.url === "/ambiguous-japan-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>SEX MACHINEGUNS Official schedule</title><h1>SEX MACHINEGUNS</h1><p>2099-01-02 仙台 MACANA</p>");
@@ -171,20 +183,54 @@ const server = createServer(async (request, response) => {
       : receivedRequest.body.model === "member-alias-duplicate-model" ? "member-alias-duplicate-event"
         : receivedRequest.body.model === "baseball-event-model" ? "baseball-event"
         : receivedRequest.body.model === "undated-kit-duplicate-model" ? "undated-kit-event"
-          : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
+          : receivedRequest.body.model === "talk-event-model" ? "talk-event"
+        : receivedRequest.body.model === "reggae-model" ? "reggae-event"
+        : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
             : receivedRequest.body.model === "corrupt-model" ? "corrupt-event"
               : receivedRequest.body.model === "foreign-only-model" ? "foreign-only-event"
                 : receivedRequest.body.model === "wrong-location-model" ? "wrong-location-event"
                   : ["ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model) ? "ambiguous-japan-event"
                     : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model) ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event|talk-event|reggae-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "split-date-model"
+    const candidate = receivedRequest.body.model === "talk-event-model"
+      ? {
+          id: "ito-masatsugu-talk-event-2026-12-15",
+          artists: ["伊藤政則"],
+          tourName: "遺言 Vol.25",
+          date: "2026-12-15",
+          prefecture: "東京都",
+          venue: "文京シビックホール 小ホール",
+          genres: ["Heavy Metal"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "ticket",
+          sourceName: "Official ticket page",
+          confidence: "high",
+          reviewNotes: "Official event listing.",
+        }
+      : receivedRequest.body.model === "reggae-model"
+      ? {
+          id: "ragga-channel-2026-12-27",
+          artists: ["U-Key"],
+          tourName: "Ragga Channel",
+          date: "2026-12-27",
+          prefecture: "東京都",
+          venue: "SOCORE FACTORY",
+          genres: ["Reggae"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "venue",
+          sourceName: "Official venue",
+          confidence: "high",
+          reviewNotes: "Official event listing.",
+        }
+      : receivedRequest.body.model === "split-date-model"
       ? {
           id: "knosis-split-calendar-date-2099-02-23",
           artists: ["KNOSIS"],
@@ -964,6 +1010,33 @@ try {
     await writeFile(candidateFile, candidatesBeforeTimeout);
     await writeFile(eventsFile, eventsBeforeTests);
   }
+  for (const [fixtureModel, eventPath, expectedReason] of [
+    ["talk-event-model", "talk-event", /トーク・講演等のイベント/],
+    ["reggae-model", "reggae-event", /Pop等の明示的な非ヘヴィ系/],
+  ]) {
+    const input = path.join(temp, fixtureModel + "-links.md");
+    await writeFile(input,
+      "#### Official event page\n\n- test page\nhttp://127.0.0.1:" + port + "/" + eventPath + "\n",
+    );
+    await run(
+      process.execPath,
+      ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + input, "--report=" + report],
+      {
+        cwd: new URL("..", import.meta.url),
+        env: {
+          ...process.env,
+          OPENAI_API_KEY: "",
+          CANDIDATE_LLM_API_KEY: "",
+          CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+          CANDIDATE_LLM_MODEL: fixtureModel,
+        },
+      },
+    );
+    const scopeReport = await readFile(report, "utf8");
+    assert.match(scopeReport, /追加候補数: 0/, fixtureModel + " must be excluded");
+    assert.match(scopeReport, expectedReason, fixtureModel + " rejection reason is reported");
+  }
+
   console.log("Research candidate local LLM check passed.");
 } finally {
   if (candidatesBeforeTimeout !== null) await writeFile(new URL("../src/data/candidate_events.ts", import.meta.url), candidatesBeforeTimeout);

@@ -503,7 +503,15 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
   }
 
   const eventContextText = eventContexts.join(" ");
-  const explicitNonHeavyGenres = new Set(["pop", "kpop", "jpop", "dancepop", "idol", "hiphop", "r&b", "edm"]);
+  const isTalkOrNonMusicFormat =
+    /\b(?:talk event|talk show|lecture|interview|podcast|screening)\b|トーク(?:イベント|ショー|ライブ)|トーク・イベント|講演(?:会)?|対談|インタビュー|朗読会|上映会|試写会/i.test(eventContextText);
+  const hasConfirmedLivePerformance =
+    /\b(?:concert|festival|live performance|band live)\b|生演奏|演奏あり|ライブ演奏|音楽ライブ|ライブ(?:公演|出演|パフォーマンス)|フェスティバル/i.test(eventContextText);
+  if (isTalkOrNonMusicFormat && !hasConfirmedLivePerformance) {
+    return "トーク・講演等のイベントで、音楽ライブ演奏の根拠がない";
+  }
+
+  const explicitNonHeavyGenres = new Set(["pop", "kpop", "jpop", "dancepop", "idol", "hiphop", "r&b", "edm", "reggae", "ragga"]);
   const normalizedCandidateGenres = candidate.genres.map(normalizeForMatch);
   const hasCandidateHeavyGenre = normalizedCandidateGenres.some((genre) =>
     heavySignalKeywords.some((keyword) => genre.includes(normalizeForMatch(keyword))),
@@ -533,8 +541,8 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     eventContextText.includes(keyword.toLowerCase()),
   );
   const hasExplicitNonHeavyEvidence =
-    /\b(?:indie|independent|pop(?:[ -]?rock)?|k[ -]?pop|j[ -]?pop|idol|girl group|boy band|singer[- ]songwriter|alternative rock)\b/i.test(eventContextText) ||
-    /インディー|ポップ[\s・･-]*(?:ロック|ス)?|アイドル|ガール(?:ズ)?グループ|シンガーソングライター/.test(eventContextText);
+    /\b(?:indie|independent|pop(?:[ -]?rock)?|k[ -]?pop|j[ -]?pop|idol|girl group|boy band|singer[- ]songwriter|alternative rock|reggae|ragga|dancehall)\b/i.test(eventContextText) ||
+    /インディー|ポップ[\s・･-]*(?:ロック|ス)?|アイドル|ガール(?:ズ)?グループ|シンガーソングライター|レゲエ/.test(eventContextText);
 
   if (hasExplicitNonHeavyEvidence && !hasExplicitHeavyEvidence && !isKnownHeavyArtist) {
     return "公式ページにポップ／インディー等の明示があり、ヘヴィ系の根拠がない";
@@ -1914,7 +1922,7 @@ function buildCandidateReviewPrompt(candidate, summaries, knownArtistNames) {
     "Open-weightの独立イベントQA。候補は1件だけ。出典の記述だけで判定する。",
     "supported: 日本公演の日付・会場・都道府県が一致し、メタル/ハードロック/関連ヘヴィ音楽の根拠がある。",
     "出演者の完全性を必ず確認: イベント別出典に 出演 または Confirmed billed performers があれば、その全出演者がcandidate.artistsに各1回だけ含まれること。同じアーティストを日本語名と英語名などの別名で重複させていたり、共演者を1組でも落としていたらsupportedにせずcodex_reviewとする。",
-    "reject: 出典が明確にポップ、K-pop、アイドル、スポーツ、トーク等を示し、ヘヴィ系根拠がない。",
+    "reject: 出典が明確にポップ、K-pop、アイドル、レゲエ等を示し、ヘヴィ系根拠がない場合。トークイベント、講演、インタビューなどで実際の音楽ライブ演奏が確認できない場合もrejectする。",
     "codex_review: ジャンルが不明、出典と候補に矛盾、または開催地を出典から確認できない。",
     "knownHeavyArtist=trueは登録済みヘヴィ系アーティスト。会場名やチケット分類だけでジャンルを推定しない。",
     "候補の値を修正しない。JSON objectのみで返す。decisionはsupported/codex_review/rejectのいずれか。",
@@ -2155,6 +2163,8 @@ function buildPrompt(summaries, knownSummary) {
     "- Only create candidates for events in Japan. A band's overseas activity, including a North American/European tour, is not a Japan event unless the captured source explicitly announces a Japan show or Japan tour.",
     "- Do not create an undated/venue-unknown candidate from a band profile or activity page unless the same source explicitly announces an upcoming Japan performance with details still pending.",
     "- Every non-null event date, venue, and prefecture must be visible in the captured source for that event. If the page does not support a proposed value, skip the candidate rather than guessing it.",
+    "- Include actual music performances, not every event involving a metal-related person. Exclude talk events, lectures, interviews, screenings, and similar events unless the source confirms an actual live music performance.",
+    "- Exclude events explicitly identified as reggae, ragga, or dancehall unless the billed event also has a clearly confirmed heavy-music performance.",
     "- Exclude generic music news without an event-specific Japan date, venue, and performers, or an event with no evidence connecting it to the site's heavy-live audience.",
     "- If a page describes multiple dates of the same tour, create one candidate per clearly confirmed date when date and venue are visible. Do not return only the lead or first date.",
     "- Split distinct shows, including warm-up/main/aftershow; endDate is only for one continuous event at one venue.",
