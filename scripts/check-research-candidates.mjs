@@ -78,6 +78,12 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/oversized-summary-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end('<title>TEST METAL JAPAN TOUR 2099</title><meta name="description" content="' + "Heavy metal live event. ".repeat(6000) + '"><p>2099-01-02 東京都 TEST HALL</p>');
+    return;
+  }
+
   if (request.url.startsWith("/official-event")) {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>MIZU NO YUME / TEST METAL JAPAN TOUR 2099</title><p>2099-01-02 東京都 東京 TEST HALL</p>");
@@ -516,6 +522,26 @@ try {
   assert.match(reportText, /独立QAモデル: fixture-reviewer/);
   assert.match(reportText, /test-metal-2099-tokyo/);
   assert.match(reportText, /supported: fixture reviewer passed/);
+
+  const oversizedSummaryInput = path.join(temp, "oversized-summary-links.md");
+  const oversizedSummaryReport = path.join(temp, "oversized-summary-report.md");
+  await writeFile(oversizedSummaryInput, "#### Official promoter\\n\\n- TEST METAL JAPAN TOUR 2099\\nhttp://127.0.0.1:" + port + "/oversized-summary-event\\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + oversizedSummaryInput, "--report=" + oversizedSummaryReport, "--prompt-token-budget=3200"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "fixture-model",
+      },
+    },
+  );
+  const oversizedSummaryText = await readFile(oversizedSummaryReport, "utf8");
+  assert.match(oversizedSummaryText, /test-metal-2099-tokyo/, "a page with oversized metadata is compacted and processed");
 
   const splitDateInput = path.join(temp, "split-date-links.md");
   const splitDateReport = path.join(temp, "split-date-report.md");
