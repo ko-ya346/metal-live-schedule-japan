@@ -303,12 +303,19 @@ function formatCandidateObject(candidate) {
 function hasExplicitDateEvidence(text, date) {
   if (!date) return false;
   const [year, month, day] = date.split("-");
+  const monthNumber = Number(month);
+  const dayNumber = Number(day);
   const normalized = normalizeForMatch(text);
-  return [
-    `${year}-${month}-${day}`,
-    `${year}/${month}/${day}`,
-    `${year}年${Number(month)}月${Number(day)}日`,
-  ].some((value) => normalized.includes(normalizeForMatch(value)));
+  const compactDate = `${year}${month}${day}`;
+  const delimitedDate = new RegExp(
+    `(?:^|\\D)${year}[/-]0?${monthNumber}[/-]0?${dayNumber}(?:\\D|$)`,
+  );
+  const japaneseDate = new RegExp(
+    `${year}年0?${monthNumber}月0?${dayNumber}日`,
+  );
+  return normalized.includes(compactDate) ||
+    delimitedDate.test(normalized) ||
+    japaneseDate.test(normalized);
 }
 
 const japanesePrefectureNames = [
