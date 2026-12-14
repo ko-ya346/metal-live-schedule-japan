@@ -1,3 +1,4 @@
+import { candidateEvents } from "../../src/data/candidate_events.ts";
 import { publishedEvents } from "../../src/data/events.ts";
 
 const today = new Intl.DateTimeFormat("sv-SE", {
@@ -12,6 +13,16 @@ const scheduledEvents = publishedEvents.filter(
 const uniqueNames = (values) => [...new Set(values.map((value) => value.trim()).filter(Boolean))];
 
 export const scheduledArtistNames = uniqueNames(scheduledEvents.flatMap((event) => event.artists));
+const reviewNeededDomesticCandidates = candidateEvents.filter((candidate) =>
+  candidate.reviewStatus === "review_needed" &&
+  !candidate.isInternational &&
+  candidate.eventStatus === "scheduled" &&
+  Boolean(candidate.date) &&
+  candidate.date >= today
+);
+export const reviewCandidateArtistNames = uniqueNames(
+  reviewNeededDomesticCandidates.flatMap((candidate) => candidate.artists),
+);
 export const scheduledVenueNames = uniqueNames(scheduledEvents.map((event) => event.venue));
 export const scheduledTicketDomains = uniqueNames(
   scheduledEvents.flatMap((event) => [
