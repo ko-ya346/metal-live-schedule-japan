@@ -144,6 +144,7 @@ function normalizeUrl(value, baseUrl) {
 function decodeHtml(value) {
   return value
     .replace(/&amp;/g, "&")
+    .replace(/&nbsp;|&#160;|&#xA0;/gi, " ")
     .replace(/&quot;/g, '"')
     .replace(/&#039;/g, "'")
     .replace(/&lt;/g, "<")
@@ -568,7 +569,9 @@ function toPublishedEvent(candidate, evidence, knownArtistGenres) {
     venue: candidate.venue,
     genres: genres.length > 0 ? genres : ["Heavy Metal"],
     isInternational: false,
-    ticketUrl: evidence.sourceType === "ticket" ? evidence.sourceUrl : null,
+    ticketUrl: evidence.sourceType === "ticket"
+      ? evidence.sourceUrl
+      : candidate.ticketUrl ?? candidate.ticketLinks?.[0]?.url ?? null,
     imageUrl: null,
     officialUrl: evidence.sourceType === "ticket" ? null : evidence.sourceUrl,
     status: "scheduled",
@@ -803,6 +806,16 @@ function isKnownEvent(candidate, knownEvents, summaries) {
     );
     if (!datesOverlap) return false;
 
+    const sameScheduleSlot =
+      candidatePrefecture &&
+      candidatePrefecture === knownEvent.prefecture &&
+      isSameVenue(candidateVenue, knownEvent.venue);
+    const titlesClearlyMatch =
+      candidateTitle.length >= 8 &&
+      knownTitle.length >= 8 &&
+      (knownTitle.includes(candidateTitle) || candidateTitle.includes(knownTitle));
+    if (sameScheduleSlot && titlesClearlyMatch) return true;
+
     if (hasSharedArtist(candidateArtists, knownEvent.artists)) {
       if (isSameVenue(candidateVenue, knownEvent.venue)) return true;
       return Boolean(candidatePrefecture && candidatePrefecture === knownEvent.prefecture);
@@ -1000,7 +1013,7 @@ function scoreResearchEntry(section, entry) {
   return score;
 }
 
-async function fetchHtml(url) {
+async function fetchHtml(url, referrer = null) {
   if (!(await canFetchUrl(url))) {
     throw new Error("robots.txt disallows this URL or its policy could not be fetched");
   }
@@ -1016,6 +1029,7 @@ async function fetchHtml(url) {
         signal: controller.signal,
         headers: {
           "User-Agent": "MetalsCalendarResearchBot/0.2 (+https://metalscalendar.com)",
+          ...(referrer ? { Referer: referrer } : {}),
         },
       });
 
@@ -1039,6 +1053,69 @@ async function fetchHtml(url) {
 
   const message = lastError instanceof Error ? lastError.message : "fetch failed";
   throw new Error(`${message} after ${fetchRetryCount} attempts`);
+}
+
+async function getHanabieLiveApiEvents(url, html) {
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(url);
+  } catch {
+    return [];
+  }
+
+  if (parsedUrl.hostname !== "hanabie.jp" || !/^\/live\/?$/.test(parsedUrl.pathname)) return [];
+  const artistCode = html.match(/const\s+artistCode\s*=\s*["']([^"']+)["']/)?.[1];
+  if (artistCode !== "hanabie") return [];
+
+  const endpoint = "https://www.sonymusic.co.jp/json/v2/artist/" + artistCode + "/live/start/0/count/100";
+  try {
+    const jsonp = await fetchHtml(endpoint, url);
+    const payloadStart = jsonp.indexOf("(");
+    const payloadEnd = jsonp.lastIndexOf(")");
+    if (payloadStart < 0 || payloadEnd <= payloadStart) return [];
+
+    const payload = JSON.parse(jsonp.slice(payloadStart + 1, payloadEnd));
+    const lookahead = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const upcoming = (Array.isArray(payload.items) ? payload.items : []).flatMap((item) =>
+      (Array.isArray(item.liveItem) ? item.liveItem : [])
+        .filter((live) => {
+          const date = String(live.date ?? "").replaceAll(".", "-");
+          const area = String(live.area ?? "");
+          return datePattern.test(date) && date >= today && date <= lookahead && area.length > 0 && area !== "\u305D\u306E\u4ED6";
+        })
+        .map((live) => {
+          const eventUrl = live.link ? new URL(live.link, "https://www.sonymusic.co.jp").toString() : url;
+          const eventName = String(live.tourName || item.tourName || "HANABIE. live");
+          const tourInfoHtml = String(item.tourInfo ?? "");
+          const billedPerformers = tourInfoHtml.match(/出演\s*[：:]\s*([^<\r\n]+)/)?.[1];
+          const confirmedPerformers = billedPerformers
+            ? stripTags(billedPerformers).split(/\s*[\/／]\s*/).map((name) => name.trim()).filter(Boolean)
+            : [];
+          const ticketAndOfficialLinks = [...tourInfoHtml.matchAll(/href=["']([^"']+)["']/gi)]
+            .map((match) => decodeHtml(match[1]))
+            .filter((href) => /^https?:\/\//i.test(href));
+          const eventText = [
+            "HANABIE. / \u82B1\u51B7\u3048\u3002 official artist schedule entry",
+            eventName,
+            billedPerformers ? "Confirmed billed performers: " + stripTags(billedPerformers) : "",
+            live.date,
+            live.area,
+            live.place,
+            live.open,
+            live.start,
+            stripTags(tourInfoHtml),
+            ticketAndOfficialLinks.length ? "Official linked URLs: " + ticketAndOfficialLinks.join(" ") : "",
+          ].filter(Boolean).join(" | ");
+          return { eventUrl, eventName, eventText, confirmedPerformers, primaryArtist: "花冷え。" };
+        }),
+    );
+
+    console.error("[candidate-collection] source=HANABIE official live api_upcoming=" + upcoming.length);
+    return upcoming;
+  } catch (error) {
+    console.error("[candidate-collection] source=HANABIE official live api_failed=" + (error instanceof Error ? error.message : "fetch failed"));
+    return [];
+  }
 }
 
 const eventContextKeywords = [
@@ -1459,6 +1536,22 @@ async function buildPageSummaries(sections) {
           url: entry.url,
         }),
       });
+
+      const hanabieEvents = await getHanabieLiveApiEvents(entry.url, html);
+      for (const event of hanabieEvents) {
+        summaries.push({
+          sourceName: section.sourceName,
+          url: event.eventUrl,
+          linkTitle: event.eventName,
+          selectionReason: "official-schedule-api",
+          confirmedPerformers: event.confirmedPerformers,
+          primaryArtist: event.primaryArtist,
+          title: event.eventName,
+          description: "",
+          headings: [event.eventName],
+          ...(isCompactPrompt ? { text: event.eventText } : { bodyText: event.eventText }),
+        });
+      }
     } catch (error) {
       summaries.push({
         sourceName: section.sourceName,
@@ -1523,10 +1616,26 @@ function normalizePriceValue(value) {
 }
 
 function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
-  const artists = Array.isArray(candidate.artists)
+  const modelArtists = Array.isArray(candidate.artists)
     ? candidate.artists.map((artist) => String(artist).trim()).filter(Boolean)
     : [];
   const sourceUrl = normalizeUrl(toNullableString(candidate.sourceUrl) ?? "");
+  const sourceSummary = summaries.find((summary) =>
+    !summary.error && normalizeUrl(summary.url) === sourceUrl,
+  );
+  const canonicalSourceArtist = sourceSummary?.primaryArtist;
+  const artists = modelArtists.map((artist) =>
+    canonicalSourceArtist && ["HANABIE.", "HANABIE", "花冷え。"].includes(artist) ? canonicalSourceArtist : artist,
+  );
+  const artistKeys = new Set(artists.map((artist) => normalizeForMatch(artist)));
+  const supplementedPerformers = [];
+  for (const performer of sourceSummary?.confirmedPerformers ?? []) {
+    const key = normalizeForMatch(performer);
+    if (!key || artistKeys.has(key)) continue;
+    artists.push(performer);
+    artistKeys.add(key);
+    supplementedPerformers.push(performer);
+  }
 
   if (artists.length === 0 || !sourceUrl) {
     return null;
@@ -1629,7 +1738,15 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
         ? candidate.eventStatus
         : "scheduled",
     reviewStatus: "review_needed",
-    reviewNotes: toNullableString(candidate.reviewNotes) ?? "自動候補生成。人間の確認が必要。",
+    reviewNotes: [
+      toNullableString(candidate.reviewNotes) ?? "自動候補生成。人間の確認が必要。",
+      supplementedPerformers.length
+        ? "Codexのモデル出力では共演者が抜けたため、公式出演欄から補完: " + supplementedPerformers.join(" / ")
+        : null,
+      canonicalSourceArtist && modelArtists.some((artist) => artist !== canonicalSourceArtist && ["HANABIE.", "HANABIE", "花冷え。"].includes(artist))
+        ? "Codexのモデル出力に同一アーティストの別名重複があったため、公式アーティスト名に統一"
+        : null,
+    ].filter(Boolean).join(" "),
     collectedAt: today,
     reviewedAt: null,
   };
@@ -1795,7 +1912,8 @@ function buildCandidateReviewPrompt(candidate, summaries, knownArtistNames) {
 
   return [
     "Open-weightの独立イベントQA。候補は1件だけ。出典の記述だけで判定する。",
-    "supported: 日本公演の出演者・日付・会場・都道府県が出典に一致し、メタル/ハードロック/関連ヘヴィ音楽の根拠もある。",
+    "supported: 日本公演の日付・会場・都道府県が一致し、メタル/ハードロック/関連ヘヴィ音楽の根拠がある。",
+    "出演者の完全性を必ず確認: イベント別出典に 出演 または Confirmed billed performers があれば、その全出演者がcandidate.artistsに各1回だけ含まれること。同じアーティストを日本語名と英語名などの別名で重複させていたり、共演者を1組でも落としていたらsupportedにせずcodex_reviewとする。",
     "reject: 出典が明確にポップ、K-pop、アイドル、スポーツ、トーク等を示し、ヘヴィ系根拠がない。",
     "codex_review: ジャンルが不明、出典と候補に矛盾、または開催地を出典から確認できない。",
     "knownHeavyArtist=trueは登録済みヘヴィ系アーティスト。会場名やチケット分類だけでジャンルを推定しない。",
@@ -2005,6 +2123,9 @@ function buildPrompt(summaries, knownSummary) {
     "Metals Calendar is a Japan metal live event calendar.",
     "Act like the project's normal Codex-assisted candidate collection workflow.",
     "Extract only candidate events for manual review from the supplied page summaries.",
+    "- Set tourName to the named event or show title when the source provides one; use an artist name only when the event has no separate title.",
+    "- Include every confirmed billed performer from the event-specific source in artists; do not omit co-performers just because the page belongs to one monitored artist. When the source gives a Confirmed billed performers list, copy every name from that list.",
+    "- List each act only once. Do not list both Japanese and romanized aliases as separate performers; prefer the exact form shown on the event-specific billing line.",
     "Public events must not be updated. These candidates will be shown in /admin/candidates.",
     "",
     "Target information:",
