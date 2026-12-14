@@ -634,6 +634,26 @@ try {
     assert.match(rejectionReport, expectedReason, fixtureModel + " rejection reason is reported");
   }
 
+  const talkRejectionInput = path.join(temp, "talk-rejection-links.md");
+  await writeFile(talkRejectionInput, "#### Official promoter\n\n- test page\nhttp://127.0.0.1:" + port + "/talk-event\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + talkRejectionInput, "--report=" + report],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "talk-event-model",
+      },
+    },
+  );
+  const talkRejectionReport = await readFile(report, "utf8");
+  assert.match(talkRejectionReport, /追加候補数: 0/, "a metal artist speaking at a talk event is rejected");
+  assert.match(talkRejectionReport, /トーク・講演等のイベントで、音楽ライブ演奏の根拠がない/, "the talk event rejection is explained");
+
   const japanLocationRejectionInput = path.join(temp, "japan-location-rejection-links.md");
   for (const [fixtureModel, fixtureUrl, expectedReason] of [
     ["foreign-only-model", "foreign-only-event", /日本公演の告知が確認できない/],

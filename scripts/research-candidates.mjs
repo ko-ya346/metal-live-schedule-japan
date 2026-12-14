@@ -504,7 +504,7 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
 
   const eventContextText = eventContexts.join(" ");
   const isTalkOrNonMusicFormat =
-    /\b(?:talk event|talk show|lecture|interview|podcast|screening)\b|トーク(?:イベント|ショー|ライブ)|トーク・イベント|講演(?:会)?|対談|インタビュー|朗読会|上映会|試写会/i.test(eventContextText);
+    /\b(?:talk event|talk show|lecture|interview|podcast|screening)\b|トーク(?:イベント|ショー|ライブ)|トーク・イベント|講演(?:会)?|対談|インタビュー|朗読会|上映会|試写会|語り尽くす|語りつくす|語っておきたい/i.test(eventContextText);
   const hasConfirmedLivePerformance =
     /\b(?:concert|festival|live performance|band live)\b|生演奏|演奏あり|ライブ演奏|音楽ライブ|ライブ(?:公演|出演|パフォーマンス)|フェスティバル/i.test(eventContextText);
   if (isTalkOrNonMusicFormat && !hasConfirmedLivePerformance) {
