@@ -303,12 +303,19 @@ function formatCandidateObject(candidate) {
 function hasExplicitDateEvidence(text, date) {
   if (!date) return false;
   const [year, month, day] = date.split("-");
+  const monthNumber = Number(month);
+  const dayNumber = Number(day);
   const normalized = normalizeForMatch(text);
-  return [
-    `${year}-${month}-${day}`,
-    `${year}/${month}/${day}`,
-    `${year}年${Number(month)}月${Number(day)}日`,
-  ].some((value) => normalized.includes(normalizeForMatch(value)));
+  const compactDate = `${year}${month}${day}`;
+  const delimitedDate = new RegExp(
+    `(?:^|\\D)${year}[/-]0?${monthNumber}[/-]0?${dayNumber}(?:\\D|$)`,
+  );
+  const japaneseDate = new RegExp(
+    `${year}年0?${monthNumber}月0?${dayNumber}日`,
+  );
+  return normalized.includes(compactDate) ||
+    delimitedDate.test(normalized) ||
+    japaneseDate.test(normalized);
 }
 
 const japanesePrefectureNames = [
@@ -342,6 +349,31 @@ function hasKnownVenuePrefecture(candidate) {
     return knownVenue.length >= 5 &&
       (knownVenue === candidateVenue || knownVenue.includes(candidateVenue) || candidateVenue.includes(knownVenue));
   });
+}
+
+function getSameEventSupportText(candidate, summaries) {
+  if (!candidate.date || !candidate.venue) return "";
+  const artistNames = candidate.artists.map((artist) => normalizeForMatch(artist));
+  const venue = normalizeForMatch(candidate.venue);
+  return summaries
+    .filter((summary) => !summary.error)
+    .filter((summary) => {
+      const text = [
+        summary.linkTitle, summary.title, summary.description,
+        ...(summary.headings ?? []), summary.scopeEvidence ?? [],
+        summary.text, summary.bodyText,
+      ].filter(Boolean).join(" ");
+      const normalizedText = normalizeForMatch(text);
+      return hasExplicitDateEvidence(text, candidate.date) &&
+        normalizedText.includes(venue) &&
+        artistNames.some((artist) => artist.length >= 2 && normalizedText.includes(artist));
+    })
+    .map((summary) => [
+      summary.linkTitle, summary.title, summary.description,
+      ...(summary.headings ?? []), summary.scopeEvidence ?? [],
+      summary.text, summary.bodyText,
+    ].filter(Boolean).join(" "))
+    .join(" ");
 }
 
 function getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText) {
@@ -393,7 +425,7 @@ function getAutoAdoptionEvidence(candidate, summaries, knownArtistNames) {
   const matchedKnownArtist = candidate.artists.find((artist) =>
     knownArtistNames.has(normalizeForMatch(artist)),
   );
-  if (!matchedKnownArtist) return null;
+  if (!matchedKnownArtist || !candidate.genres.some(isHeavyGenre)) return null;
 
   const source = summaries.find((summary) =>
     !summary.error && normalizeUrl(summary.url) === normalizeUrl(candidate.sourceUrl),
@@ -406,6 +438,7 @@ function getAutoAdoptionEvidence(candidate, summaries, knownArtistNames) {
     ...(source.headings ?? []),
     source.text,
     source.bodyText,
+    getSameEventSupportText(candidate, summaries),
   ].filter(Boolean).join(" "));
   const requiredFieldsMatch = sourceText.includes(normalizeForMatch(matchedKnownArtist)) &&
     hasExplicitDateEvidence(sourceText, candidate.date) &&
@@ -438,7 +471,9 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
   const sourceText = [source.linkTitle, source.title, source.description, ...(source.headings ?? []), source.scopeEvidence ?? [], source.text, source.bodyText]
     .filter(Boolean)
     .join(" ");
-  const lowerSourceText = sourceText.toLowerCase();
+  const supportText = getSameEventSupportText(candidate, summaries);
+  const groundedSourceText = [sourceText, supportText].filter(Boolean).join(" ");
+  const lowerSourceText = groundedSourceText.toLowerCase();
   const candidateNames = [...candidate.artists, candidate.tourName].filter(Boolean);
   const eventContexts = candidateNames.flatMap((name) => {
     const needle = String(name).toLowerCase();
@@ -482,7 +517,7 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
   if (
     !isKnownHeavyArtist &&
     !hasHeavySourceContext &&
-    /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター/i.test(sourceText)
+    /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター/i.test(groundedSourceText)
   ) {
     return "根拠ページがスポーツ・芸能イベントを示し、音楽公演の根拠がない";
   }
@@ -498,7 +533,7 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     return "公式ページにポップ／インディー等の明示があり、ヘヴィ系の根拠がない";
   }
 
-  const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText);
+  const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, groundedSourceText, eventContextText);
   if (locationFailureReason) return locationFailureReason;
 
   if (isKnownHeavyArtist) return null;
@@ -606,6 +641,31 @@ function normalizeForMatch(value) {
     .toLowerCase()
     .replace(/[\s　"'“”‘’・･.,，.()（）\-ー]/g, "");
 }
+
+const heavyGenreKeywords = [
+  "metal",
+  "heavy",
+  "hard rock",
+  "hardcore",
+  "metalcore",
+  "death",
+  "black metal",
+  "thrash",
+  "doom",
+  "grindcore",
+  "loud",
+  "メタル",
+  "ヘヴィ",
+  "ヘビー",
+  "ハードロック",
+  "ハードコア",
+  "ラウド",
+  "デスメタル",
+  "ブラックメタル",
+  "スラッシュ",
+];
+const isHeavyGenre = (genre) =>
+  heavyGenreKeywords.some((keyword) => normalizeForMatch(genre).includes(normalizeForMatch(keyword)));
 
 const heavySignalKeywords = [
   "metal",
@@ -1914,7 +1974,9 @@ function buildPrompt(summaries, knownSummary) {
     "- Use the published domestic roster below to recognize acts already represented by scheduled domestic events. Its genre labels are context, not proof about another event; each new show still needs date, venue, and performer evidence in the supplied source.",
     "- The review-needed roster is for artist-name recognition only. A review-needed candidate does not establish that an artist or another show is metal/heavy; require independent heavy-scope evidence in the supplied source.",
     "- Do not infer or invent an artist genre. For any artist without trusted published heavy-scope context, require concrete heavy-music evidence in the page.",
-    "- Do not exclude a domestic live event only because the artist has no single clear genre label or is not on the watch list, but require concrete page evidence connecting it to metal/heavy music or an already known target artist.",
+    "- The published roster helps identify domestic artists, but only an artist with a registered metal/heavy genre or an artist in the preferred watch list can support event scope. A review-needed name alone never proves scope.",
+    "- A domestic artist's fame, appearance in an old event, or venue/ticket-site metal category alone is not scope evidence. Require a metal/heavy genre or clear event-specific evidence.",
+    "- Exclude talk, lecture, interview, radio, and DJ-only listings unless the same source explicitly confirms a live band performance.",
     "- An event's date, venue, and promoter alone do not establish metal/heavy scope. A known heavy co-performer, explicit genre description, or specific heavy-scene event context can establish the connection.",
     "- If the official source explicitly describes the performer as indie/pop/idol or similar, exclude it unless the same event page also gives clear metal/heavy evidence or includes a known target artist.",
     "- If concrete event details exist but no reliable heavy-scope connection can be found, skip the candidate. Do not invent a generic label such as Heavy Music or Heavy Metal to make it fit.",
@@ -2330,7 +2392,11 @@ async function main() {
   const knownSummary = getKnownSummary();
   const knownArtistNames = new Set(
     publishedEvents
-      .filter((event) => event.status === "scheduled" && !event.isInternational)
+      .filter((event) =>
+        event.status === "scheduled" &&
+        !event.isInternational &&
+        event.genres.some(isHeavyGenre)
+      )
       .flatMap((event) => event.artists)
       .map(normalizeForMatch),
   );

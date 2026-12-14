@@ -7,6 +7,7 @@ import {
   scheduledEntityKeywords,
   scheduledTicketDomains,
   scheduledVenueNames,
+  reviewCandidateArtistNames,
 } from "./lib/registered-schedule-targets.mjs";
 import {
   discoveryArtistKeywords,
@@ -183,6 +184,7 @@ const includeKeywords = [
   "Pagan Metal",
   "PUNK LIVES",
   ...scheduledEntityKeywords,
+  ...reviewCandidateArtistNames,
 ];
 
 const excludePatterns = [
@@ -447,7 +449,7 @@ function renderMarkdown(results) {
     `# 新着ライブ調査メモ (${today})`,
     "",
     "このIssueのリンクは自動収集された調査材料です。候補イベントとして正しいとは限りません。",
-    `登録済みの今後の公演から ${scheduledArtistNames.length} 組のアーティスト、${scheduledVenueNames.length} 会場、${scheduledTicketDomains.length} チケットサイトの名称・ドメインを監視語に使っています。対象は既存の公式/会場/プロモーター/チケット情報源で確認し、新しい監視先の追加・開拓はCodexが行います。`,
+    `登録済みの今後の公演から ${scheduledArtistNames.length} 組のアーティスト、${scheduledVenueNames.length} 会場、${scheduledTicketDomains.length} チケットサイトの名称・ドメインを監視語に使い、国内の確認待ち候補に含まれる ${reviewCandidateArtistNames.length} 組のアーティスト名も探索語に加えています。対象は既存の公式/会場/プロモーター/チケット情報源で確認し、新しい監視先の追加・開拓はCodexが行います。`,
     "",
     "## Codexへの依頼",
     "",
