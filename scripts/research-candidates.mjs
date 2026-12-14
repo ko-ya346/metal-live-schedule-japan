@@ -2247,15 +2247,42 @@ function estimateTokens(text) {
 
 function fitSummaryToPromptBudget(summary, knownSummary, tokenBudget) {
   if (estimateTokens(buildPrompt([summary], knownSummary)) <= tokenBudget) return summary;
+
   const textKey = typeof summary.text === "string" ? "text" : typeof summary.bodyText === "string" ? "bodyText" : null;
-  if (!textKey) return summary;
-  const originalText = summary[textKey];
+  const originalText = textKey ? summary[textKey] : "";
+  let compactSummary = {
+    ...summary,
+    title: String(summary.title ?? "").slice(0, 300),
+    description: String(summary.description ?? "").slice(0, 600),
+    linkTitle: String(summary.linkTitle ?? "").slice(0, 400),
+    headings: (summary.headings ?? []).slice(0, 8).map((heading) => String(heading).slice(0, 180)),
+    scopeEvidence: (summary.scopeEvidence ?? []).slice(0, 4).map((evidence) => String(evidence).slice(0, 400)),
+  };
+
+  if (estimateTokens(buildPrompt([compactSummary], knownSummary)) > tokenBudget) {
+    compactSummary = {
+      ...compactSummary,
+      title: String(summary.title ?? "").slice(0, 120),
+      description: String(summary.description ?? "").slice(0, 180),
+      linkTitle: String(summary.linkTitle ?? "").slice(0, 160),
+      headings: (summary.headings ?? []).slice(0, 4).map((heading) => String(heading).slice(0, 120)),
+      scopeEvidence: (summary.scopeEvidence ?? []).slice(0, 2).map((evidence) => String(evidence).slice(0, 200)),
+    };
+  }
+
+  if (textKey) compactSummary[textKey] = "";
+  const minimumPromptTokens = estimateTokens(buildPrompt([compactSummary], knownSummary));
+  if (minimumPromptTokens > tokenBudget) {
+    throw new Error("Fixed prompt metadata exceeds prompt-token-budget after compacting the page summary: " + summary.url + " (" + minimumPromptTokens + " tokens > " + tokenBudget + " budget)");
+  }
+  if (!textKey) return compactSummary;
+
   let low = 0;
   let high = originalText.length;
-  let best = { ...summary, [textKey]: "" };
+  let best = compactSummary;
   while (low <= high) {
     const middle = Math.floor((low + high) / 2);
-    const candidate = { ...summary, [textKey]: originalText.slice(0, middle) };
+    const candidate = { ...compactSummary, [textKey]: originalText.slice(0, middle) };
     if (estimateTokens(buildPrompt([candidate], knownSummary)) <= tokenBudget) {
       best = candidate;
       low = middle + 1;
