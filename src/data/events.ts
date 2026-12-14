@@ -15134,6 +15134,28 @@ const realEvents: Event[] = [
         "publishedAt": "2026-12-06",
         "updatedAt": "2026-12-06"
     },
+    {
+        id: "ito-masamasa-2026-12-15-tokyo",
+        artists: [
+            "伊藤政則",
+        ],
+        tourName: "伊藤政則",
+        date: "2026-12-15",
+        prefecture: "東京都",
+        venue: "文京シビックホール 小ホール",
+        genres: [
+            "Heavy Metal",
+            "DJ Event",
+        ],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/sf/detail/1906140001-P0030046P021001",
+        imageUrl: null,
+        officialUrl: null,
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-15",
+        publishedAt: "2026-12-15",
+        updatedAt: "2026-12-15",
+    },
 ];
 
 export const publishedEvents = realEvents;
