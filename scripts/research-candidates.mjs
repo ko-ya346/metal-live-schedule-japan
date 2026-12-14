@@ -775,7 +775,26 @@ function getKnownSummary() {
         .join(" | "),
     );
 
-  return { published, reviewNeeded };
+  const knownDomesticArtistMap = new Map();
+  for (const event of publishedEvents) {
+    if (event.status !== "scheduled" || event.isInternational) continue;
+    for (const artist of event.artists) {
+      const key = normalizeForMatch(artist);
+      const entry = knownDomesticArtistMap.get(key) ?? { artist, genres: new Set() };
+      for (const genre of event.genres) entry.genres.add(genre);
+      knownDomesticArtistMap.set(key, entry);
+    }
+  }
+  const reviewNeededDomesticArtists = new Set();
+  for (const candidate of candidateEvents) {
+    if (candidate.reviewStatus !== "review_needed" || candidate.isInternational) continue;
+    for (const artist of candidate.artists) reviewNeededDomesticArtists.add(artist);
+  }
+  const knownDomesticArtists = [...knownDomesticArtistMap.values()]
+    .map(({ artist, genres }) => artist + " | " + [...genres].sort().join(", "))
+    .sort((left, right) => left.localeCompare(right, "ja"));
+
+  return { published, reviewNeeded, knownDomesticArtists, reviewNeededDomesticArtists: [...reviewNeededDomesticArtists].sort((a, b) => a.localeCompare(b, "ja")) };
 }
 
 const lowValueLinkPatterns = [
@@ -1866,6 +1885,13 @@ async function callCandidateLlm(prompt, options = {}) {
 
 function buildPrompt(summaries, knownSummary) {
   const priorityArtists = priorityArtistKeywords.join(", ");
+  const suppliedPageText = normalizeForMatch(JSON.stringify(summaries));
+  const artistNamesVisibleInPages = (artists) => artists.filter((artist) => {
+    const normalizedArtistName = normalizeForMatch(artist);
+    return normalizedArtistName.length >= 2 && suppliedPageText.includes(normalizedArtistName);
+  });
+  const relevantKnownDomesticArtists = artistNamesVisibleInPages(knownSummary.knownDomesticArtists.map((entry) => entry.split(" | ", 1)[0]));
+  const relevantReviewNeededDomesticArtists = artistNamesVisibleInPages(knownSummary.reviewNeededDomesticArtists);
 
   return [
     "Metals Calendar is a Japan metal live event calendar.",
@@ -1885,6 +1911,9 @@ function buildPrompt(summaries, knownSummary) {
     "- News or discovery pages may be used only as low/medium confidence candidates and reviewNotes must say official confirmation is needed.",
     "- SNS-only items must be official and low confidence.",
     "- Do not use fan speculation.",
+    "- Use the published domestic roster below to recognize acts already represented by scheduled domestic events. Its genre labels are context, not proof about another event; each new show still needs date, venue, and performer evidence in the supplied source.",
+    "- The review-needed roster is for artist-name recognition only. A review-needed candidate does not establish that an artist or another show is metal/heavy; require independent heavy-scope evidence in the supplied source.",
+    "- Do not infer or invent an artist genre. For any artist without trusted published heavy-scope context, require concrete heavy-music evidence in the page.",
     "- Do not exclude a domestic live event only because the artist has no single clear genre label or is not on the watch list, but require concrete page evidence connecting it to metal/heavy music or an already known target artist.",
     "- An event's date, venue, and promoter alone do not establish metal/heavy scope. A known heavy co-performer, explicit genre description, or specific heavy-scene event context can establish the connection.",
     "- If the official source explicitly describes the performer as indie/pop/idol or similar, exclude it unless the same event page also gives clear metal/heavy evidence or includes a known target artist.",
@@ -1959,6 +1988,12 @@ function buildPrompt(summaries, knownSummary) {
     "",
     "Known review-needed candidates:",
     knownSummary.reviewNeeded.slice(-knownSummaryLimit).map((line) => `- ${line}`).join("\n"),
+    "",
+    "Published domestic artists visible in these source pages:",
+    relevantKnownDomesticArtists.map((line) => "- " + line).join("\n"),
+    "",
+    "Review-needed domestic candidate artists visible in these source pages (recognition only, not scope proof):",
+    relevantReviewNeededDomesticArtists.map((line) => "- " + line).join("\n"),
     "",
     `Page summaries (${promptMode}):`,
     JSON.stringify(summaries),
