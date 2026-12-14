@@ -74,7 +74,7 @@ let eventsBeforeTests = null;
 const server = createServer(async (request, response) => {
   if (request.url === "/split-date-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>KNOSIS EXDEUS RELEASE SHOW</title><h1>KNOSIS</h1><p>2 23 2027 Tuesday 神奈川県 CLUB CITTA Kawasaki Metalcore</p>");
+    response.end("<title>KNOSIS EXDEUS RELEASE SHOW</title><h1>KNOSIS</h1><p>2 23 2099 Tuesday 神奈川県 CLUB CITTA Kawasaki Metalcore</p>");
     return;
   }
 
@@ -186,10 +186,10 @@ const server = createServer(async (request, response) => {
       : promptSourceUrl ?? sourceUrl;
     const candidate = receivedRequest.body.model === "split-date-model"
       ? {
-          id: "knosis-split-calendar-date-2027-02-23",
+          id: "knosis-split-calendar-date-2099-02-23",
           artists: ["KNOSIS"],
           tourName: "KNOSIS EXDEUS RELEASE SHOW",
-          date: "2027-02-23",
+          date: "2099-02-23",
           prefecture: "神奈川県",
           venue: "CLUB CITTA",
           genres: ["Metalcore"],
@@ -498,7 +498,7 @@ try {
     },
   );
   const splitDateReportText = await readFile(splitDateReport, "utf8");
-  assert.match(splitDateReportText, /knosis-split-calendar-date-2027-02-23/, "a month-day-year date split by calendar markup remains valid evidence");
+  assert.match(splitDateReportText, /knosis-split-calendar-date-2099-02-23/, "a month-day-year date split by calendar markup remains valid evidence");
 
   const batchInput = path.join(temp, "batch-research-links.md");
   await writeFile(
