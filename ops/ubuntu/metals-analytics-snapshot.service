@@ -1,0 +1,12 @@
+[Unit]
+Description=Save Metals Calendar analytics reports privately
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/metals-calendar/control
+Environment=PATH=%h/.local/share/metals-calendar/runtime/node-v24.21.0-linux-x64/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node scripts/analytics-snapshot.mjs
+TimeoutStartSec=10min
+UMask=0077
+NoNewPrivileges=true

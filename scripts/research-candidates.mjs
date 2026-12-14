@@ -1623,7 +1623,7 @@ function normalizePriceValue(value) {
   return Number.isFinite(price) && price >= 0 ? price : undefined;
 }
 
-function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
+function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusions) {
   const modelArtists = Array.isArray(candidate.artists)
     ? candidate.artists.map((artist) => String(artist).trim()).filter(Boolean)
     : [];
@@ -1646,6 +1646,7 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
   }
 
   if (artists.length === 0 || !sourceUrl) {
+    exclusions.invalid += 1;
     return null;
   }
 
@@ -1672,6 +1673,7 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
     `${baseId}-${shortHash([sourceUrl, artists.join("|"), candidate.tourName ?? ""].join("::"))}`;
 
   if (knownIds.has(id)) {
+    exclusions.duplicate += 1;
     return null;
   }
 
@@ -1777,6 +1779,7 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
   }
 
   if (isKnownEvent(normalizedCandidate, knownEvents, summaries)) {
+    exclusions.duplicate += 1;
     return null;
   }
 
@@ -2311,7 +2314,7 @@ function buildPromptBatches(summaries, knownSummary, tokenBudget) {
   return batches;
 }
 
-function buildReport({ sections, summaries, candidates, autoAdoptedCount, skipped, skippedReason, prompt, promptBatches, promptBatchTokenCounts, completedLlmBatchCount, failedLlmBatchIndex, candidateReview }) {
+function buildReport({ sections, summaries, candidates, autoAdoptedCount, skipped, skippedReason, prompt, promptBatches, promptBatchTokenCounts, completedLlmBatchCount, failedLlmBatchIndex, candidateReview, diagnostics }) {
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
   const domesticCandidatePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const pilotSourceNames = new Set([
@@ -2345,6 +2348,12 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "",
     "- 対象ソース数: " + sections.length,
     "- 取得リンク数: " + sections.reduce((total, section) => total + section.entries.length, 0),
+    "- モデルから受け取った候補数: " + diagnostics.raw,
+    "- 必須情報不足で除外した件数: " + diagnostics.invalid,
+    "- 既知の重複で除外した件数: " + diagnostics.duplicate,
+    "- 日付・出典・対象範囲などで除外した件数: " + diagnostics.other,
+    "- 独立レビューに渡した件数: " + diagnostics.eligible,
+    "- 独立レビューで除外した件数: " + diagnostics.qaRejected,
     "- 要約対象ページ数: " + summaries.length,
     "- 要約ページ取得失敗数: " + summaries.filter((item) => item.error).length,
     "- リンク候補ゼロのソース数: " + sections.filter((section) => section.entries.length === 0 && !section.error).length,
@@ -2695,11 +2704,12 @@ async function main() {
   let skipped = skippedReasons.length ? 1 : 0;
   const knownEvents = buildKnownEvents();
   const eligibleCandidates = [];
+  const exclusions = { invalid: 0, duplicate: 0 };
 
   // Remove malformed, past, known-duplicate, and clearly out-of-scope events
   // before calling the more expensive independent reviewer.
   for (const rawCandidate of rawCandidates) {
-    const candidate = normalizeCandidate(rawCandidate, knownIds, knownEvents, summaries);
+    const candidate = normalizeCandidate(rawCandidate, knownIds, knownEvents, summaries, exclusions);
 
     if (!candidate) {
       skipped += 1;
@@ -2836,6 +2846,13 @@ async function main() {
       completedLlmBatchCount,
       failedLlmBatchIndex,
       candidateReview,
+      diagnostics: {
+        raw: rawCandidates.length,
+        ...exclusions,
+        other: rawCandidates.length - eligibleCandidates.length - exclusions.invalid - exclusions.duplicate,
+        eligible: eligibleCandidates.length,
+        qaRejected: eligibleCandidates.length - candidates.length,
+      },
     }),
   );
   if (failedLlmBatchIndex && completedLlmBatchCount === 0) {

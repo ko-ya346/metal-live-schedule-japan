@@ -11,6 +11,7 @@ import {
 import { getEventsByGenreSlug, getPageableGenres } from "../utils/genres";
 import { getEventMonths, getEventsByMonthKey } from "../utils/months";
 import { getEventsByVenueSlug, getVenues } from "../utils/venues";
+import { getInternationalTrialYear, getInternationalYearEvents } from "./international/internationalYear";
 import { siteUrl } from "./site";
 
 function getEventModifiedDate(event: Event) {
@@ -43,6 +44,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/contact`,
     },
   ];
+
+  const trialYear = getInternationalTrialYear();
+  if (trialYear) {
+    staticPages.push({
+      url: `${siteUrl}/international/${trialYear}`,
+      lastModified: getLatestEventModifiedDate(getInternationalYearEvents(trialYear)),
+    });
+  }
 
   const eventPages: MetadataRoute.Sitemap = publishedEvents.map((event) => {
     const lastModified = getEventModifiedDate(event);
