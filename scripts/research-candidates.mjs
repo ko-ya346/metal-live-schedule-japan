@@ -315,9 +315,13 @@ function hasExplicitDateEvidence(text, date) {
   const japaneseDate = new RegExp(
     `${year}年0?${monthNumber}月0?${dayNumber}日`,
   );
+  const trailingYearDate = new RegExp(
+    "(^|[^0-9])0?" + monthNumber + "0?" + dayNumber + year + "([^0-9]|$)",
+  );
   return normalized.includes(compactDate) ||
     delimitedDate.test(normalized) ||
-    japaneseDate.test(normalized);
+    japaneseDate.test(normalized) ||
+    trailingYearDate.test(normalized);
 }
 
 const japanesePrefectureNames = [

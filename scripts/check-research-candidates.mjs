@@ -72,6 +72,12 @@ let candidatesBeforeTimeout = null;
 let eventsBeforeTests = null;
 
 const server = createServer(async (request, response) => {
+  if (request.url === "/split-date-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>KNOSIS EXDEUS RELEASE SHOW</title><h1>KNOSIS</h1><p>2 23 2027 Tuesday 神奈川県 CLUB CITTA Kawasaki Metalcore</p>");
+    return;
+  }
+
   if (request.url.startsWith("/official-event")) {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>MIZU NO YUME / TEST METAL JAPAN TOUR 2099</title><p>2099-01-02 東京都 東京 TEST HALL</p>");
@@ -172,13 +178,29 @@ const server = createServer(async (request, response) => {
                   : ["ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model) ? "ambiguous-japan-event"
                     : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model) ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "member-alias-duplicate-model"
+    const candidate = receivedRequest.body.model === "split-date-model"
+      ? {
+          id: "knosis-split-calendar-date-2027-02-23",
+          artists: ["KNOSIS"],
+          tourName: "KNOSIS EXDEUS RELEASE SHOW",
+          date: "2027-02-23",
+          prefecture: "神奈川県",
+          venue: "CLUB CITTA",
+          genres: ["Metalcore"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "promoter",
+          sourceName: "Club Citta",
+          confidence: "high",
+          reviewNotes: "Official event listing.",
+        }
+      : receivedRequest.body.model === "member-alias-duplicate-model"
       ? {
           id: "test-ningen-isu-member-event-2026-12-20",
           artists: ["人間椅子"],
@@ -448,6 +470,26 @@ try {
   assert.match(reportText, /独立QAモデル: fixture-reviewer/);
   assert.match(reportText, /test-metal-2099-tokyo/);
   assert.match(reportText, /supported: fixture reviewer passed/);
+
+  const splitDateInput = path.join(temp, "split-date-links.md");
+  const splitDateReport = path.join(temp, "split-date-report.md");
+  await writeFile(splitDateInput, "#### Club Citta official event\\n\\n- KNOSIS 2/23 EXDEUS RELEASE SHOW\\nhttp://127.0.0.1:" + port + "/split-date-event\\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + splitDateInput, "--report=" + splitDateReport],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "split-date-model",
+      },
+    },
+  );
+  const splitDateReportText = await readFile(splitDateReport, "utf8");
+  assert.match(splitDateReportText, /knosis-split-calendar-date-2027-02-23/, "a month-day-year date split by calendar markup remains valid evidence");
 
   const batchInput = path.join(temp, "batch-research-links.md");
   await writeFile(
