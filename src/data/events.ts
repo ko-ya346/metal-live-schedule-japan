@@ -15134,6 +15134,31 @@ const realEvents: Event[] = [
         "publishedAt": "2026-12-06",
         "updatedAt": "2026-12-06"
     },
+    {
+        id: "asterism-azami-unwavering-collision-2027-01-23-nagoya",
+        artists: [
+            "ASTERISM",
+            "Azami",
+            "UNWAVERING",
+        ],
+        tourName: "ASTERISM",
+        date: "2027-01-23",
+        prefecture: "愛知県",
+        venue: "CLUB UPSET",
+        genres: [
+            "Heavy Metal",
+            "Metalcore",
+            "Hard Rock",
+        ],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/sf/detail/4636820001-P0030001P021001",
+        imageUrl: null,
+        officialUrl: null,
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-15",
+        publishedAt: "2026-12-15",
+        updatedAt: "2026-12-15",
+    },
 ];
 
 export const publishedEvents = realEvents;
