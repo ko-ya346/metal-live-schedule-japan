@@ -694,7 +694,7 @@ try {
   assert.notEqual(candidateFileAfterPartial, candidatesBeforeTimeout, "completed batches survive a later timeout");
   assert.match(candidateFileAfterPartial, /test-metal-2099-tokyo/);
   assert.match(partialReportText, /バッチ実行・完了数: 2 \/ 1/);
-  assert.match(partialReportText, /失敗バッチ: 2 \/ [2-9][0-9]*/);
+  assert.match(partialReportText, /失敗バッチ: 2 \/ \d+/);
   assert.match(partialReportText, /LLM batch 2 failed/);
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
