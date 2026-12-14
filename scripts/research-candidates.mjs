@@ -128,6 +128,8 @@ const today = new Intl.DateTimeFormat("sv-SE", {
   month: "2-digit",
   day: "2-digit",
 }).format(new Date());
+const reviewNeededDomesticCandidateArtistNames = [...new Set(candidateEvents.filter((candidate) => candidate.reviewStatus === "review_needed" && candidate.eventStatus === "scheduled" && candidate.date >= today && !candidate.isInternational).flatMap((candidate) => candidate.artists).map((artist) => artist.trim()).filter(Boolean))];
+const reviewNeededDomesticCandidateArtistKeywords = reviewNeededDomesticCandidateArtistNames.map(normalizeForMatch).filter(Boolean);
 
 function normalizeUrl(value, baseUrl) {
   try {
@@ -888,6 +890,21 @@ const nonEventLinkPatterns = [
 ];
 const scheduleSignalPattern = /live|schedule|concert|tour|show|festival|ticket|公演|ライブ|日程|ツアー|チケット|受付|発売|\b20\d{2}\b|[0-9]{1,2}[/-][0-9]{1,2}/i;
 
+function isDomesticCandidateArtistEntry(section, entry) {
+  const rawPageValue = `${entry.title} ${entry.url}`;
+  if (
+    lowValueLinkPatterns.some((pattern) => pattern.test(entry.title.trim())) ||
+    nonEventLinkPatterns.some((pattern) => pattern.test(rawPageValue)) ||
+    !scheduleSignalPattern.test(rawPageValue)
+  ) return false;
+
+  const sourceValue = normalizeForMatch(section.sourceName);
+  const pageValue = normalizeForMatch(rawPageValue);
+  return reviewNeededDomesticCandidateArtistKeywords.some((keyword) =>
+    sourceValue.includes(keyword) || pageValue.includes(keyword)
+  );
+}
+
 function isTrackedScheduleEntry(section, entry) {
   const sourceValue = normalizeForMatch(section.sourceName);
   const pageValue = normalizeForMatch(`${entry.title} ${entry.url}`);
@@ -1312,6 +1329,7 @@ async function buildPageSummaries(sections) {
     );
   const selections = [];
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
+  const domesticCandidatePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
 
   for (const section of sections) {
     if (!section.sourceName.includes("国内広域確認")) continue;
@@ -1369,6 +1387,32 @@ async function buildPageSummaries(sections) {
       seenUrls.add(item.entry.url);
       sourceCounts.set(item.section.sourceName, (sourceCounts.get(item.section.sourceName) ?? 0) + 1);
       selections.push({ ...item, selectionReason: "scheduled-entity-reserve" });
+      reserved += 1;
+    }
+  }
+
+  const candidateEntriesBySection = new Map();
+  for (const item of entries) {
+    if (!isDomesticCandidateArtistEntry(item.section, item.entry)) continue;
+    const items = candidateEntriesBySection.get(item.sectionIndex) ?? [];
+    items.push(item);
+    candidateEntriesBySection.set(item.sectionIndex, items);
+  }
+  const candidateSectionIndexes = [...candidateEntriesBySection.keys()].sort((a, b) => a - b);
+  if (candidateSectionIndexes.length && domesticCandidatePageBudget > 0) {
+    const collectionSlotIndex = Math.floor(Date.now() / (8 * 60 * 60 * 1000));
+    const firstSection = (collectionSlotIndex * domesticCandidatePageBudget) % candidateSectionIndexes.length;
+    for (let offset = 0, reserved = 0; offset < candidateSectionIndexes.length && reserved < domesticCandidatePageBudget; offset += 1) {
+      if (selections.length >= maxTotalPages) break;
+      const sectionIndex = candidateSectionIndexes[(firstSection + offset) % candidateSectionIndexes.length];
+      const item = candidateEntriesBySection.get(sectionIndex).filter((candidate) => {
+        const count = sourceCounts.get(candidate.section.sourceName) ?? 0;
+        return !seenUrls.has(candidate.entry.url) && count < pageLimitForSource(candidate.section.sourceName);
+      }).sort((left, right) => scoreResearchEntry(right.section, right.entry) - scoreResearchEntry(left.section, left.entry) || left.entryIndex - right.entryIndex)[0];
+      if (!item) continue;
+      seenUrls.add(item.entry.url);
+      sourceCounts.set(item.section.sourceName, (sourceCounts.get(item.section.sourceName) ?? 0) + 1);
+      selections.push({ ...item, selectionReason: "domestic-candidate-artist-reserve" });
       reserved += 1;
     }
   }
@@ -2107,6 +2151,7 @@ function buildPromptBatches(summaries, knownSummary, tokenBudget) {
 
 function buildReport({ sections, summaries, candidates, autoAdoptedCount, skipped, skippedReason, prompt, promptBatches, promptBatchTokenCounts, completedLlmBatchCount, failedLlmBatchIndex, candidateReview }) {
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
+  const domesticCandidatePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const pilotSourceNames = new Set([
     "仙台MACANA（国内広域確認）",
     "広島SECOND CRUTCH（国内広域確認）",
@@ -2115,6 +2160,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
   ]);
   const sourcePages = (section) => summaries.filter((summary) => summary.sourceName === section.sourceName);
   const trackedReservedPages = summaries.filter((summary) => summary.selectionReason === "scheduled-entity-reserve");
+  const domesticCandidateReservedPages = summaries.filter((summary) => summary.selectionReason === "domestic-candidate-artist-reserve");
   const formatTrackedPage = (page) => `${truncateText(page.linkTitle || page.title || "タイトルなし", 100)} — ${page.url}`;
   const candidatesForSource = (section) => {
     const urls = new Set(sourcePages(section).map((summary) => summary.url));
@@ -2160,6 +2206,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- 人間確認待ち: " + (candidates.length - autoAdoptedCount),
     "- 登録済み対象: アーティスト " + scheduledArtistNames.length + " / 会場 " + scheduledVenueNames.length + " / チケットサイト " + scheduledTicketDomains.length,
     "- 登録済み対象ページ枠: " + trackedSchedulePageBudget + "ページ / 選定 " + trackedReservedPages.length + "ページ",
+    "- 確認待ち国内候補アーティスト枠: " + domesticCandidatePageBudget + "ページ / 選定 " + domesticCandidateReservedPages.length + "ページ",
     "- 来日告知優先枠: 最大 " + Math.min(4, Math.floor(maxTotalPages / 8)) + "ページ / 選定 " + summaries.filter((item) => item.selectionReason === "visiting-announcement-reserve").length + "ページ",
     "- 重複/不正で除外: " + skipped,
     "",
@@ -2200,7 +2247,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "",
     "## 登録済みアーティスト・会場・チケットサイトの巡回",
     "",
-    "公開済みの今後の公演に登録されたアーティスト名・会場名・チケットURLドメイン、および手動watch対象に一致するページを対象にします。優先枠は8時間ごとに最大" + trackedSchedulePageBudget + "ページ単位で開始位置をローテーションし、1ソース1ページずつ選びます。全対象URLを毎回直接取得する方式ではなく、既存の公式/会場/プロモーター/チケット情報源を同じページ上限内で巡回します。新しい監視先の開拓はCodexが担当します。",
+    "公開済みの今後の公演に登録された対象と、開催前の国内確認待ち候補アーティストを別々の優先枠で巡回します。各枠は8時間ごとに開始位置をローテーションし、1ソース1ページずつ選びます。全対象URLを毎回直接取得する方式ではなく、既存の公式/会場/プロモーター/チケット情報源からページを選びます。新しい監視先の開拓はCodexが担当します。",
     "",
     "### 今回、登録済み対象の優先枠でモデル入力したページ",
     "",
@@ -2226,6 +2273,10 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
       const count = section.entries.filter((entry) => isTrackedScheduleEntry(section, entry)).length;
       return `| ${section.sourceName.replaceAll("|", "／")} | ${count} | ${formatPages(reserved)} | ${formatPages(scored)} | ${unselected} |`;
     }),
+    "",
+    "### 今回、確認待ち国内候補アーティストの優先枠でモデル入力したページ",
+    "",
+    ...(domesticCandidateReservedPages.length ? domesticCandidateReservedPages.map((page) => `- ${page.sourceName}: ${formatTrackedPage(page)}`) : ["- なし"]),
     "",
     "## 地方ソースのページ選定",
     "",
