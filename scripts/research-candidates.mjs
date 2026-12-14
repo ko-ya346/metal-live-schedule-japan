@@ -1741,10 +1741,10 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries) {
     reviewNotes: [
       toNullableString(candidate.reviewNotes) ?? "自動候補生成。人間の確認が必要。",
       supplementedPerformers.length
-        ? "Codexのモデル出力では共演者が抜けたため、公式出演欄から補完: " + supplementedPerformers.join(" / ")
+        ? "Open-weight候補生成で共演者が抜けたため、公式出演欄から補完: " + supplementedPerformers.join(" / ")
         : null,
       canonicalSourceArtist && modelArtists.some((artist) => artist !== canonicalSourceArtist && ["HANABIE.", "HANABIE", "花冷え。"].includes(artist))
-        ? "Codexのモデル出力に同一アーティストの別名重複があったため、公式アーティスト名に統一"
+        ? "Open-weight候補生成で同一アーティストの別名重複があったため、公式アーティスト名に統一"
         : null,
     ].filter(Boolean).join(" "),
     collectedAt: today,
