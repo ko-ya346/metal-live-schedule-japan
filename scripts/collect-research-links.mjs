@@ -324,6 +324,7 @@ function getMatchedKeywords(title, url) {
 }
 
 function isExcluded(title, url) {
+  if (/[{}]/.test(url)) return true;
   if (/\/(?:categories?|cart|law)(?:\/|$)/i.test(url) || /\/items\/all(?:\/|$)/i.test(url)) return true;
   const value = `${title} ${url}`;
   return excludePatterns.some((pattern) => pattern.test(title) || pattern.test(value));
@@ -428,6 +429,16 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
         ...link,
         matchedKeywords,
       });
+    }
+
+    if (source.url === "https://hanabie.jp/live/" && !results.some((link) => link.url === source.url)) {
+      globalSeenUrls.add(source.url);
+      results.unshift({
+        title: "HANABIE. official live schedule",
+        url: source.url,
+        matchedKeywords: getMatchedKeywords("HANABIE", source.url),
+      });
+      if (results.length > source.maxLinks) results.pop();
     }
 
     return {
