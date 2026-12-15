@@ -409,6 +409,19 @@ function isOfficialArtistScheduleEntry(source, link) {
   }
 }
 
+function isRyzmOfficialScheduleRoot(source, url) {
+  if (source.type !== "band_official") return false;
+  try {
+    const sourceUrl = new URL(source.url);
+    const linkUrl = new URL(url);
+    return (sourceUrl.hostname === "ryzm.jp" || sourceUrl.hostname.endsWith(".ryzm.jp")) &&
+      sourceUrl.pathname.replace(/\/$/, "") === "/live" &&
+      linkUrl.href.replace(/\/$/, "") === sourceUrl.href.replace(/\/$/, "");
+  } catch {
+    return false;
+  }
+}
+
 async function collectSource(source, knownUrls, globalSeenUrls) {
   try {
     const html = await fetchHtml(source.url);
@@ -416,11 +429,16 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
     const candidates = [];
 
     for (const link of links) {
+      const recurringScheduleRoot = isRyzmOfficialScheduleRoot(source, link.url);
       if (
-        globalSeenUrls.has(link.url) ||
-        knownUrls.has(link.url) ||
+        (!recurringScheduleRoot && globalSeenUrls.has(link.url)) ||
+        (!recurringScheduleRoot && knownUrls.has(link.url)) ||
         isExcluded(link.title, link.url)
       ) {
+        continue;
+      }
+
+      if (recurringScheduleRoot && candidates.some((candidate) => candidate.url === link.url)) {
         continue;
       }
 
@@ -438,7 +456,28 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
         continue;
       }
 
-      candidates.push({ ...link, matchedKeywords: officialScheduleEntry && matchedKeywords.length === 0 ? ["公式日程"] : matchedKeywords, officialScheduleEntry });
+      candidates.push({
+        ...link,
+        title: recurringScheduleRoot ? `${source.name} schedule` : link.title,
+        matchedKeywords: recurringScheduleRoot && matchedKeywords.length === 0
+          ? ["公式日程"]
+          : officialScheduleEntry && matchedKeywords.length === 0
+            ? ["公式日程"]
+            : matchedKeywords,
+        officialScheduleEntry: officialScheduleEntry || recurringScheduleRoot,
+      });
+    }
+
+    if (
+      isRyzmOfficialScheduleRoot(source, source.url) &&
+      !candidates.some((candidate) => candidate.url === source.url)
+    ) {
+      candidates.push({
+        title: `${source.name} schedule`,
+        url: source.url,
+        matchedKeywords: ["公式日程"],
+        officialScheduleEntry: true,
+      });
     }
 
     candidates.sort((a, b) => Number(b.officialScheduleEntry) - Number(a.officialScheduleEntry));
