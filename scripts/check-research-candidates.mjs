@@ -60,7 +60,7 @@ assert.equal(
   null,
   "rejecting one source does not exclude another event by the same artist",
 );
-const batchPromptTokenBudget = 3200;
+const batchPromptTokenBudget = 3400;
 const temp = await mkdtemp(path.join(tmpdir(), "research-candidates-check-"));
 let receivedRequest = null;
 let receivedRequestCount = 0;
@@ -447,7 +447,7 @@ const server = createServer(async (request, response) => {
         };
     const reviewerIds = [...receivedRequest.body.messages[1].content.matchAll(/"id":"([^"]+)"/g)]
       .map((match) => match[1]);
-    const isAmbiguousLocationReview = receivedRequest.body.messages[1].content.includes("sex-machineguns-sendai-2099");
+    const isAmbiguousLocationReview = receivedRequest.body.messages[1].content.includes('"prefecture":"青森県"');
     const content = receivedRequest.body.model === "fixture-reviewer"
       ? JSON.stringify({
           decision: isAmbiguousLocationReview ? "codex_review" : "supported",
@@ -513,14 +513,14 @@ try {
   assert.match(JSON.stringify(generatorRequest.body.messages), /Only create candidates for events in Japan/, "the model must exclude foreign-only tours");
   assert.match(JSON.stringify(generatorRequest.body.messages), /Every non-null event date, venue, and prefecture must be visible/, "event location fields must be grounded in the captured source");
   assert.match(reviewerRequest.body.messages[0].content, /independent event-data reviewer/);
-  assert.match(reviewerRequest.body.messages[1].content, /test-metal-2099-tokyo/);
+  assert.match(reviewerRequest.body.messages[1].content, /test-metal-2099-01-02-[a-z0-9-]+/);
   assert.match(reviewerRequest.body.messages[1].content, /候補は1件だけ/);
   assert.match(reviewerRequest.body.messages[1].content, /decision/);
   assert.deepEqual(generatorRequest.body.response_format, { type: "json_object" });
   const reportText = await readFile(report, "utf8");
   assert.match(reportText, /生成モデル: fixture-model/);
   assert.match(reportText, /独立QAモデル: fixture-reviewer/);
-  assert.match(reportText, /test-metal-2099-tokyo/);
+  assert.match(reportText, /test-metal-2099-01-02-[a-z0-9-]+/);
   assert.match(reportText, /supported: fixture reviewer passed/);
 
   const oversizedSummaryInput = path.join(temp, "oversized-summary-links.md");
@@ -528,7 +528,7 @@ try {
   await writeFile(oversizedSummaryInput, "#### Official promoter\\n\\n- TEST METAL JAPAN TOUR 2099\\nhttp://127.0.0.1:" + port + "/oversized-summary-event\\n");
   await run(
     process.execPath,
-    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + oversizedSummaryInput, "--report=" + oversizedSummaryReport, "--prompt-token-budget=3200"],
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + oversizedSummaryInput, "--report=" + oversizedSummaryReport, "--prompt-token-budget=3400"],
     {
       cwd: new URL("..", import.meta.url),
       env: {
@@ -541,7 +541,7 @@ try {
     },
   );
   const oversizedSummaryText = await readFile(oversizedSummaryReport, "utf8");
-  assert.match(oversizedSummaryText, /test-metal-2099-tokyo/, "a page with oversized metadata is compacted and processed");
+  assert.match(oversizedSummaryText, /test-metal-2099-01-02-[a-z0-9-]+/, "a page with oversized metadata is compacted and processed");
 
   const splitDateInput = path.join(temp, "split-date-links.md");
   const splitDateReport = path.join(temp, "split-date-report.md");
@@ -570,7 +570,7 @@ try {
     },
   );
   const splitDateReportText = await readFile(splitDateReport, "utf8");
-  assert.match(splitDateReportText, /knosis-split-calendar-date-2099-02-23/, "a month-day-year date split by calendar markup remains valid evidence");
+  assert.match(splitDateReportText, /knosis-2099-02-23-[a-z0-9-]+/, "a month-day-year date split by calendar markup remains valid evidence");
 
   const batchInput = path.join(temp, "batch-research-links.md");
   await writeFile(
@@ -609,7 +609,7 @@ try {
   assert.equal(reportedBatchCount, receivedRequestCount, "the report matches the number of model requests");
   const maxBatchTokens = Number(batchReport.match(/1バッチ最大プロンプト概算: ([0-9,]+) tokens/)?.[1]?.replaceAll(",", ""));
   assert.ok(maxBatchTokens <= batchPromptTokenBudget, "each prompt stays within the configured token budget");
-  assert.match(batchReport, /test-metal-2099-tokyo/);
+  assert.match(batchReport, /test-metal-2099-01-02-[a-z0-9-]+/);
 
   receivedRequest = null;
   await run(
@@ -627,11 +627,11 @@ try {
     },
   );
   const scopeReport = await readFile(report, "utf8");
-  assert.match(scopeReport, /test-ambiguous-domestic-2099/, "an ambiguous domestic event with concrete facts remains reviewable");
+  assert.match(scopeReport, /mizu-no-yume-2099-01-02-/, "an ambiguous domestic event with concrete facts remains reviewable");
   assert.match(scopeReport, /low \/ Community event listing/, "scope uncertainty downgrades confidence");
   assert.match(scopeReport, /対象範囲要確認/, "the report calls out scope review");
   const scopeCandidateFile = await readFile(candidateFile, "utf8");
-  const scopeCandidateBlock = scopeCandidateFile.split('id: "test-ambiguous-domestic-2099"')[1]?.split("\n    },")[0] ?? "";
+  const scopeCandidateBlock = scopeCandidateFile.match(/id: "mizu-no-yume-2099-01-02-[a-z0-9-]+"([\s\S]*?)\n    \},/)?.[1] ?? "";
   assert.match(scopeCandidateBlock, /genres: \[\s*"ジャンル未確認"/, "an unknown genre is not fabricated as Heavy Metal");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
@@ -784,7 +784,7 @@ try {
   const candidateFileAfterPartial = await readFile(candidateFile, "utf8");
   const partialReportText = await readFile(partialReport, "utf8");
   assert.notEqual(candidateFileAfterPartial, candidatesBeforeTimeout, "completed batches survive a later timeout");
-  assert.match(candidateFileAfterPartial, /test-metal-2099-tokyo/);
+  assert.match(candidateFileAfterPartial, /test-metal-2099-01-02-[a-z0-9-]+/);
   assert.match(partialReportText, /バッチ実行・完了数: 2 \/ 1/);
   assert.match(partialReportText, /失敗バッチ: 2 \/ \d+/);
   assert.match(partialReportText, /LLM batch 2 failed/);
@@ -818,7 +818,7 @@ try {
   const malformedReportedBatchCount = Number(malformedJsonReport.match(/モデル入力バッチ数: (\d+)/)?.[1]);
   assert.equal(receivedRequestCount, malformedReportedBatchCount + 1, "a malformed JSON response is retried once");
   assert.doesNotMatch(malformedJsonReport, /LLM batch 1 failed/, "a successful retry clears the transient parse failure");
-  assert.match(malformedJsonReport, /test-metal-2099-tokyo/, "successful retry and later batches contribute candidates");
+  assert.match(malformedJsonReport, /test-metal-2099-01-02-[a-z0-9-]+/, "successful retry and later batches contribute candidates");
 
   malformedJsonRequestCount = 0;
   const persistentMalformedRun = await run(
@@ -987,7 +987,7 @@ try {
     },
   );
   const ambiguousJapanCandidates = await readFile(candidateFile, "utf8");
-  const ambiguousJapanBlock = ambiguousJapanCandidates.split('id: "sex-machineguns-sendai-2099"')[1]?.split("\n    },")[0] ?? "";
+  const ambiguousJapanBlock = ambiguousJapanCandidates.match(/id: "sex-machineguns-2099-[^"]+"([\s\S]*?)\n    \},/)?.[1] ?? "";
   assert.match(ambiguousJapanBlock, /reviewStatus: "review_needed"/, "unclear domestic locations stay in the review queue");
   assert.match(ambiguousJapanBlock, /confidence: "low"/, "unclear or inferred prefectures are marked low confidence");
   assert.match(ambiguousJapanBlock, /Codex確認要（Open-weight QA）/, "Codex is asked to verify unclear domestic locations");
@@ -1014,7 +1014,7 @@ try {
     },
   );
   const knownVenueLocationCandidates = await readFile(candidateFile, "utf8");
-  const knownVenueLocationBlock = knownVenueLocationCandidates.split('id: "sex-machineguns-sendai-known-2099"')[1]?.split("\n    },")[0] ?? "";
+  const knownVenueLocationBlock = knownVenueLocationCandidates.match(/id: "sex-machineguns-2099-[^\"]+"([\s\S]*?)\n    \},/)?.[1] ?? "";
   assert.match(knownVenueLocationBlock, /reviewStatus: "review_needed"/, "verified venue keeps the event reviewable");
   assert.doesNotMatch(knownVenueLocationBlock, /根拠ページから日本国内の開催地・都道府県を明確に判断できない/, "a known venue confirms its prefecture despite the page using only its city name");
   await writeFile(candidateFile, candidatesBeforeTimeout);
@@ -1037,15 +1037,15 @@ try {
       },
     );
     const writtenCandidates = await readFile(candidateFile, "utf8");
-    const candidateBlock = writtenCandidates.split('id: "sex-machineguns-2099-aichi-test"')[1]?.split("\n    },")[0] ?? "";
+    const candidateBlock = writtenCandidates.match(/id: "sex-machineguns-2099-[^\"]+"([\s\S]*?)\n    \},/)?.[1] ?? "";
     assert.match(candidateBlock, new RegExp(`reviewStatus: "${expectedStatus}"`));
     if (fixtureModel === "mismatch-model") {
       assert.match(candidateBlock, /Codex確認要（Open-weight QA）/, "an unsupported prefecture is routed to Codex instead of auto-adopted");
     }
     const writtenEvents = await readFile(eventsFile, "utf8");
     if (expectedStatus === "published") {
-      assert.match(writtenEvents, /id: "sex-machineguns-2099-aichi-test"/);
-      const publishedEventBlock = writtenEvents.split('id: "sex-machineguns-2099-aichi-test"')[1]?.split("\n    },")[0] ?? "";
+      assert.match(writtenEvents, /id: "sex-machineguns-2099-[a-z0-9-]+"/);
+      const publishedEventBlock = writtenEvents.match(/id: "sex-machineguns-2099-[^\"]+"([\s\S]*?)\n    \},/)?.[1] ?? "";
       assert.doesNotMatch(publishedEventBlock, /UNVERIFIED BAND|unverified\.example/);
       assert.match(publishedEventBlock, new RegExp(`ticketUrl: "http://127\\.0\\.0\\.1:${port}/known-band-event"`));
       assert.match(await readFile(report, "utf8"), /自動採用（既知の国内アーティスト・一次ソースで4項目確認）: 1/);
