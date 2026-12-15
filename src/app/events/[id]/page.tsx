@@ -114,33 +114,21 @@ function formatMissingDetail(label: string) {
   return `未掲載（${label}は公式情報を確認してください）`;
 }
 
-function getOfferAvailability({
-  event,
-  saleStatus,
-}: {
-  event: NonNullable<ReturnType<typeof findEvent>>;
-  saleStatus: ReturnType<typeof getTicketLinks>[number]["saleStatus"];
-}) {
-  if (event.status === "cancelled" || isPastEventDate(event.date)) {
-    return "https://schema.org/SoldOut";
-  }
-
+function getOfferAvailability(
+  saleStatus: ReturnType<typeof getTicketLinks>[number]["saleStatus"],
+) {
   if (saleStatus === "sold_out") {
     return "https://schema.org/SoldOut";
-  }
-
-  if (saleStatus === "not_started" || saleStatus === "presale") {
-    return "https://schema.org/PreOrder";
   }
 
   if (saleStatus === "on_sale") {
     return "https://schema.org/InStock";
   }
 
-  return "https://schema.org/InStock";
+  return undefined;
 }
 
-function formatSchemaDateTime(date: string | undefined) {
+function formatSchemaDateTime(date: string | null | undefined) {
   if (!date) {
     return undefined;
   }
@@ -169,22 +157,6 @@ function getEventImageUrls({
   ].filter((url): url is string => Boolean(url));
 }
 
-function getOfferValidFrom({
-  event,
-  ticketLink,
-}: {
-  event: NonNullable<ReturnType<typeof findEvent>>;
-  ticketLink: ReturnType<typeof getTicketLinks>[number];
-}) {
-  return formatSchemaDateTime(
-    ticketLink.saleStartsAt ??
-      event.publishedAt ??
-      event.candidateCreatedAt ??
-      event.updatedAt ??
-      event.date,
-  );
-}
-
 function getMusicEventStructuredData({
   event,
   eventUrl,
@@ -194,11 +166,12 @@ function getMusicEventStructuredData({
   eventUrl: string;
   ticketLinks: ReturnType<typeof getTicketLinks>;
 }) {
-  const offers = ticketLinks.map((ticketLink) => {
-    const availability = getOfferAvailability({
-      event,
-      saleStatus: ticketLink.saleStatus,
-    });
+  const activeTicketLinks =
+    event.status === "scheduled" && !isPastEventDate(event.endDate ?? event.date)
+      ? ticketLinks
+      : [];
+  const offers = activeTicketLinks.map((ticketLink) => {
+    const availability = getOfferAvailability(ticketLink.saleStatus);
     const price =
       typeof ticketLink.price === "number" && Number.isFinite(ticketLink.price)
         ? ticketLink.price
@@ -206,7 +179,7 @@ function getMusicEventStructuredData({
 
     return {
       "@type": "Offer",
-      url: ticketLink.href,
+      url: ticketLink.url,
       name: getTicketLinkLabel(ticketLink),
       priceCurrency: "JPY",
       ...(price !== undefined ? { price } : {}),
@@ -215,7 +188,7 @@ function getMusicEventStructuredData({
         name: formatTicketProvider(ticketLink.provider),
       },
       availability,
-      validFrom: getOfferValidFrom({ event, ticketLink }),
+      validFrom: formatSchemaDateTime(ticketLink.saleStartsAt),
       ...(ticketLink.saleEndsAt
         ? { validThrough: formatSchemaDateTime(ticketLink.saleEndsAt) }
         : {}),

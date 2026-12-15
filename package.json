@@ -22,7 +22,8 @@
     "site:review": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/site-review-agent.mjs",
     "check:ubuntu-review": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-ubuntu-review.mjs && node scripts/check-site-review-structured-output.mjs && node scripts/check-evidence-reviewer.mjs",
     "candidates:review": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/review-candidates.mjs",
-    "check:candidate-review": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-candidate-review.mjs"
+    "check:candidate-review": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-candidate-review.mjs",
+    "analytics:snapshot": "node scripts/analytics-snapshot.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
