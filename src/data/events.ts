@@ -15252,6 +15252,32 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-15",
         updatedAt: "2026-12-15",
     },
+    {
+        id: "the-number-zero-give-me-a-word-tour-2027-01-23-hyogo",
+        artists: [
+            "THE NUMBER ZERO",
+            "AINSEL",
+            "Anny",
+            "AILLNESS",
+            "ノーサイド・アウトサイダー",
+        ],
+        tourName: "GIVE ME A WORD TOUR",
+        date: "2027-01-23",
+        prefecture: "兵庫県",
+        venue: "KINGSX",
+        genres: [
+            "Loud Rock",
+            "Heavy Rock",
+        ],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/sf/detail/4628290001-P0030001P021001",
+        imageUrl: null,
+        officialUrl: null,
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-15",
+        publishedAt: "2026-12-15",
+        updatedAt: "2026-12-15",
+    },
 ];
 
 export const publishedEvents = realEvents;
