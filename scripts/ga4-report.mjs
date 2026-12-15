@@ -395,6 +395,12 @@ function getImprovementNotes({ ticketClicks, officialClicks, eventDetailViews, t
   return notes.join("\n");
 }
 
+const ticketBreakdowns = [
+  { parameter: "ticket_provider", title: "Ticket Providers" },
+  { parameter: "source_surface", title: "Ticket Clicks by Surface" },
+  { parameter: "prefecture", title: "Ticket Clicks by Prefecture" },
+];
+
 function buildReport({
   propertyId,
   startDate,
@@ -406,7 +412,7 @@ function buildReport({
   eventPagesSummary,
   eventPages,
   outboundByLinkType,
-  ticketProviders,
+  ticketBreakdownReports,
 }) {
   const activeUsers = getMetricValue(summary, "activeUsers");
   const sessions = getMetricValue(summary, "sessions");
@@ -429,9 +435,9 @@ function buildReport({
     outboundByLinkType.error
       ? `- link_type別集計は取得できませんでした。GA4でカスタムディメンション \`link_type\` を登録すると取得できます。`
       : null,
-    ticketProviders.error
-      ? `- ticket_provider別集計は取得できませんでした。GA4でカスタムディメンション \`ticket_provider\` を登録すると取得できます。`
-      : null,
+    ...ticketBreakdownReports
+      .filter(({ error }) => error)
+      .map(({ parameter }) => `- ${parameter}別集計は取得できませんでした。GA4のカスタムディメンション設定を確認してください。`),
   ]
     .filter(Boolean)
     .join("\n");
@@ -495,16 +501,14 @@ ${
     : "_データなし_"
 }
 
-## Ticket Providers
-
-${
-  ticketProviders.data
+${ticketBreakdownReports.map(({ data, parameter, title }) =>
+  `## ${title}\n\n${data
     ? simpleTable({
-        headers: ["ticket_provider", "Clicks"],
-        rows: reportRows(ticketProviders.data, ["ticket_provider"], "eventCount"),
+        headers: [parameter, "Clicks"],
+        rows: reportRows(data, [parameter], "eventCount"),
       })
-    : "_データなし_"
-}
+    : "_データなし_"}`,
+).join("\n\n")}
 
 ## Notes
 
@@ -565,7 +569,7 @@ async function main() {
     eventPagesSummary,
     eventPages,
     outboundByLinkType,
-    ticketProviders,
+    ticketBreakdownReports,
   ] =
     await Promise.all([
       runReport({
@@ -610,16 +614,20 @@ async function main() {
         dimensionFilter: dimensionFilter("eventName", "outbound_event_link_click"),
         limit: 20,
       }),
-      tryRunReport({
-        ...queryOptions,
-        dimensions: ["customEvent:ticket_provider"],
-        metrics: ["eventCount"],
-        dimensionFilter: andFilters([
-          dimensionFilter("eventName", "outbound_event_link_click"),
-          dimensionFilter("customEvent:link_type", "ticket"),
-        ]),
-        limit: 20,
-      }),
+      Promise.all(ticketBreakdowns.map(async ({ parameter, title }) => ({
+        parameter,
+        title,
+        ...await tryRunReport({
+          ...queryOptions,
+          dimensions: [`customEvent:${parameter}`],
+          metrics: ["eventCount"],
+          dimensionFilter: andFilters([
+            dimensionFilter("eventName", "outbound_event_link_click"),
+            dimensionFilter("customEvent:link_type", "ticket"),
+          ]),
+          limit: parameter === "prefecture" ? 50 : 20,
+        }),
+      }))),
     ]);
 
   const report = buildReport({
@@ -633,7 +641,7 @@ async function main() {
     eventPagesSummary,
     eventPages,
     outboundByLinkType,
-    ticketProviders,
+    ticketBreakdownReports,
   });
 
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
