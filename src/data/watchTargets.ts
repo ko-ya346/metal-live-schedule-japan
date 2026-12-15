@@ -64,6 +64,7 @@ export const priorityArtistKeywords = [
     "Mardelas",
     "Tears Of Tragedy",
     "ASTERISM",
+    "AINSEL",
     "兀突骨",
     "Gotsu Totsu Kotsu",
     "GOTSU TOTSU KOTSU",
@@ -227,6 +228,14 @@ export const priorityArtistSources: WatchSource[] = [
         region: "nationwide",
         priority: "high",
         notes: "国内ツアーやフェス出演を含む公式日程を確認する。",
+    },
+    {
+        name: "AINSEL official live",
+        url: "https://ainseljapan.ryzm.jp/live",
+        type: "band_official",
+        region: "nationwide",
+        priority: "high",
+        notes: "既存掲載アーティストの公式日程。ツアー共演を含めて全日程を確認する。",
     },
     {
         name: "BRIDEAR official live",

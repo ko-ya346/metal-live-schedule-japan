@@ -15252,6 +15252,30 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-15",
         updatedAt: "2026-12-15",
     },
+    {
+        id: "hagane-2026-12-28-4894ceb8-703b53ca",
+        artists: [
+            "HAGANE",
+        ],
+        tourName: "Sakura Birthday Live 2026 - 雲外蒼天 -",
+        date: "2026-12-28",
+        prefecture: "東京都",
+        venue: "渋谷音楽堂",
+        genres: [
+            "Heavy Metal",
+            "Power Metal",
+            "Metalcore",
+            "Hard Rock",
+        ],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/HAGANE_20261228",
+        imageUrl: null,
+        officialUrl: "https://www.hagane-official.com/contents/1113082",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-15",
+        publishedAt: "2026-12-15",
+        updatedAt: "2026-12-15",
+    },
 ];
 
 export const publishedEvents = realEvents;

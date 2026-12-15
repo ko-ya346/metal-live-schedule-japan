@@ -20,6 +20,7 @@ import {
 import {
   discoveryArtistKeywords,
   priorityArtistKeywords,
+  priorityArtistSources,
 } from "../src/data/watchTargets.ts";
 
 async function loadDotEnvFile(filePath) {
@@ -93,6 +94,7 @@ const pageLimitForSource = (sourceName) => {
     : maxPagesPerSource;
 };
 const maxTotalPages = Number(args.get("max-total-pages") ?? "24");
+const collectionSlotIndex = Number(process.env.RESEARCH_COLLECTION_SLOT_INDEX ?? Math.floor(Date.now() / (8 * 60 * 60 * 1000)));
 const promptMode = args.get("prompt-mode") === "full" ? "full" : "compact";
 const isCompactPrompt = promptMode === "compact";
 const bodyCharLimit = Number(args.get("body-chars") ?? (isCompactPrompt ? "450" : "5000"));
@@ -146,7 +148,7 @@ function decodeHtml(value) {
     .replace(/&amp;/g, "&")
     .replace(/&nbsp;|&#160;|&#xA0;/gi, " ")
     .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
+    .replace(/&#039;|&#x27;/gi, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/\s+/g, " ")
@@ -341,6 +343,7 @@ const japaneseCityNames = [
   "Kagoshima", "Naha", "Mito", "Utsunomiya", "Kanazawa", "Nagasaki", "Morioka",
   "Aomori", "Akita", "Yamagata", "Koriyama", "Kofu", "Nagano", "Toyama", "Fukui",
   "Otsu", "Wakayama", "Tsu", "Gifu", "Tottori", "Matsue", "Tokushima", "Kochi", "Oita",
+  "広島", "大阪", "神戸", "福岡", "小倉", "渋谷", "埼玉", "新宿",
 ];
 const japanShowAnnouncementPattern = /\b(?:japan(?:\s+(?:tour|shows?|dates?|gigs?|concerts?|leg|festival|20\d{2}))|(?:tour|shows?|dates?|gigs?|concerts?|leg)\s+in\s+japan)\b|日本(?:公演|ツアー|開催|上陸)|来日(?:公演|決定|ツアー)|国内(?:公演|ツアー|開催)/i;
 const explicitForeignTourPattern = /\b(?:north america|south america|european? tour|europe|united states|usa|canada|mexico|uk tour|united kingdom|australia|new zealand)\b/i;
@@ -1165,7 +1168,7 @@ function getContextWindow(text, index, windowSize) {
   return truncateText(snippet, windowSize);
 }
 
-function extractContextSnippets(text, keywords, snippetLimit = maxSnippets) {
+function extractContextSnippets(text, keywords, snippetLimit = maxSnippets, windowSize = snippetCharLimit) {
   const normalizedText = compactText(text);
   const lowerText = normalizedText.toLowerCase();
   const snippets = [];
@@ -1180,7 +1183,7 @@ function extractContextSnippets(text, keywords, snippetLimit = maxSnippets) {
       break;
     }
 
-    const snippet = getContextWindow(normalizedText, match.index ?? 0, snippetCharLimit);
+    const snippet = getContextWindow(normalizedText, match.index ?? 0, windowSize);
     const key = normalizeForMatch(snippet);
 
     if (!seen.has(key)) {
@@ -1200,7 +1203,7 @@ function extractContextSnippets(text, keywords, snippetLimit = maxSnippets) {
       continue;
     }
 
-    const snippet = getContextWindow(normalizedText, index, snippetCharLimit);
+    const snippet = getContextWindow(normalizedText, index, windowSize);
     const key = normalizeForMatch(snippet);
 
     if (!seen.has(key)) {
@@ -1210,6 +1213,33 @@ function extractContextSnippets(text, keywords, snippetLimit = maxSnippets) {
   }
 
   return snippets;
+}
+
+function extractRyzmScheduleEntries(html) {
+  if (!/ryzm\.jp/i.test(html)) return [];
+  const nextData = html.match(/<script\b[^>]*id=["\']__NEXT_DATA__["\'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  if (!nextData) return [];
+  try {
+    const payload = JSON.parse(nextData);
+    const fetchedData = payload?.props?.pageProps?.data?.fetchedData;
+    const siteArtist = compactText(fetchedData?.site?.data?.artist_name ?? "");
+    const entries = fetchedData?.live_list?.data;
+    if (!Array.isArray(entries)) return [];
+    return entries.flatMap((entry) => {
+      const date = normalizeDateValue(entry?.event_date);
+      const venue = compactText(entry?.venue ?? "");
+      const title = compactText(entry?.title ?? "");
+      if (!date || !venue || !title) return [];
+      const guestArtists = String(entry?.artist ?? "")
+        .split(/\r?\n/)
+        .map((artist) => compactText(artist.replace(/^w\s*\/\s*/i, "")))
+        .filter((artist) => artist && !/^and more\.{0,3}$/i.test(artist));
+      const performers = [...new Set([siteArtist, ...guestArtists].filter(Boolean))];
+      return [{ date, title, venue, performers }];
+    });
+  } catch {
+    return [];
+  }
 }
 
 function summarizeHtml(html, pageContext) {
@@ -1237,6 +1267,10 @@ function summarizeHtml(html, pageContext) {
   }
 
   const bodyText = stripTags(html);
+  const ryzmScheduleEntries = extractRyzmScheduleEntries(html);
+  const ryzmScheduleText = ryzmScheduleEntries.map((entry) =>
+    "Official schedule entry: date=" + entry.date + "; title=" + entry.title + "; venue=" + entry.venue + "; performers=" + entry.performers.join(" / "),
+  ).join("\n");
   const scopeEvidence = [];
   const scopeSignalPattern = /お笑い芸人|お笑い|漫才|プロ野球|野球解説者|球団|マスコットキャラクター|ポップ[\s・･-]*(?:ロック|ス)?|k[\s-]?pop|j[\s-]?pop|pop(?:[ -]?rock)?|girl group|boy band|アイドル|ガール(?:ズ)?グループ/gi;
   let scopeSignalMatch;
@@ -1254,7 +1288,8 @@ function summarizeHtml(html, pageContext) {
   if (!isCompactPrompt) {
     return {
       ...summary,
-      bodyText: bodyText.slice(0, bodyCharLimit),
+      bodyText: [bodyText.slice(0, bodyCharLimit), ryzmScheduleText].filter(Boolean).join("\n"),
+      ryzmScheduleEntries,
     };
   }
 
@@ -1265,14 +1300,18 @@ function summarizeHtml(html, pageContext) {
     isTrackedScheduleEntry(pageContext, { title: pageContext.linkTitle, url: pageContext.url })
       ? trackedScheduleSnippetLimit
       : maxSnippets,
+    isTrackedScheduleEntry(pageContext, { title: pageContext.linkTitle, url: pageContext.url })
+      ? Math.max(snippetCharLimit, 360)
+      : snippetCharLimit,
   );
 
   return {
     ...summary,
-    text:
-      snippets.length > 0
-        ? snippets.join("\n")
-        : truncateText(bodyText, bodyCharLimit),
+    text: [
+      snippets.length > 0 ? snippets.join("\n") : truncateText(bodyText, bodyCharLimit),
+      ryzmScheduleText,
+    ].filter(Boolean).join("\n"),
+    ryzmScheduleEntries,
   };
 }
 
@@ -1417,6 +1456,7 @@ async function buildPageSummaries(sections) {
         left.entryIndex - right.entryIndex,
     );
   const selections = [];
+  const priorityArtistSourcePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
   const domesticCandidatePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
 
@@ -1449,6 +1489,42 @@ async function buildPageSummaries(sections) {
     selections.push({ ...regionalEntry, selectionReason: "regional-reserve" });
   }
 
+  const priorityArtistSourcesByName = new Map(
+    priorityArtistSources
+      .filter((source) => source.type === "band_official")
+      .map((source) => [source.name, source]),
+  );
+  const priorityArtistSectionIndexes = sections
+    .map((section, sectionIndex) => ({ section, sectionIndex }))
+    .filter(({ section }) => priorityArtistSourcesByName.has(section.sourceName))
+    .filter(({ section, sectionIndex }) => entries.some((item) =>
+      item.sectionIndex === sectionIndex && isTrackedScheduleEntry(section, item.entry),
+    ))
+    .map(({ sectionIndex }) => sectionIndex);
+  if (priorityArtistSectionIndexes.length && priorityArtistSourcePageBudget > 0) {
+    const firstSection = (collectionSlotIndex * priorityArtistSourcePageBudget) % priorityArtistSectionIndexes.length;
+    for (let offset = 0, reserved = 0; offset < priorityArtistSectionIndexes.length && reserved < priorityArtistSourcePageBudget; offset += 1) {
+      if (selections.length >= maxTotalPages) break;
+      const sectionIndex = priorityArtistSectionIndexes[(firstSection + offset) % priorityArtistSectionIndexes.length];
+      const section = sections[sectionIndex];
+      const source = priorityArtistSourcesByName.get(section.sourceName);
+      const sourceUrl = normalizeUrl(source.url);
+      const candidates = entries.filter((item) =>
+        item.sectionIndex === sectionIndex &&
+        !seenUrls.has(item.entry.url) &&
+        isTrackedScheduleEntry(section, item.entry),
+      );
+      const item = candidates.find((candidate) => normalizeUrl(candidate.entry.url) === sourceUrl) ?? candidates[0];
+      if (!item) continue;
+      const sourceCount = sourceCounts.get(section.sourceName) ?? 0;
+      if (sourceCount >= pageLimitForSource(section.sourceName)) continue;
+      seenUrls.add(item.entry.url);
+      sourceCounts.set(section.sourceName, sourceCount + 1);
+      selections.push({ ...item, selectionReason: "priority-artist-source-reserve" });
+      reserved += 1;
+    }
+  }
+
   const trackedEntriesBySection = new Map();
   for (const item of entries) {
     if (!isTrackedScheduleEntry(item.section, item.entry)) continue;
@@ -1458,7 +1534,6 @@ async function buildPageSummaries(sections) {
   }
   const trackedSectionIndexes = [...trackedEntriesBySection.keys()].sort((a, b) => a - b);
   if (trackedSectionIndexes.length && trackedSchedulePageBudget > 0) {
-    const collectionSlotIndex = Math.floor(Date.now() / (8 * 60 * 60 * 1000));
     const firstSection = (collectionSlotIndex * trackedSchedulePageBudget) % trackedSectionIndexes.length;
     for (let offset = 0, reserved = 0; offset < trackedSectionIndexes.length && reserved < trackedSchedulePageBudget; offset += 1) {
       if (selections.length >= maxTotalPages) break;
@@ -1489,7 +1564,6 @@ async function buildPageSummaries(sections) {
   }
   const candidateSectionIndexes = [...candidateEntriesBySection.keys()].sort((a, b) => a - b);
   if (candidateSectionIndexes.length && domesticCandidatePageBudget > 0) {
-    const collectionSlotIndex = Math.floor(Date.now() / (8 * 60 * 60 * 1000));
     const firstSection = (collectionSlotIndex * domesticCandidatePageBudget) % candidateSectionIndexes.length;
     for (let offset = 0, reserved = 0; offset < candidateSectionIndexes.length && reserved < domesticCandidatePageBudget; offset += 1) {
       if (selections.length >= maxTotalPages) break;
@@ -1658,19 +1732,39 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
   const venue = rawVenue && !/^(?:未明|不明|未定|未確認|unknown|tbd)$/i.test(rawVenue)
     ? rawVenue
     : null;
+  const sourceRyzmEvents = sourceSummary?.ryzmScheduleEntries ?? [];
+  const sameDateRyzmEvents = sourceRyzmEvents.filter((event) => event.date === date);
+  const ryzmEvent = sameDateRyzmEvents.length === 1
+    ? sameDateRyzmEvents[0]
+    : sameDateRyzmEvents.find((event) => normalizeForMatch(event.venue) === normalizeForMatch(venue));
+  if (sourceRyzmEvents.length && !ryzmEvent) return null;
+  if (ryzmEvent) artists.splice(0, artists.length, ...ryzmEvent.performers);
+  const normalizedVenue = ryzmEvent?.venue ?? venue;
+  const knownVenuePrefecture = normalizedVenue
+    ? publishedEvents.find((event) => normalizeForMatch(event.venue) === normalizeForMatch(normalizedVenue))?.prefecture ?? null
+    : null;
+  const normalizedPrefecture = ryzmEvent ? knownVenuePrefecture : prefecture;
+  const normalizedTourName = ryzmEvent?.title ?? toNullableString(candidate.tourName);
+  const registeredRyzmArtist = ryzmEvent?.performers[0];
+  const registeredRyzmGenres = registeredRyzmArtist
+    ? [...new Set(publishedEvents
+        .filter((event) => event.status === "scheduled" && !event.isInternational &&
+          event.artists.some((artist) => normalizeForMatch(artist) === normalizeForMatch(registeredRyzmArtist)))
+        .flatMap((event) => event.genres))]
+    : [];
+  const candidateGenres = Array.isArray(candidate.genres) && candidate.genres.length > 0
+    ? candidate.genres.map((genre) => String(genre).trim()).filter(Boolean)
+    : ["ジャンル未確認"];
+  const normalizedGenres = ryzmEvent && registeredRyzmGenres.length
+    ? registeredRyzmGenres
+    : candidateGenres;
   const primaryArtist = artists[0];
   const baseId = [
     slugify(primaryArtist) || "candidate",
     date ?? "undated",
-    slugify(prefecture ?? venue ?? "") || shortHash(sourceUrl),
+    slugify(normalizedPrefecture ?? normalizedVenue ?? "") || shortHash(sourceUrl),
   ].join("-");
-  const suggestedId =
-    typeof candidate.id === "string" && candidate.id.trim()
-      ? slugify(candidate.id)
-      : "";
-  const id =
-    suggestedId ||
-    `${baseId}-${shortHash([sourceUrl, artists.join("|"), candidate.tourName ?? ""].join("::"))}`;
+  const id = `${baseId}-${shortHash([sourceUrl, date ?? "", normalizedVenue ?? "", artists.join("|"), normalizedTourName ?? ""].join("::"))}`;
 
   if (knownIds.has(id)) {
     exclusions.duplicate += 1;
@@ -1697,15 +1791,12 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
   const normalizedCandidate = {
     id,
     artists,
-    tourName: toNullableString(candidate.tourName),
+    tourName: normalizedTourName,
     date,
     endDate,
-    prefecture,
-    venue,
-    genres:
-      Array.isArray(candidate.genres) && candidate.genres.length > 0
-        ? candidate.genres.map((genre) => String(genre).trim()).filter(Boolean)
-        : ["ジャンル未確認"],
+    prefecture: normalizedPrefecture,
+    venue: normalizedVenue,
+    genres: normalizedGenres,
     isInternational: candidate.isInternational === true,
     ticketUrl: candidate.ticketUrl ? normalizeUrl(String(candidate.ticketUrl)) : null,
     ticketLinks: Array.isArray(candidate.ticketLinks)
@@ -1912,18 +2003,27 @@ function buildCandidateReviewPrompt(candidate, summaries, knownArtistNames) {
       );
     })
     .slice(0, 2)
-    .map((summary) => ({
-      sourceName: summary.sourceName,
-      title: summary.linkTitle || summary.title || null,
-      url: summary.url,
-      description: summary.description || null,
-      headings: (summary.headings || []).slice(0, 5),
-      excerpt: truncateText(summary.text || summary.bodyText || "", 3500),
-    }));
+    .map((summary) => {
+      const ryzmEvent = (summary.ryzmScheduleEntries ?? []).find((event) =>
+        event.date === candidate.date && normalizeForMatch(event.venue) === normalizeForMatch(candidate.venue),
+      );
+      const eventExcerpt = ryzmEvent
+        ? "Official schedule entry: date=" + ryzmEvent.date + "; title=" + ryzmEvent.title + "; venue=" + ryzmEvent.venue + "; performers=" + ryzmEvent.performers.join(" / ")
+        : summary.text || summary.bodyText || "";
+      return {
+        sourceName: summary.sourceName,
+        title: summary.linkTitle || summary.title || null,
+        url: summary.url,
+        description: summary.description || null,
+        headings: (summary.headings || []).slice(0, 5),
+        excerpt: truncateText(eventExcerpt, 3500),
+      };
+    });
 
   return [
     "Open-weightの独立イベントQA。候補は1件だけ。出典の記述だけで判定する。",
-    "supported: 日本公演の日付・会場・都道府県が一致し、メタル/ハードロック/関連ヘヴィ音楽の根拠がある。",
+    "supported: 日本公演の日付・会場・都道府県が一致し、メタル/ハードロック/関連ヘヴィ音楽の根拠がある。都道府県は出典に明記されるか、既知会場の登録所在地と一致すること。",
+    "出演者名が出典上の出演者として確認できるか確認する。会場・ホール・ステージ・主催者名をartistsに入れていたらsupportedにせずcodex_reviewとする。候補の都道府県が既知会場の所在地と異なる場合もcodex_reviewとする。出典にない都道府県を推測で支持しない。",
     "出演者の完全性を必ず確認: イベント別出典に 出演 または Confirmed billed performers があれば、その全出演者がcandidate.artistsに各1回だけ含まれること。同じアーティストを日本語名と英語名などの別名で重複させていたり、共演者を1組でも落としていたらsupportedにせずcodex_reviewとする。",
     "reject: 出典が明確にポップ、K-pop、アイドル、レゲエ等を示し、ヘヴィ系根拠がない場合。トークイベント、講演、インタビューなどで実際の音楽ライブ演奏が確認できない場合もrejectする。",
     "codex_review: ジャンルが不明、出典と候補に矛盾、または開催地を出典から確認できない。",
@@ -1947,6 +2047,11 @@ function buildCandidateReviewPrompt(candidate, summaries, knownArtistNames) {
       knownHeavyArtist: artistNames.some((artist) =>
         knownArtistNames.has(normalizeForMatch(String(artist))),
       ),
+      knownVenuePrefectures: candidate?.venue
+        ? [...new Set(publishedEvents
+            .filter((event) => normalizeForMatch(event.venue) === normalizeForMatch(candidate.venue))
+            .map((event) => event.prefecture))]
+        : [],
       evidence: matchingSummaries,
     }),
   ].join("\n");
@@ -2134,8 +2239,14 @@ function buildPrompt(summaries, knownSummary) {
     "Metals Calendar is a Japan metal live event calendar.",
     "Act like the project's normal Codex-assisted candidate collection workflow.",
     "Extract only candidate events for manual review from the supplied page summaries.",
+    ...(summaries.some((summary) => summary.eventScopedScheduleEntry)
+      ? [summaries.some((summary) => summary.ryzmScheduleEntries?.length)
+        ? "This input contains exactly one structured official schedule entry. Return that entry only; copy its date, title, venue, and performer list exactly. Do not combine other dates or invent a missing prefecture."
+        : "This input contains one event-specific official artist detail page. Extract only its confirmed live performance, use the actual event title and billed performers from the page, and do not assume the source artist is performing when the page names a different act."]
+      : []),
     "- Set tourName to the named event or show title when the source provides one; use an artist name only when the event has no separate title.",
     "- Include every confirmed billed performer from the event-specific source in artists; do not omit co-performers just because the page belongs to one monitored artist. When the source gives a Confirmed billed performers list, copy every name from that list.",
+    "- Venue, hall, room, stage, and organizer names are not performers. Keep venue lists such as A / B / C in the venue field; never add those place names to artists. If no lineup is given, include only acts the source explicitly identifies as performers.",
     "- List each act only once. Do not list both Japanese and romanized aliases as separate performers; prefer the exact form shown on the event-specific billing line.",
     "Public events must not be updated. These candidates will be shown in /admin/candidates.",
     "",
@@ -2172,6 +2283,7 @@ function buildPrompt(summaries, knownSummary) {
     "- If a page describes multiple dates of the same tour, create one candidate per clearly confirmed date when date and venue are visible. Do not return only the lead or first date.",
     "- Split distinct shows, including warm-up/main/aftershow; endDate is only for one continuous event at one venue.",
     "- For a multi-date schedule page, inspect every date/venue row visible in the supplied summary and create one candidate for each clearly confirmed Japan date, even when all dates share one page and tour name.",
+    "- Before returning, count the distinct future Japan show dates visible on each official schedule page. Return one candidate for every such date; do not stop after the first date or omit entries because prefecture, ticket URL, or lineup details are missing. Use null for fields not shown and explain the gap in reviewNotes. Only omit a row if it is clearly not a music performance or is outside Japan.",
     "- When a candidate looks like a tour or multi-date run, do not stop at the first date. Check the artist/promoter/ticket tour page for other Japan dates and add every clearly confirmed date.",
     "- For tour-like candidates, reviewNotes must say whether the full tour schedule was checked. Use wording like `公式ツアーページとチケットページで全日程確認済み` or `他日程の有無は未確認`.",
     "- Treat words like Japan Tour, Tour, nationwide tour, one-man tour, additional show, Tokyo/Nagoya/Osaka dates, and shared ticket reception pages as signals to check for other dates.",
@@ -2300,10 +2412,33 @@ function buildPromptBatches(summaries, knownSummary, tokenBudget) {
   if (!Number.isFinite(tokenBudget) || tokenBudget <= 0) throw new Error("prompt-token-budget must be a positive finite number");
   const batches = [];
   let currentBatch = [];
-  for (const originalSummary of summaries) {
+  const promptSummaries = summaries.flatMap((summary) => {
+    const events = summary.ryzmScheduleEntries ?? [];
+    if (!events.length) {
+      const isOfficialArtistEventPage = priorityArtistSources.some((source) =>
+        source.type === "band_official" && source.name === summary.sourceName,
+      ) && /^\/contents\/\d+\/?$/.test(new URL(summary.url).pathname) &&
+        /20\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2}/.test(summary.linkTitle ?? "");
+      return [isOfficialArtistEventPage ? { ...summary, eventScopedScheduleEntry: true } : summary];
+    }
+    return events.filter((event) => event.date >= today).map((event) => ({
+      ...summary,
+      title: event.title,
+      text: "One official schedule entry only: date=" + event.date + "; title=" + event.title + "; venue=" + event.venue + "; confirmed performers=" + event.performers.join(" / "),
+      ryzmScheduleEntries: [event],
+      eventScopedScheduleEntry: true,
+    }));
+  });
+  for (const originalSummary of promptSummaries) {
     const summary = fitSummaryToPromptBudget(originalSummary, knownSummary, tokenBudget);
     const singlePromptTokens = estimateTokens(buildPrompt([summary], knownSummary));
     if (singlePromptTokens > tokenBudget) throw new Error("A page summary exceeds prompt-token-budget even after trimming its body: " + summary.url + " (" + singlePromptTokens + " tokens > " + tokenBudget + " budget)");
+    if (summary.eventScopedScheduleEntry) {
+      if (currentBatch.length) batches.push(currentBatch);
+      currentBatch = [];
+      batches.push([summary]);
+      continue;
+    }
     const nextBatch = [...currentBatch, summary];
     if (currentBatch.length > 0 && estimateTokens(buildPrompt(nextBatch, knownSummary)) > tokenBudget) {
       batches.push(currentBatch);
@@ -2315,6 +2450,7 @@ function buildPromptBatches(summaries, knownSummary, tokenBudget) {
 }
 
 function buildReport({ sections, summaries, candidates, autoAdoptedCount, skipped, skippedReason, prompt, promptBatches, promptBatchTokenCounts, completedLlmBatchCount, failedLlmBatchIndex, candidateReview, diagnostics }) {
+  const priorityArtistSourcePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
   const domesticCandidatePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const pilotSourceNames = new Set([
@@ -2324,6 +2460,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "鹿児島SR HALL（国内広域確認）",
   ]);
   const sourcePages = (section) => summaries.filter((summary) => summary.sourceName === section.sourceName);
+  const priorityArtistReservedPages = summaries.filter((summary) => summary.selectionReason === "priority-artist-source-reserve");
   const trackedReservedPages = summaries.filter((summary) => summary.selectionReason === "scheduled-entity-reserve");
   const domesticCandidateReservedPages = summaries.filter((summary) => summary.selectionReason === "domestic-candidate-artist-reserve");
   const formatTrackedPage = (page) => `${truncateText(page.linkTitle || page.title || "タイトルなし", 100)} — ${page.url}`;
@@ -2376,6 +2513,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- 自動採用（既知の国内アーティスト・一次ソースで4項目確認）: " + autoAdoptedCount,
     "- 人間確認待ち: " + (candidates.length - autoAdoptedCount),
     "- 登録済み対象: アーティスト " + scheduledArtistNames.length + " / 会場 " + scheduledVenueNames.length + " / チケットサイト " + scheduledTicketDomains.length,
+    "- 国内公式アーティスト日程枠: " + priorityArtistSourcePageBudget + "ページ / 選定 " + priorityArtistReservedPages.length + "ページ",
     "- 登録済み対象ページ枠: " + trackedSchedulePageBudget + "ページ / 選定 " + trackedReservedPages.length + "ページ",
     "- 確認待ち国内候補アーティスト枠: " + domesticCandidatePageBudget + "ページ / 選定 " + domesticCandidateReservedPages.length + "ページ",
     "- 来日告知優先枠: 最大 " + Math.min(4, Math.floor(maxTotalPages / 8)) + "ページ / 選定 " + summaries.filter((item) => item.selectionReason === "visiting-announcement-reserve").length + "ページ",
@@ -2418,7 +2556,11 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "",
     "## 登録済みアーティスト・会場・チケットサイトの巡回",
     "",
-    "公開済みの今後の公演に登録された対象と、開催前の国内確認待ち候補アーティストを別々の優先枠で巡回します。各枠は8時間ごとに開始位置をローテーションし、1ソース1ページずつ選びます。全対象URLを毎回直接取得する方式ではなく、既存の公式/会場/プロモーター/チケット情報源からページを選びます。新しい監視先の開拓はCodexが担当します。",
+    "国内監視バンドの公式日程、公開済み公演の対象、開催前の国内確認待ち候補アーティストを別々の優先枠で巡回します。各枠は8時間ごとに開始位置をローテーションし、1ソース1ページずつ選びます。全対象URLを毎回取得する方式ではなく、監視先を順番に巡回します。新しい監視先の開拓はCodexが担当します。",
+    "",
+    "### 今回、国内監視アーティストの公式日程からモデル入力したページ",
+    "",
+    ...(priorityArtistReservedPages.length ? priorityArtistReservedPages.map((page) => `- ${page.sourceName}: ${formatTrackedPage(page)}`) : ["- なし"]),
     "",
     "### 今回、登録済み対象の優先枠でモデル入力したページ",
     "",
@@ -2715,6 +2857,7 @@ async function main() {
       skipped += 1;
       continue;
     }
+    knownIds.add(candidate.id);
     if (candidate.date && candidate.date < today) {
       skipped += 1;
       candidateRejectionReasons.push(candidate.id + ": 過去の公演日（" + candidate.date + "）");
@@ -2748,6 +2891,15 @@ async function main() {
       continue;
     }
     eligibleCandidates.push({ candidate, scopeFailureReason, needsCodexJapanReview });
+    knownEvents.push({
+      id: candidate.id,
+      date: candidate.date,
+      endDate: candidate.endDate,
+      prefecture: normalizeForMatch(candidate.prefecture),
+      venue: normalizeForMatch(candidate.venue),
+      artists: candidate.artists.map(normalizeForMatch),
+      tourName: normalizeForMatch(candidate.tourName),
+    });
   }
 
   const candidateReview = await reviewRawCandidatesWithOpenWeight(
