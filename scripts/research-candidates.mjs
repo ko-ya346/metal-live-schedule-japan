@@ -2240,7 +2240,9 @@ function buildPrompt(summaries, knownSummary) {
     "Act like the project's normal Codex-assisted candidate collection workflow.",
     "Extract only candidate events for manual review from the supplied page summaries.",
     ...(summaries.some((summary) => summary.eventScopedScheduleEntry)
-      ? ["This input contains exactly one structured official schedule entry. Return that entry only; copy its date, title, venue, and performer list exactly. Do not combine other dates or invent a missing prefecture."]
+      ? [summaries.some((summary) => summary.ryzmScheduleEntries?.length)
+        ? "This input contains exactly one structured official schedule entry. Return that entry only; copy its date, title, venue, and performer list exactly. Do not combine other dates or invent a missing prefecture."
+        : "This input contains one event-specific official artist detail page. Extract only its confirmed live performance, use the actual event title and billed performers from the page, and do not assume the source artist is performing when the page names a different act."]
       : []),
     "- Set tourName to the named event or show title when the source provides one; use an artist name only when the event has no separate title.",
     "- Include every confirmed billed performer from the event-specific source in artists; do not omit co-performers just because the page belongs to one monitored artist. When the source gives a Confirmed billed performers list, copy every name from that list.",
@@ -2412,7 +2414,13 @@ function buildPromptBatches(summaries, knownSummary, tokenBudget) {
   let currentBatch = [];
   const promptSummaries = summaries.flatMap((summary) => {
     const events = summary.ryzmScheduleEntries ?? [];
-    if (!events.length) return [summary];
+    if (!events.length) {
+      const isOfficialArtistEventPage = priorityArtistSources.some((source) =>
+        source.type === "band_official" && source.name === summary.sourceName,
+      ) && /^\/contents\/\d+\/?$/.test(new URL(summary.url).pathname) &&
+        /20\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2}/.test(summary.linkTitle ?? "");
+      return [isOfficialArtistEventPage ? { ...summary, eventScopedScheduleEntry: true } : summary];
+    }
     return events.filter((event) => event.date >= today).map((event) => ({
       ...summary,
       title: event.title,

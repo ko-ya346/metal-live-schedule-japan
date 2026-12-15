@@ -124,6 +124,7 @@ const sources = [
   ...priorityArtistSources.map((source) => ({
     name: source.name,
     url: source.url,
+    type: source.type,
     region: source.region,
     maxLinks: source.priority === "high" ? 8 : 5,
   })),
@@ -394,15 +395,28 @@ async function fetchHtml(url) {
   throw new Error(`${message} after ${fetchRetryCount} attempts`);
 }
 
+function isOfficialArtistScheduleEntry(source, link) {
+  if (source.type !== "band_official") return false;
+  try {
+    const sourceUrl = new URL(source.url);
+    const linkUrl = new URL(link.url);
+    return sourceUrl.hostname === linkUrl.hostname &&
+      /^\/contents\/\d+\/?$/.test(linkUrl.pathname) &&
+      /20\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2}/.test(link.title) &&
+      /(?:LIVE|ONEMAN|EVENT|FEST|ライブ|公演|ツアー|バースデー)/i.test(link.title);
+  } catch {
+    return false;
+  }
+}
+
 async function collectSource(source, knownUrls, globalSeenUrls) {
   try {
     const html = await fetchHtml(source.url);
     const links = extractLinks(html, source.url);
-    const results = [];
+    const candidates = [];
 
     for (const link of links) {
       if (
-        results.length >= source.maxLinks ||
         globalSeenUrls.has(link.url) ||
         knownUrls.has(link.url) ||
         isExcluded(link.title, link.url)
@@ -419,17 +433,19 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
       }
 
       const matchedKeywords = getMatchedKeywords(link.title, link.url);
-
-      if (matchedKeywords.length === 0 && !source.broadDiscovery) {
+      const officialScheduleEntry = isOfficialArtistScheduleEntry(source, link);
+      if (matchedKeywords.length === 0 && !source.broadDiscovery && !officialScheduleEntry) {
         continue;
       }
 
-      globalSeenUrls.add(link.url);
-      results.push({
-        ...link,
-        matchedKeywords,
-      });
+      candidates.push({ ...link, matchedKeywords: officialScheduleEntry && matchedKeywords.length === 0 ? ["公式日程"] : matchedKeywords, officialScheduleEntry });
     }
+
+    candidates.sort((a, b) => Number(b.officialScheduleEntry) - Number(a.officialScheduleEntry));
+    const results = candidates.slice(0, source.maxLinks).map(({ officialScheduleEntry, ...link }) => {
+      globalSeenUrls.add(link.url);
+      return link;
+    });
 
     if (source.url === "https://hanabie.jp/live/" && !results.some((link) => link.url === source.url)) {
       globalSeenUrls.add(source.url);
