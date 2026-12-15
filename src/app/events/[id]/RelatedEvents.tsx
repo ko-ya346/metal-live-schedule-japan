@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Event, EventDate } from "../../../data/events";
+import type { EventDate } from "../../../data/events";
 import {
   formatDateKey,
   formatEventDate,
   getEventDateTime,
 } from "../../../utils/date";
 import { formatArtists } from "../../../utils/eventLinks";
-import type { RelatedEvents } from "../../../utils/events";
+import type { RelatedEvent, RelatedEvents } from "../../../utils/events";
 import styles from "../../page.module.css";
 
+type CurrentEvent = Pick<RelatedEvent, "id" | "date">;
+
 type RelatedEventsProps = {
-  currentEvent: Event;
+  currentEvent: CurrentEvent;
   relatedEventCandidates: RelatedEvents;
 };
 
@@ -22,8 +24,8 @@ function isPastEventDateAt(date: EventDate, todayDate: EventDate) {
 }
 
 function sortRelatedEventsAt(
-  eventList: Event[],
-  currentEvent: Event,
+  eventList: RelatedEvent[],
+  currentEvent: CurrentEvent,
   todayDate: EventDate,
 ) {
   const upcomingEvents = eventList.filter(
@@ -41,11 +43,11 @@ function sortRelatedEventsAt(
 }
 
 function uniqueRelatedEvents(
-  eventList: Event[],
+  eventList: RelatedEvent[],
   usedEventIds: Set<string>,
   limit: number,
 ) {
-  const relatedEvents: Event[] = [];
+  const relatedEvents: RelatedEvent[] = [];
 
   for (const event of eventList) {
     if (usedEventIds.has(event.id)) {
@@ -64,7 +66,7 @@ function uniqueRelatedEvents(
 }
 
 function selectRelatedEventsAt(
-  currentEvent: Event,
+  currentEvent: CurrentEvent,
   relatedEventCandidates: RelatedEvents,
   todayDate: EventDate,
   limitPerGroup = 4,
@@ -106,7 +108,7 @@ function RelatedEventList({
   events,
   title,
 }: {
-  events: Event[];
+  events: RelatedEvent[];
   title: string;
 }) {
   if (events.length === 0) {

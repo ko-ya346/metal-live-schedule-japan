@@ -5,10 +5,12 @@ export const ALL_FILTER_VALUE = "all";
 
 type EventGroupsByDate = Record<string, Event[]>;
 
+export type RelatedEvent = Pick<Event, "id" | "date" | "artists" | "tourName" | "prefecture" | "venue">;
+
 export type RelatedEvents = {
-  sameArtists: Event[];
-  sameVenue: Event[];
-  samePrefecture: Event[];
+  sameArtists: RelatedEvent[];
+  sameVenue: RelatedEvent[];
+  samePrefecture: RelatedEvent[];
 };
 
 const PREFECTURE_ORDER = [
@@ -123,21 +125,19 @@ export function getRelatedEventCandidates(
   currentEvent: Event,
   eventList: Event[],
 ): RelatedEvents {
-  const otherEvents = eventList.filter((event) => event.id !== currentEvent.id);
+  const otherEvents = sortEventsByDate(
+    eventList.filter((event) => event.id !== currentEvent.id),
+  );
+  const forCard = ({ id, date, artists, tourName, prefecture, venue }: Event): RelatedEvent =>
+    ({ id, date, artists, tourName, prefecture, venue });
 
   return {
-    sameArtists: sortEventsByDate(
-      otherEvents.filter((event) => hasSharedArtist(currentEvent, event)),
-    ),
-    sameVenue: sortEventsByDate(
-      otherEvents.filter(
-        (event) =>
-          event.prefecture === currentEvent.prefecture &&
-          event.venue === currentEvent.venue,
-      ),
-    ),
-    samePrefecture: sortEventsByDate(
-      otherEvents.filter((event) => event.prefecture === currentEvent.prefecture),
-    ),
+    sameArtists: otherEvents.filter((event) => hasSharedArtist(currentEvent, event)).map(forCard),
+    sameVenue: otherEvents
+      .filter((event) => event.prefecture === currentEvent.prefecture && event.venue === currentEvent.venue)
+      .map(forCard),
+    samePrefecture: otherEvents
+      .filter((event) => event.prefecture === currentEvent.prefecture)
+      .map(forCard),
   };
 }

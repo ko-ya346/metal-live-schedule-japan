@@ -553,7 +553,7 @@ export default async function EventPage({ params }: EventPageProps) {
       <EventDiscoveryLinks event={event} />
 
       <RelatedEvents
-        currentEvent={event}
+        currentEvent={{ id: event.id, date: event.date }}
         relatedEventCandidates={relatedEventCandidates}
       />
 
