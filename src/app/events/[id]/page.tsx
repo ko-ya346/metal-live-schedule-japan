@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { events } from "../../../data/events";
+import { getVerifiedEventDetails } from "../../../data/verifiedEventDetails";
 import { getArtistSlug } from "../../../utils/artists";
 import {
   formatCalendarMonth,
@@ -161,10 +162,12 @@ function getMusicEventStructuredData({
   event,
   eventUrl,
   ticketLinks,
+  verifiedDetails,
 }: {
   event: NonNullable<ReturnType<typeof findEvent>>;
   eventUrl: string;
   ticketLinks: ReturnType<typeof getTicketLinks>;
+  verifiedDetails: ReturnType<typeof getVerifiedEventDetails>;
 }) {
   const activeTicketLinks =
     event.status === "scheduled" && !isPastEventDate(event.endDate ?? event.date)
@@ -200,8 +203,10 @@ function getMusicEventStructuredData({
     "@type": "MusicEvent",
     name: `${formatArtists(event.artists)} - ${event.tourName}`,
     description: formatEventPageDescription(event),
-    startDate: event.date,
-    endDate: event.endDate ?? event.date,
+    startDate: verifiedDetails?.startsAt
+      ? `${event.date}T${verifiedDetails.startsAt}:00+09:00`
+      : event.date,
+    endDate: event.endDate ?? (verifiedDetails?.startsAt ? undefined : event.date),
     image: getEventImageUrls({ event, eventUrl }),
     eventStatus: getSchemaEventStatus(event),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -214,6 +219,8 @@ function getMusicEventStructuredData({
         "@type": "PostalAddress",
         addressRegion: event.prefecture,
         addressCountry: "JP",
+        addressLocality: verifiedDetails?.locality,
+        streetAddress: verifiedDetails?.streetAddress,
       },
     },
     performer: event.artists.map((artist) => ({
@@ -354,10 +361,12 @@ export default async function EventPage({ params }: EventPageProps) {
   const eventUrl = `${siteUrl}/events/${event.id}`;
   const ticketLinks = getTicketLinks(event);
   const officialLink = getOfficialEventLink(event);
+  const verifiedDetails = getVerifiedEventDetails(event);
   const eventStructuredData = getMusicEventStructuredData({
     event,
     eventUrl,
     ticketLinks,
+    verifiedDetails,
   });
   const shareText = `${formatArtists(event.artists)}「${event.tourName}」${formatEventDate(
     event.date,
@@ -400,7 +409,11 @@ export default async function EventPage({ params }: EventPageProps) {
           </div>
           <div>
             <dt>開場 / 開演</dt>
-            <dd>{formatMissingDetail("開場・開演時刻")}</dd>
+            <dd>
+              {verifiedDetails?.doorsAt || verifiedDetails?.startsAt
+                ? `${verifiedDetails.doorsAt ?? "未掲載"} / ${verifiedDetails.startsAt ?? "未掲載"}`
+                : formatMissingDetail("開場・開演時刻")}
+            </dd>
           </div>
           <div>
             <dt>都道府県</dt>
@@ -413,7 +426,7 @@ export default async function EventPage({ params }: EventPageProps) {
           </div>
           <div>
             <dt>都市</dt>
-            <dd>{formatMissingDetail("都市")}</dd>
+            <dd>{verifiedDetails?.locality ?? formatMissingDetail("都市")}</dd>
           </div>
           <div>
             <dt>会場</dt>
@@ -425,6 +438,12 @@ export default async function EventPage({ params }: EventPageProps) {
               />
             </dd>
           </div>
+          {verifiedDetails?.streetAddress && (
+            <div>
+              <dt>住所</dt>
+              <dd>{verifiedDetails.prefecture}{verifiedDetails.locality}{verifiedDetails.streetAddress}</dd>
+            </div>
+          )}
           <div>
             <dt>ジャンル</dt>
             <dd>{event.genres.join(", ")}</dd>
