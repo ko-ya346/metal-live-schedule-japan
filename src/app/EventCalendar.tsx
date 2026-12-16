@@ -234,7 +234,7 @@ export function EventCalendar({
                 {visibleDateEvents.map((event) => (
                   <Link
                     className={styles.calendarEvent}
-                    href={`/events/${event.id}`}
+                    href={`/events/${encodeURIComponent(event.id)}`}
                     key={event.id}
                     prefetch={false}
                     style={getCalendarEventStyle(event.genres)}

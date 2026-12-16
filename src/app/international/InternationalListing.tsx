@@ -101,7 +101,7 @@ export function InternationalListing({ year }: { year?: string }) {
             {featuredEvents.map((event) => (
               <Link
                 className={styles.discoveryCard}
-                href={`/events/${event.id}`}
+                href={`/events/${encodeURIComponent(event.id)}`}
                 key={event.id}
                 prefetch={false}
               >
