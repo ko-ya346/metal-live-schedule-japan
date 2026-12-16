@@ -17531,10 +17531,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official event page",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式イベントページで2027-01-09、HELL DUMPのワンマン、開場16:00/開演17:00、前売券を確認。会場公式ページではジャンルをMetalと表示。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動再確認。WildSide Tokyo公式イベントページで2027-01-09、HELL DUMPのワンマン、開場16:00/開演17:00、前売券を確認。会場公式ページではジャンルをMetalと表示。公開イベント・候補データに同一日・同会場の公演なし。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-17",
     },
     {
         id: "gototsukotsu-release-gig-2027-tokyo",
@@ -17552,10 +17552,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official event page",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式イベントページで2027-01-23、兀突骨/the bones of the Woodruff's skull/Allegiance Reign/END ALL、開場17:00/開演17:30、前売券を確認。タイトルと出演者欄を照合。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動再確認。WildSide Tokyo公式イベントページで2027-01-23、兀突骨/the bones of the Woodruff's skull/Allegiance Reign/END ALL、開場17:00/開演17:30、前売券を確認。タイトルと出演者欄を照合。公開イベント・候補データに同一日・同会場の公演なし。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-17",
     },
     {
         id: "frostvoid-pre-frozen-alliance-vol1-2027-tokyo",
@@ -17617,7 +17617,7 @@ export const candidateEvents: CandidateEvent[] = [
 
     {
         id: "heavy-metal-bomber-vol04-2027-tokyo",
-        artists: ["L.O.V.E. MACHINE TOKYO", "CEO/CD", "DEAD: The Drunkards", "QUIET DIET"],
+        artists: ["L.O.V.E. MACHINE TOKYO", "AD/CD", "THE DEAD DEISUIS", "QUIET DIET"],
         tourName: "HEAVY METAL BOMBER Vol.04",
         date: "2027-02-06",
         prefecture: "東京都",
@@ -17631,10 +17631,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式2027年2月スケジュールで2月6日、HEAVY METAL BOMBER Vol.04、L.O.V.E. MACHINE TOKYO/CEO-CD/DEAD: The Drunkards/QUIET DIET、開場15:15/開演16:00、前売3,000円を確認。会場はRock/Metal両方の分類を表示。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動再確認。WildSide Tokyo公式2027年2月スケジュールで2月6日、HEAVY METAL BOMBER Vol.04、L.O.V.E. MACHINE TOKYO/AD-CD/DEAD: The Drunkards/QUIET DIET、開場15:15/開演16:00、前売3,000円を確認。会場はRock/Metal両方の分類を表示。公開イベント・候補データに同一日・同会場の公演なし。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-17",
     },
     {
         id: "rikugo-shigan-yaso-vol5-2027-tokyo",
@@ -24082,5 +24082,66 @@ export const candidateEvents: CandidateEvent[] = [
         reviewNotes: "Codex手動探索で発見。候補生成モデルからの提案ではない。主催者HANDS ON ENTERTAINMENTの公演ページで出演者・日付・会場・料金を確認し、eplusで販売期間と受付中表示を確認。公式サイトの名称にDENKAREとmetal表記あり。人間のPRマージ後に公開。",
         collectedAt: "2026-12-17",
         reviewedAt: "2026-12-17",
+    },,
+    {
+        "id": "insane-vol24-2027-01-24-wildside",
+        "artists": [
+            "AWAKED",
+            "Blizzard of Chaos",
+            "CRY",
+            "DIE YOU BASTARD！",
+            "HYDROPHOBIA",
+            "SHADY GLIMPSE",
+            "TERROR SQUAD",
+            "UPANISAD",
+            "WATER"
+        ],
+        "tourName": "CRY presents INSANE vol.24 -CHAIN OF HEE-CHUNG'S SOUL-",
+        "date": "2027-01-24",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal",
+            "Death Metal",
+            "Thrash Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/48442",
+        "officialUrl": "https://ws-tokyo.com/events/48442",
+        "sourceUrl": "https://ws-tokyo.com/events/48442",
+        "sourceType": "venue",
+        "sourceName": "WildSide Tokyo official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動探索で発見。WildSide Tokyo公式イベントページで全9組、開催日・開場開演・前売1,000円を確認。出演者の告知とも日程・ラインナップを照合。公開イベントに登録。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": "2026-12-17"
     },
+    {
+        "id": "xelesiah-imperial-fes-2027-01-25-wildside",
+        "artists": [
+            "XELESIAH"
+        ],
+        "tourName": "第3回 皇FES",
+        "date": "2027-01-25",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/38196",
+        "officialUrl": "https://ws-tokyo.com/events/38196",
+        "sourceUrl": "https://ws-tokyo.com/events/38196",
+        "sourceType": "venue",
+        "sourceName": "WildSide Tokyo official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動探索で発見。WildSide Tokyo公式イベントページでXELESIAHの出演・開催日、開場18:30/開演19:00、前売4,400円を確認。出演者公演情報とも日程・会場を照合。公開イベントに登録。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": "2026-12-17"
+    }
+
 ];
