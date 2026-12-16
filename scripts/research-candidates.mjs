@@ -317,7 +317,7 @@ function hasExplicitDateEvidence(text, date) {
     `(?:^|\\D)${year}[./-]0?${monthNumber}[./-]0?${dayNumber}(?:\\D|$)`,
   );
   const japaneseDate = new RegExp(
-    `${year}年0?${monthNumber}月0?${dayNumber}日`,
+    `${year}\\s*年\\s*0?${monthNumber}\\s*月\\s*0?${dayNumber}\\s*日`,
   );
   const trailingYearDate = new RegExp(
     "(^|[^0-9])0?" + monthNumber + "0?" + dayNumber + year + "([^0-9]|$)",
@@ -1725,10 +1725,17 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
 
   const rawDate = toNullableString(candidate.date);
   const date = normalizeDateValue(rawDate);
+  const numberedEntry = date
+    ? splitPendingNumberedLiveEntries(sourceSummary ?? {}).find((entry) => entry.numberedLiveDate === date)
+    : null;
+  if (numberedEntry) {
+    modelArtists.splice(0, modelArtists.length, numberedEntry.numberedLiveArtist);
+    artists.splice(0, artists.length, numberedEntry.numberedLiveArtist);
+  }
   const endDate = normalizeDateValue(candidate.endDate);
   const prefecture = toNullableString(candidate.prefecture);
   const rawVenue = toNullableString(candidate.venue);
-  const venue = rawVenue && !/^(?:未明|不明|未定|未確認|unknown|tbd)$/i.test(rawVenue)
+  const venue = numberedEntry ? null : rawVenue && !/^(?:未明|不明|未定|未確認|unknown|tbd)$/i.test(rawVenue)
     ? rawVenue
     : null;
   const sourceRyzmEvents = sourceSummary?.ryzmScheduleEntries ?? [];
@@ -1742,8 +1749,12 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
   const knownVenuePrefecture = normalizedVenue
     ? publishedEvents.find((event) => normalizeForMatch(event.venue) === normalizeForMatch(normalizedVenue))?.prefecture ?? null
     : null;
-  const normalizedPrefecture = ryzmEvent ? knownVenuePrefecture : prefecture;
-  const normalizedTourName = ryzmEvent?.title ?? toNullableString(candidate.tourName);
+  const normalizedPrefecture = numberedEntry
+    ? numberedEntry.numberedLivePrefecture
+    : ryzmEvent ? knownVenuePrefecture : prefecture;
+  const normalizedTourName = numberedEntry
+    ? numberedEntry.numberedLiveTitle
+    : ryzmEvent?.title ?? toNullableString(candidate.tourName);
   const registeredRyzmArtist = ryzmEvent?.performers[0];
   const registeredRyzmGenres = registeredRyzmArtist
     ? [...new Set(publishedEvents
@@ -1797,8 +1808,8 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
     venue: normalizedVenue,
     genres: normalizedGenres,
     isInternational: candidate.isInternational === true,
-    ticketUrl: candidate.ticketUrl ? normalizeUrl(String(candidate.ticketUrl)) : null,
-    ticketLinks: Array.isArray(candidate.ticketLinks)
+    ticketUrl: !numberedEntry && candidate.ticketUrl ? normalizeUrl(String(candidate.ticketUrl)) : null,
+    ticketLinks: numberedEntry ? undefined : Array.isArray(candidate.ticketLinks)
       ? candidate.ticketLinks
           .map((ticketLink) => ({
             provider: toNullableString(ticketLink.provider) ?? "other",
@@ -1832,14 +1843,16 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
     sourceUrl,
     sourceType,
     sourceName,
-    confidence: isDiscovery && confidence === "high" ? "medium" : confidence,
+    confidence: numberedEntry ? "low" : isDiscovery && confidence === "high" ? "medium" : confidence,
     eventStatus:
       candidate.eventStatus === "cancelled" || candidate.eventStatus === "postponed"
         ? candidate.eventStatus
         : "scheduled",
     reviewStatus: "review_needed",
     reviewNotes: [
-      toNullableString(candidate.reviewNotes) ?? "自動候補生成。人間の確認が必要。",
+      numberedEntry
+        ? "Open-weight候補生成（番号付き公式予定・補正）: 公式日程で" + numberedEntry.numberedLiveTitle + "、" + date + "を確認。開催地表示: " + (numberedEntry.numberedLivePrefecture ?? "不明") + "。会場・共演者・開演時刻・チケット情報は未発表。"
+        : toNullableString(candidate.reviewNotes) ?? "自動候補生成。人間の確認が必要。",
       supplementedPerformers.length
         ? "Open-weight候補生成で共演者が抜けたため、公式出演欄から補完: " + supplementedPerformers.join(" / ")
         : null,
@@ -2283,6 +2296,7 @@ function buildPrompt(summaries, knownSummary) {
     "- Split distinct shows, including warm-up/main/aftershow; endDate is only for one continuous event at one venue.",
     "- For a multi-date schedule page, inspect every date/venue row visible in the supplied summary and create one candidate for each clearly confirmed Japan date, even when all dates share one page and tour name.",
     "- Before returning, count the distinct future Japan show dates visible on each official schedule page. Return one candidate for every such date; do not stop after the first date or omit entries because prefecture, ticket URL, or lineup details are missing. Use null for fields not shown and explain the gap in reviewNotes. Only omit a row if it is clearly not a music performance or is outside Japan.",
+    "- Include numbered future live entries on official artist schedules with pending details; use listed artist, null unknowns, low confidence.",
     "- When a candidate looks like a tour or multi-date run, do not stop at the first date. Check the artist/promoter/ticket tour page for other Japan dates and add every clearly confirmed date.",
     "- For tour-like candidates, reviewNotes must say whether the full tour schedule was checked. Use wording like `公式ツアーページとチケットページで全日程確認済み` or `他日程の有無は未確認`.",
     "- Treat words like Japan Tour, Tour, nationwide tour, one-man tour, additional show, Tokyo/Nagoya/Osaka dates, and shared ticket reception pages as signals to check for other dates.",
@@ -2407,26 +2421,72 @@ function fitSummaryToPromptBudget(summary, knownSummary, tokenBudget) {
   return best;
 }
 
+function splitPendingNumberedLiveEntries(summary) {
+  if (!priorityArtistSources.some((source) =>
+    source.type === "band_official" && source.name === summary.sourceName,
+  )) return [];
+
+  const pageText = String(summary.text || summary.bodyText || "");
+  const matches = [...pageText.matchAll(/第\s*(\d+)\s*回ライブ\s*(20\d{2})年\s*0?(\d{1,2})月\s*0?(\d{1,2})\s*日/g)];
+  const seenDates = new Set();
+  const entries = [];
+
+  for (const match of matches) {
+    const date = match[2] + "-" + match[3].padStart(2, "0") + "-" + match[4].padStart(2, "0");
+    if (date < today || seenDates.has(date)) continue;
+    seenDates.add(date);
+
+    const nextShowIndex = pageText.indexOf("第", match.index + match[0].length);
+    const rowText = pageText.slice(match.index, nextShowIndex < 0 ? match.index + 120 : nextShowIndex).trim();
+    if (rowText.length > 100 || /開場|開演|前売|チケット|出演|Livepocket|\b(?:Hall|HALL|ホール|ライブハウス|RizM|CYCLONE)\b/i.test(rowText)) continue;
+
+    const showNumber = match[1];
+    const owner = summary.sourceName.replace(/\s+official.*$/i, "").trim();
+    const prefecture = rowText.match(/(北海道|東京都|京都府|大阪府|[一-龠]{2,3}県)(?:内)?/)?.[1] ?? null;
+    entries.push({
+      ...summary,
+      title: "第" + showNumber + "回ライブ " + date,
+      text: "One upcoming numbered live entry from the official artist schedule. Schedule owner and performer: " + owner + ". Show title: 第" + showNumber + "回ライブ. Confirmed date: " + date + ". Source row: " + rowText + ". Venue, lineup, and ticket details are not listed in this row.",
+      bodyText: "",
+      primaryArtist: owner,
+      numberedLiveDate: date,
+      numberedLiveTitle: "第" + showNumber + "回ライブ",
+      numberedLiveArtist: owner,
+      numberedLivePrefecture: prefecture,
+      eventScopedScheduleEntry: true,
+    });
+  }
+
+  return entries;
+}
+
 function buildPromptBatches(summaries, knownSummary, tokenBudget) {
   if (!Number.isFinite(tokenBudget) || tokenBudget <= 0) throw new Error("prompt-token-budget must be a positive finite number");
   const batches = [];
   let currentBatch = [];
   const promptSummaries = summaries.flatMap((summary) => {
+    const pendingNumberedEntries = splitPendingNumberedLiveEntries(summary);
     const events = summary.ryzmScheduleEntries ?? [];
     if (!events.length) {
       const isOfficialArtistEventPage = priorityArtistSources.some((source) =>
         source.type === "band_official" && source.name === summary.sourceName,
       ) && /^\/contents\/\d+\/?$/.test(new URL(summary.url).pathname) &&
         /20\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2}/.test(summary.linkTitle ?? "");
-      return [isOfficialArtistEventPage ? { ...summary, eventScopedScheduleEntry: true } : summary];
+      return [
+        isOfficialArtistEventPage ? { ...summary, eventScopedScheduleEntry: true } : summary,
+        ...pendingNumberedEntries,
+      ];
     }
-    return events.filter((event) => event.date >= today).map((event) => ({
+    return [
+      ...events.filter((event) => event.date >= today).map((event) => ({
       ...summary,
       title: event.title,
       text: "One official schedule entry only: date=" + event.date + "; title=" + event.title + "; venue=" + event.venue + "; confirmed performers=" + event.performers.join(" / "),
       ryzmScheduleEntries: [event],
       eventScopedScheduleEntry: true,
-    }));
+    })),
+      ...pendingNumberedEntries,
+    ];
   });
   for (const originalSummary of promptSummaries) {
     const summary = fitSummaryToPromptBudget(originalSummary, knownSummary, tokenBudget);
