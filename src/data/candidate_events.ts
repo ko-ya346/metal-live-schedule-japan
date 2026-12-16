@@ -24473,9 +24473,9 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SUNDAY FOLK PROMOTION",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認要（Open-weight QA）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない / 出典に出演者情報が明記されていない。公式ページで確認してください。 Open-weight生成メモ（未検証）: ゲストアーティストの情報は未確認。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex review: Official promoter page confirms dates and venue. The confirmed billed artist is Stardust Revue; no metal or hard-rock act is named. Ignore as outside the site's scope.",
         collectedAt: "2026-12-17",
-        reviewedAt: null,
+        reviewedAt: "2026-12-17",
     },
 ];
