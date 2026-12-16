@@ -24433,9 +24433,9 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "LIVE NATION H.I.P. tour schedule（国内広域確認）",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認要（Open-weight QA）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない / ジャンル未確認。公式ページで確認してください。 Open-weight生成メモ（未検証）: アーティストが金属/ハード系ではないため対象範囲要確認: 2027年4月17日 GMOアリーナさいたま",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認: LIVE NATION H.I.P.公式日程で2027-04-17、さいたまスーパーアリーナ（GMOアリーナさいたま）の公演は確認。ただし出典にメタル／ハードロックの根拠はなく、本サービスの対象外として公開しない。",
         collectedAt: "2026-12-17",
-        reviewedAt: null,
+        reviewedAt: "2026-12-17",
     },
 ];
