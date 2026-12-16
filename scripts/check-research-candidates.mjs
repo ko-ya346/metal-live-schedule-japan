@@ -132,6 +132,12 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/dot-date-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>TEST METAL live</title><h1>TEST METAL</h1><p>2099.1.2 東京都 TEST HALL Heavy metal live</p>");
+    return;
+  }
+
   if (request.url === "/explicit-pop-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>TEST POP ACT Official Live</title><h1>TEST POP ACT TEST POP ROCK ACT</h1><p>2099-01-02 Tokyo TEST POP HALL</p><p>日本のポップ・ロック・バンド</p>");
@@ -195,6 +201,7 @@ const server = createServer(async (request, response) => {
       : receivedRequest.body.model === "member-alias-duplicate-model" ? "member-alias-duplicate-event"
         : receivedRequest.body.model === "baseball-event-model" ? "baseball-event"
         : receivedRequest.body.model === "undated-kit-duplicate-model" ? "undated-kit-event"
+          : receivedRequest.body.model === "dot-date-model" ? "dot-date-event"
           : receivedRequest.body.model === "historical-scope-model" ? "historical-metal-event"
           : receivedRequest.body.model === "talk-event-model" ? "talk-event"
         : receivedRequest.body.model === "reggae-model" ? "reggae-event"
@@ -205,13 +212,29 @@ const server = createServer(async (request, response) => {
                   : ["ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model) ? "ambiguous-japan-event"
                     : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model) ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event|talk-event|reggae-event|historical-metal-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event|talk-event|reggae-event|historical-metal-event|dot-date-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "historical-scope-model"
+    const candidate = receivedRequest.body.model === "dot-date-model"
+      ? {
+          id: "test-metal-dot-date-2099-01-02",
+          artists: ["TEST METAL"],
+          tourName: "TEST METAL LIVE",
+          date: "2099-01-02",
+          prefecture: "東京都",
+          venue: "TEST HALL",
+          genres: ["Heavy Metal"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "band_official",
+          sourceName: "TEST METAL official schedule",
+          confidence: "high",
+          reviewNotes: "fixture",
+        }
+      : receivedRequest.body.model === "historical-scope-model"
       ? {
           id: "test-act-history-metal-2099-01-02",
           artists: ["TEST ACT"],
@@ -880,6 +903,27 @@ try {
     "the malformed batch is not logged as complete before later batches run");
   assert.doesNotMatch(persistentMalformedReport, /detail=[^\n]*candidates/,
     "diagnostic details do not expose the model response body");
+  await writeFile(candidateFile, candidatesBeforeTimeout);
+
+  const dotDateInput = path.join(temp, "dot-date-links.md");
+  await writeFile(dotDateInput, "#### Official band page\n\n- TEST METAL official schedule\nhttp://127.0.0.1:" + port + "/dot-date-event\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + dotDateInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "dot-date-model",
+      },
+    },
+  );
+  const dotDateReport = await readFile(report, "utf8");
+  assert.match(dotDateReport, /test-metal-2099-01-02-[a-z0-9-]+/, "YYYY.M.D source dates are accepted as explicit date evidence");
+  assert.match(dotDateReport, /追加候補数: 1/, "a dotted source date does not cause a false missing-date rejection");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
   const historicalScopeInput = path.join(temp, "historical-scope-links.md");
