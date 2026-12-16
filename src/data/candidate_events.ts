@@ -24082,7 +24082,7 @@ export const candidateEvents: CandidateEvent[] = [
         reviewNotes: "Codex手動探索で発見。候補生成モデルからの提案ではない。主催者HANDS ON ENTERTAINMENTの公演ページで出演者・日付・会場・料金を確認し、eplusで販売期間と受付中表示を確認。公式サイトの名称にDENKAREとmetal表記あり。人間のPRマージ後に公開。",
         collectedAt: "2026-12-17",
         reviewedAt: "2026-12-17",
-    },,
+    },
     {
         "id": "insane-vol24-2027-01-24-wildside",
         "artists": [
