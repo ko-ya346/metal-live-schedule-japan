@@ -132,9 +132,15 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/numbered-pending-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>SAISEIGA Official Live</title><h1>SAISEIGA</h1><p>第182回ライブ 2099年1月2 日 東京都内</p>");
+    return;
+  }
+
   if (request.url === "/dot-date-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>TEST METAL live</title><h1>TEST METAL</h1><p>2099.1.2 東京都 TEST HALL Heavy metal live</p>");
+    response.end("<title>TEST METAL live</title><h1>TEST METAL</h1><p>2099年1月2 日 東京都 TEST HALL Heavy metal live</p>");
     return;
   }
 
@@ -201,6 +207,7 @@ const server = createServer(async (request, response) => {
       : receivedRequest.body.model === "member-alias-duplicate-model" ? "member-alias-duplicate-event"
         : receivedRequest.body.model === "baseball-event-model" ? "baseball-event"
         : receivedRequest.body.model === "undated-kit-duplicate-model" ? "undated-kit-event"
+          : receivedRequest.body.model === "numbered-pending-model" ? "numbered-pending-event"
           : receivedRequest.body.model === "dot-date-model" ? "dot-date-event"
           : receivedRequest.body.model === "historical-scope-model" ? "historical-metal-event"
           : receivedRequest.body.model === "talk-event-model" ? "talk-event"
@@ -212,13 +219,33 @@ const server = createServer(async (request, response) => {
                   : ["ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model) ? "ambiguous-japan-event"
                     : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model) ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event|talk-event|reggae-event|historical-metal-event|dot-date-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event|talk-event|reggae-event|historical-metal-event|dot-date-event|numbered-pending-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "dot-date-model"
+    const candidate = receivedRequest.body.model === "numbered-pending-model"
+      ? receivedRequest.body.messages[1].content.includes("One upcoming numbered live entry")
+        ? {
+            id: "saiseiga-numbered-2099-01-02",
+            artists: ["SAISEIGA", "HELL FREEZES OVER"],
+            tourName: "OLD SHOW",
+            date: "2099-01-02",
+            prefecture: "大阪府",
+            venue: "OLD HALL",
+            ticketUrl: groundedSourceUrl,
+            ticketLinks: [{ provider: "eplus", url: groundedSourceUrl }],
+            genres: ["Heavy Metal"],
+            isInternational: false,
+            sourceUrl: groundedSourceUrl,
+            sourceType: "band_official",
+            sourceName: "SAISEIGA official live",
+            confidence: "low",
+            reviewNotes: "詳細未発表。",
+          }
+        : null
+      : receivedRequest.body.model === "dot-date-model"
       ? {
           id: "test-metal-dot-date-2099-01-02",
           artists: ["TEST METAL"],
@@ -501,7 +528,7 @@ const server = createServer(async (request, response) => {
             ? "fixture QA: genre evidence is missing"
             : reviewerIds.length > 0 ? "fixture reviewer passed" : "fixture reviewer received one candidate",
         })
-      : shouldReturnMalformedJson ? "{\"candidates\": [}" : JSON.stringify({ candidates: [candidate] });
+      : shouldReturnMalformedJson ? "{\"candidates\": [}" : JSON.stringify({ candidates: candidate ? [candidate] : [] });
     response.writeHead(200, { "Content-Type": "text/event-stream" });
     response.write(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`);
     response.end("data: [DONE]\n\n");
@@ -922,8 +949,36 @@ try {
     },
   );
   const dotDateReport = await readFile(report, "utf8");
-  assert.match(dotDateReport, /test-metal-2099-01-02-[a-z0-9-]+/, "YYYY.M.D source dates are accepted as explicit date evidence");
+  assert.match(dotDateReport, /test-metal-2099-01-02-[a-z0-9-]+/, "Japanese dates with whitespace before 日 are accepted as explicit date evidence");
   assert.match(dotDateReport, /追加候補数: 1/, "a dotted source date does not cause a false missing-date rejection");
+  assert.match(dotDateReport, /test-metal-2099-01-02/, "a Japanese date with whitespace before 日 passes source-date validation");
+  await writeFile(candidateFile, candidatesBeforeTimeout);
+
+  requestHistory.length = 0;
+  const numberedPendingInput = path.join(temp, "numbered-pending-links.md");
+  await writeFile(numberedPendingInput, "#### SAISEIGA official live\n\n- SAISEIGA official live\nhttp://127.0.0.1:" + port + "/numbered-pending-event\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + numberedPendingInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "numbered-pending-model",
+        CANDIDATE_REVIEW_LLM_MODEL: "fixture-reviewer",
+      },
+    },
+  );
+  const numberedPendingReport = await readFile(report, "utf8");
+  assert.match(numberedPendingReport, /saiseiga-2099-01-02-[a-z0-9-]+/, "a sparse numbered official live entry is extracted by an event-scoped model call");
+  assert.match(requestHistory[1].body.messages[1].content, /Confirmed date: 2099-01-02/, "the individual extraction prompt preserves the spaced Japanese date");
+  assert.ok(requestHistory.some((item) => item.body.model === "fixture-reviewer"), "the extracted numbered show is sent for independent QA");
+  assert.match(numberedPendingReport, /第182回ライブ/);
+  assert.match(numberedPendingReport, /2099-01-02 \/ 東京都/);
+  assert.doesNotMatch(numberedPendingReport, /HELL FREEZES OVER|OLD HALL|eplus/, "unsupported lineup, venue, and ticket links are stripped from a sparse numbered entry");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
   const historicalScopeInput = path.join(temp, "historical-scope-links.md");
