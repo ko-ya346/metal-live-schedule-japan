@@ -212,6 +212,7 @@ const excludePatterns = [
   /\/mypage/i,
   /\/register/i,
   /\/search/i,
+  /ticket-account\.pia\.jp/i,
   /\/sf\/word\//i,
   /\/newrelease/i,
   /\/tag\//i,
