@@ -1696,6 +1696,19 @@ function normalizePriceValue(value) {
   return Number.isFinite(price) && price >= 0 ? price : undefined;
 }
 
+function candidateAuditLabel(candidate, inputSourceName = null) {
+  const safe = (value, maxLength = 120) => String(value ?? "")
+    .replace(/@/g, "＠")
+    .replace(/[\r\n|]+/g, " / ")
+    .slice(0, maxLength);
+  const artists = Array.isArray(candidate.artists) ? candidate.artists.join(" / ") : "";
+  return safe(candidate.id || "candidate") +
+    " [artists=" + safe(artists) +
+    "; date=" + safe(candidate.date || "unknown", 24) +
+    "; source=" + safe(inputSourceName || candidate.sourceName || "unknown", 80) +
+    "; model_source=" + safe(candidate.modelSourceName || candidate.sourceName || "unknown", 80) + "]";
+}
+
 function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusions) {
   const modelArtists = Array.isArray(candidate.artists)
     ? candidate.artists.map((artist) => String(artist).trim()).filter(Boolean)
@@ -1778,6 +1791,15 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
 
   if (knownIds.has(id)) {
     exclusions.duplicate += 1;
+    if (exclusions.duplicateExamples.length < 12) {
+      exclusions.duplicateExamples.push({
+        id,
+        artists: [...artists],
+        date,
+        sourceName: sourceSummary?.sourceName ?? null,
+        modelSourceName: toNullableString(candidate.sourceName),
+      });
+    }
     return null;
   }
 
@@ -1883,6 +1905,15 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
 
   if (isKnownEvent(normalizedCandidate, knownEvents, summaries)) {
     exclusions.duplicate += 1;
+    if (exclusions.duplicateExamples.length < 12) {
+      exclusions.duplicateExamples.push({
+        id: normalizedCandidate.id,
+        artists: [...normalizedCandidate.artists],
+        date: normalizedCandidate.date,
+        sourceName: sourceSummary?.sourceName ?? normalizedCandidate.sourceName,
+        modelSourceName: toNullableString(candidate.sourceName),
+      });
+    }
     return null;
   }
 
@@ -2594,6 +2625,12 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- 確認待ち国内候補アーティスト枠: " + domesticCandidatePageBudget + "ページ / 選定 " + domesticCandidateReservedPages.length + "ページ",
     "- 来日告知優先枠: 最大 " + Math.min(4, Math.floor(maxTotalPages / 8)) + "ページ / 選定 " + summaries.filter((item) => item.selectionReason === "visiting-announcement-reserve").length + "ページ",
     "- 重複/不正で除外: " + skipped,
+    ...(diagnostics.duplicateExamples?.length ? [
+      "",
+      "## 既知重複の例（最大12件）",
+      "",
+      ...diagnostics.duplicateExamples.map((candidate) => "- " + candidateAuditLabel(candidate)),
+    ] : []),
     "",
     "発見用ソースは候補探索の入口です。公演情報が具体的でも範囲が曖昧な候補は低確信度・要確認として表示します。",
     "",
@@ -2923,7 +2960,7 @@ async function main() {
   let skipped = skippedReasons.length ? 1 : 0;
   const knownEvents = buildKnownEvents();
   const eligibleCandidates = [];
-  const exclusions = { invalid: 0, duplicate: 0 };
+  const exclusions = { invalid: 0, duplicate: 0, duplicateExamples: [] };
 
   // Remove malformed, past, known-duplicate, and clearly out-of-scope events
   // before calling the more expensive independent reviewer.
@@ -2934,10 +2971,13 @@ async function main() {
       skipped += 1;
       continue;
     }
+    const candidateInputSourceName = summaries.find((summary) =>
+      !summary.error && normalizeUrl(summary.url) === candidate.sourceUrl,
+    )?.sourceName ?? null;
     knownIds.add(candidate.id);
     if (candidate.date && candidate.date < today) {
       skipped += 1;
-      candidateRejectionReasons.push(candidate.id + ": 過去の公演日（" + candidate.date + "）");
+      candidateRejectionReasons.push(candidateAuditLabel(candidate, candidateInputSourceName) + ": 過去の公演日（" + candidate.date + "）");
       continue;
     }
 
@@ -2945,14 +2985,14 @@ async function main() {
     if (rejectedSource) {
       skipped += 1;
       candidateRejectionReasons.push(
-        candidate.id + ": Codexが却下した出典のため除外（" + rejectedSource.reason + "）",
+        candidateAuditLabel(candidate, candidateInputSourceName) + ": Codexが却下した出典のため除外（" + rejectedSource.reason + "）",
       );
       continue;
     }
 
     if (!candidate.date && !candidate.venue && !candidate.tourName) {
       skipped += 1;
-      candidateRejectionReasons.push(candidate.id + ": no specific event details (date, venue, or event name)");
+      candidateRejectionReasons.push(candidateAuditLabel(candidate, candidateInputSourceName) + ": no specific event details (date, venue, or event name)");
       continue;
     }
 
@@ -2964,7 +3004,7 @@ async function main() {
     const needsCodexJapanReview = scopeFailureReason?.startsWith("Codex確認要:");
     if (scopeFailureReason && !needsCodexJapanReview) {
       skipped += 1;
-      candidateRejectionReasons.push(candidate.id + ": " + scopeFailureReason);
+      candidateRejectionReasons.push(candidateAuditLabel(candidate, candidateInputSourceName) + ": " + scopeFailureReason);
       continue;
     }
     eligibleCandidates.push({ candidate, scopeFailureReason, needsCodexJapanReview });
@@ -3006,7 +3046,7 @@ async function main() {
     if (modelReview.decision === "reject") {
       skipped += 1;
       candidateRejectionReasons.push(
-        candidate.id + ": Open-weight QA reject — " + modelReview.reasons.join(" / "),
+        candidateAuditLabel(candidate, candidateInputSourceName) + ": Open-weight QA reject — " + modelReview.reasons.join(" / "),
       );
       continue;
     }

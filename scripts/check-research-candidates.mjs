@@ -1021,6 +1021,9 @@ try {
   const explicitPopReport = await readFile(report, "utf8");
   assert.match(explicitPopReport, /追加候補数: 0/, "explicit Pop genre candidates are discarded");
   assert.match(explicitPopReport, /候補のジャンルがPop等の明示的な非ヘヴィ系/, "the report explains the scope rejection");
+  assert.match(explicitPopReport, /artists=TEST POP ACT/, "scope rejection reports identify the proposed artist");
+  assert.match(explicitPopReport, /source=Official band page/, "scope rejection reports identify the input source");
+  assert.match(explicitPopReport, /model_source=TEST POP ACT official/, "scope rejection reports distinguish the model source label");
 
   const popRockInput = path.join(temp, "unknown-pop-rock-links.md");
   await writeFile(popRockInput, "#### Official artist page\n\n- TEST POP ROCK ACT Official Live\nhttp://127.0.0.1:" + port + "/explicit-pop-event\n");
@@ -1110,6 +1113,10 @@ try {
   const memberAliasReport = await readFile(report, "utf8");
   assert.match(memberAliasReport, /追加候補数: 0/, "a band member's appearance at an already-listed date and venue is discarded");
   assert.match(memberAliasReport, /重複\/不正で除外: 1/, "the member-name duplicate is discarded before the QA stage");
+  assert.match(memberAliasReport, /既知重複の例/, "duplicate reports include a small diagnostic sample");
+  assert.match(memberAliasReport, /人間椅子/, "duplicate samples preserve the artist name");
+  assert.match(memberAliasReport, /2026-12-20/, "duplicate samples preserve the event date");
+  assert.match(memberAliasReport, /Artist official schedule/, "duplicate samples identify their source");
   assert.match(memberAliasReport, /QA対象候補数: 0/, "member-name duplicates do not consume reviewer calls");
   assert.deepEqual(requestHistory.map((item) => item.body.model), ["member-alias-duplicate-model"], "the independent reviewer is not called for a member-name duplicate");
 
