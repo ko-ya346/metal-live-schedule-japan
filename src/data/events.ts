@@ -15372,7 +15372,7 @@ const realEvents: Event[] = [
         candidateCreatedAt: "2026-12-17",
         publishedAt: "2026-12-17",
         updatedAt: "2026-12-17",
-    },,
+    },
     {
         "id": "hell-dump-new-years-evil-2027-tokyo",
         "artists": [
