@@ -24143,5 +24143,61 @@ export const candidateEvents: CandidateEvent[] = [
         "collectedAt": "2026-12-17",
         "reviewedAt": "2026-12-17"
     }
+,
+    {
+        "id": "backstage-two-man-new-year-2027-wildside",
+        "artists": [
+            "Sex Warrior ☆ Junya",
+            "Spiritual Cemetery"
+        ],
+        "tourName": "Backstage Two-Man Show ~New Year 2027~",
+        "date": "2027-01-09",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/47287",
+        "officialUrl": "https://ws-tokyo.com/events/47287",
+        "sourceUrl": "https://ws-tokyo.com/events/47287",
+        "sourceType": "venue",
+        "sourceName": "WildSide Tokyo official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動探索。WildSide Tokyo公式イベントページで開催日・2組の出演・開場11:20/開演11:40・3,000円を確認。会場ページの出演者欄でSpiritual CemeteryのジャンルをRock/Alternative/Metalと確認。公開イベントへ登録。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": "2026-12-17"
+    },
+    {
+        "id": "progressive-cult-audio-vj-overload-2027-wildside",
+        "artists": [
+            "Parliament",
+            "Mindscape",
+            "Arise in Stability",
+            "Delusionist",
+            "In Denial"
+        ],
+        "tourName": "PARAMENA & Mindscape pre. “PROGRESSIVE CULT -AUDIO, VJ, OVERLOAD-”",
+        "date": "2027-02-23",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/47722",
+        "officialUrl": "https://ws-tokyo.com/events/47722",
+        "sourceUrl": "https://ws-tokyo.com/events/47722",
+        "sourceType": "venue",
+        "sourceName": "WildSide Tokyo official event page",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動探索。WildSide Tokyo公式イベントページで開催日・出演者5組・開場15:30/開演16:00・前売3,500円を確認。会場の月間スケジュールはMetal分類。Arise in Stability公式プロフィールとIn Denialの公式チャンネルでメタルコア/モダンメタルの根拠を確認。公開イベントへ登録。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": "2026-12-17"
+    }
 
 ];

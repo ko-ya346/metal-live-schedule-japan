@@ -15535,6 +15535,70 @@ const realEvents: Event[] = [
         "publishedAt": "2026-12-17",
         "updatedAt": "2026-12-17"
     }
+,
+    {
+        "id": "backstage-two-man-new-year-2027-wildside",
+        "artists": [
+            "Sex Warrior ☆ Junya",
+            "Spiritual Cemetery"
+        ],
+        "tourName": "Backstage Two-Man Show ~New Year 2027~",
+        "date": "2027-01-09",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/47287",
+        "ticketLinks": [
+            {
+                "provider": "WildSide Tokyo",
+                "url": "https://ws-tokyo.com/events/47287",
+                "price": 3000,
+                "saleStatus": "on_sale",
+                "priority": 1
+            }
+        ],
+        "officialUrl": "https://ws-tokyo.com/events/47287",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
+    },
+    {
+        "id": "progressive-cult-audio-vj-overload-2027-wildside",
+        "artists": [
+            "Parliament",
+            "Mindscape",
+            "Arise in Stability",
+            "Delusionist",
+            "In Denial"
+        ],
+        "tourName": "PARAMENA & Mindscape pre. “PROGRESSIVE CULT -AUDIO, VJ, OVERLOAD-”",
+        "date": "2027-02-23",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/47722",
+        "ticketLinks": [
+            {
+                "provider": "WildSide Tokyo",
+                "url": "https://ws-tokyo.com/events/47722",
+                "price": 3500,
+                "saleStatus": "on_sale",
+                "priority": 1
+            }
+        ],
+        "officialUrl": "https://ws-tokyo.com/events/47722",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
+    }
 
 ]; 
 
