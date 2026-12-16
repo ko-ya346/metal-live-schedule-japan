@@ -26,7 +26,7 @@ async function getPR() {
   return pr;
 }
 const pr = await getPR();
-await git("fetch", "origin", "main", pr.headRefName);
+await git("fetch", "origin", `refs/heads/main:refs/remotes/origin/main`, `refs/heads/${pr.headRefName}:refs/remotes/origin/${pr.headRefName}`);
 const root = path.join(homedir(), ".local/share/metals-calendar/reviews", `pr-${number}`);
 await mkdir(path.dirname(root), { recursive: true });
 let exists = false;
@@ -60,7 +60,7 @@ for (const stateFile of ["candidate-review-pending.json", "candidate-review-batc
 }
 if (!resume && await runGit("status", "--porcelain")) throw new Error(`未保存の変更があります。${root} の差分を確認してください。`);
 if (!resume) {
-  await runGit("fetch", "origin", "main", pr.headRefName);
+  await runGit("fetch", "origin", `refs/heads/main:refs/remotes/origin/main`, `refs/heads/${pr.headRefName}:refs/remotes/origin/${pr.headRefName}`);
   await runGit("merge", "--ff-only", `origin/${pr.headRefName}`);
   // Existing candidate PRs receive the reviewed implementation after it lands on main.
   await runGit("merge", "--no-edit", "origin/main");
