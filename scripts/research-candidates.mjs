@@ -311,9 +311,10 @@ function hasExplicitDateEvidence(text, date) {
   const monthNumber = Number(month);
   const dayNumber = Number(day);
   const normalized = normalizeForMatch(text);
+  const rawNormalized = String(text ?? "").normalize("NFKC").toLowerCase();
   const compactDate = `${year}${month}${day}`;
   const delimitedDate = new RegExp(
-    `(?:^|\\D)${year}[/-]0?${monthNumber}[/-]0?${dayNumber}(?:\\D|$)`,
+    `(?:^|\\D)${year}[./-]0?${monthNumber}[./-]0?${dayNumber}(?:\\D|$)`,
   );
   const japaneseDate = new RegExp(
     `${year}年0?${monthNumber}月0?${dayNumber}日`,
@@ -322,8 +323,8 @@ function hasExplicitDateEvidence(text, date) {
     "(^|[^0-9])0?" + monthNumber + "0?" + dayNumber + year + "([^0-9]|$)",
   );
   return normalized.includes(compactDate) ||
-    delimitedDate.test(normalized) ||
-    japaneseDate.test(normalized) ||
+    delimitedDate.test(rawNormalized) ||
+    japaneseDate.test(rawNormalized) ||
     trailingYearDate.test(normalized);
 }
 
