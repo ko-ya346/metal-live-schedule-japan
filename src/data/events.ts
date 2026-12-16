@@ -15439,7 +15439,7 @@ const realEvents: Event[] = [
         "artists": [
             "L.O.V.E. MACHINE TOKYO",
             "AD/CD",
-            "THE DEAD DEISUIS",
+            "DEAD 泥酔ズ",
             "QUIET DIET"
         ],
         "tourName": "HEAVY METAL BOMBER Vol.04",
