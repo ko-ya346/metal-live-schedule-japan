@@ -17617,7 +17617,7 @@ export const candidateEvents: CandidateEvent[] = [
 
     {
         id: "heavy-metal-bomber-vol04-2027-tokyo",
-        artists: ["L.O.V.E. MACHINE TOKYO", "AD/CD", "THE DEAD DEISUIS", "QUIET DIET"],
+        artists: ["L.O.V.E. MACHINE TOKYO", "AD/CD", "DEAD 泥酔ズ", "QUIET DIET"],
         tourName: "HEAVY METAL BOMBER Vol.04",
         date: "2027-02-06",
         prefecture: "東京都",
@@ -17632,7 +17632,7 @@ export const candidateEvents: CandidateEvent[] = [
         confidence: "high",
         eventStatus: "scheduled",
         reviewStatus: "published",
-        reviewNotes: "Codex手動再確認。WildSide Tokyo公式2027年2月スケジュールで2月6日、HEAVY METAL BOMBER Vol.04、L.O.V.E. MACHINE TOKYO/AD-CD/DEAD: The Drunkards/QUIET DIET、開場15:15/開演16:00、前売3,000円を確認。会場はRock/Metal両方の分類を表示。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewNotes: "Codex手動再確認。WildSide Tokyo公式2027年2月スケジュールで2月6日、HEAVY METAL BOMBER Vol.04、L.O.V.E. MACHINE TOKYO/AD-CD/DEAD 泥酔ズ/QUIET DIET、開場15:15/開演16:00、前売3,000円を確認。会場はRock/Metal両方の分類を表示。公開イベント・候補データに同一日・同会場の公演なし。",
         collectedAt: "2026-11-28",
         reviewedAt: "2026-12-17",
     },
