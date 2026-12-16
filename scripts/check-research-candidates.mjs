@@ -134,7 +134,7 @@ const server = createServer(async (request, response) => {
 
   if (request.url === "/talk-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.end("<title>伊藤政則の遺言 Vol.25</title><h1>伊藤政則の遺言 Vol.25</h1><p>日本のメタル・ゴッドがHM/HRの歴史を語り尽くす話題のトークイベント。2026-12-15 東京都 文京シビックホール 小ホール。</p>");
+    response.end("<title>伊藤政則の遺言 Vol.25</title><h1>伊藤政則の遺言 Vol.25</h1><p>日本のメタル・ゴッドがHM/HRの歴史を語り尽くす話題のトークイベント。2099-12-15 東京都 文京シビックホール 小ホール。</p>");
     return;
   }
 
@@ -206,10 +206,10 @@ const server = createServer(async (request, response) => {
       : promptSourceUrl ?? sourceUrl;
     const candidate = receivedRequest.body.model === "talk-event-model"
       ? {
-          id: "ito-masatsugu-talk-event-2026-12-15",
+          id: "ito-masatsugu-talk-event-2099-12-15",
           artists: ["伊藤政則"],
           tourName: "遺言 Vol.25",
-          date: "2026-12-15",
+          date: "2099-12-15",
           prefecture: "東京都",
           venue: "文京シビックホール 小ホール",
           genres: ["Heavy Metal"],
