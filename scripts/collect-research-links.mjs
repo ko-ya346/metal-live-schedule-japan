@@ -422,6 +422,17 @@ function isRyzmOfficialScheduleRoot(source, url) {
   }
 }
 
+function isOfficialArtistScheduleRoot(source) {
+  if (source.type !== "band_official") return false;
+
+  try {
+    const path = new URL(source.url).pathname;
+    return /(?:^|\/)(?:live|schedule|tourdates?|shows?|upcoming)(?:\/|$)/i.test(path);
+  } catch {
+    return false;
+  }
+}
+
 async function collectSource(source, knownUrls, globalSeenUrls) {
   try {
     const html = await fetchHtml(source.url);
@@ -465,6 +476,18 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
             ? ["公式日程"]
             : matchedKeywords,
         officialScheduleEntry: officialScheduleEntry || recurringScheduleRoot,
+      });
+    }
+
+    if (
+      isOfficialArtistScheduleRoot(source) &&
+      !candidates.some((candidate) => candidate.url === source.url)
+    ) {
+      candidates.unshift({
+        title: `${source.name} official schedule`,
+        url: source.url,
+        matchedKeywords: ["公式日程"],
+        officialScheduleEntry: true,
       });
     }
 
