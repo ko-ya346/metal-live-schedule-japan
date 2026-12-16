@@ -15373,6 +15373,169 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-17",
         updatedAt: "2026-12-17",
     },
+    {
+        "id": "hell-dump-new-years-evil-2027-tokyo",
+        "artists": [
+            "HELL DUMP"
+        ],
+        "tourName": "新春厄払いワンマン2027",
+        "date": "2027-01-09",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/46981",
+        "ticketLinks": [
+            {
+                "provider": "WildSide Tokyo",
+                "url": "https://ws-tokyo.com/events/46981",
+                "price": 4000,
+                "saleStatus": "on_sale",
+                "priority": 1
+            }
+        ],
+        "officialUrl": "https://ws-tokyo.com/events/46981",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
+    },
+    {
+        "id": "gototsukotsu-release-gig-2027-tokyo",
+        "artists": [
+            "兀突骨",
+            "Allegiance Reign",
+            "END ALL"
+        ],
+        "tourName": "『兀突骨 / 勝チ名乗リ - Live at WildSide Tokyo』Release GIG",
+        "date": "2027-01-23",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal",
+            "Death Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/46518",
+        "ticketLinks": [
+            {
+                "provider": "WildSide Tokyo",
+                "url": "https://ws-tokyo.com/events/46518",
+                "price": 4400,
+                "saleStatus": "on_sale",
+                "priority": 1
+            }
+        ],
+        "officialUrl": "https://ws-tokyo.com/events/46518",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
+    },
+    {
+        "id": "heavy-metal-bomber-vol04-2027-tokyo",
+        "artists": [
+            "L.O.V.E. MACHINE TOKYO",
+            "AD/CD",
+            "DEAD 泥酔ズ",
+            "QUIET DIET"
+        ],
+        "tourName": "HEAVY METAL BOMBER Vol.04",
+        "date": "2027-02-06",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/45171",
+        "ticketLinks": [
+            {
+                "provider": "WildSide Tokyo",
+                "url": "https://ws-tokyo.com/events/45171",
+                "price": 3000,
+                "saleStatus": "on_sale",
+                "priority": 1
+            }
+        ],
+        "officialUrl": "https://ws-tokyo.com/events/45171",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
+    },
+    {
+        "id": "insane-vol24-2027-01-24-wildside",
+        "artists": [
+            "AWAKED",
+            "Blizzard of Chaos",
+            "CRY",
+            "DIE YOU BASTARD！",
+            "HYDROPHOBIA",
+            "SHADY GLIMPSE",
+            "TERROR SQUAD",
+            "UPANISAD",
+            "WATER"
+        ],
+        "tourName": "CRY presents INSANE vol.24 -CHAIN OF HEE-CHUNG'S SOUL-",
+        "date": "2027-01-24",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal",
+            "Death Metal",
+            "Thrash Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/48442",
+        "ticketLinks": [
+            {
+                "provider": "WildSide Tokyo",
+                "url": "https://ws-tokyo.com/events/48442",
+                "price": 1000,
+                "saleStatus": "on_sale",
+                "priority": 1
+            }
+        ],
+        "officialUrl": "https://ws-tokyo.com/events/48442",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
+    },
+    {
+        "id": "xelesiah-imperial-fes-2027-01-25-wildside",
+        "artists": [
+            "XELESIAH"
+        ],
+        "tourName": "第3回 皇FES",
+        "date": "2027-01-25",
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/38196",
+        "ticketLinks": [
+            {
+                "provider": "WildSide Tokyo",
+                "url": "https://ws-tokyo.com/events/38196",
+                "price": 4400,
+                "saleStatus": "on_sale",
+                "priority": 1
+            }
+        ],
+        "officialUrl": "https://ws-tokyo.com/events/38196",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
+    }
+
 ]; 
 
 export const publishedEvents = realEvents;
