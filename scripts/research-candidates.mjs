@@ -597,7 +597,7 @@ async function appendPublishedEvents(newEvents) {
 
   const eventFilePath = new URL("../src/data/events.ts", import.meta.url);
   const fileContent = await readFile(eventFilePath, "utf8");
-  const markerPattern = /\n\\];[ \\t]*\n\nexport const publishedEvents = realEvents;/;
+  const markerPattern = /\n\];[ \t]*\n\nexport const publishedEvents = realEvents;/;
   const markerMatch = fileContent.match(markerPattern);
   const insertIndex = markerMatch?.index ?? -1;
   if (insertIndex === -1) throw new Error("real events array end not found");
