@@ -114,6 +114,12 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.url === "/historical-metal-event") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end("<title>TEST ACT live</title><h1>TEST ACT</h1><p>2099-01-02 東京都 TEST HALL 出演：TEST ACT。</p><p>" + "今回の公演情報です。 ".repeat(80) + "過去の公演履歴：TEST ACT appeared alongside a metal band at an old event.</p>");
+    return;
+  }
+
   if (request.url === "/non-heavy-event") {
     response.setHeader("Content-Type", "text/html; charset=utf-8");
     response.end("<title>wave to earth - the pieces tour</title><p>Korean indie band wave to earth 2099-01-02 東京都 TEST HALL</p>");
@@ -189,6 +195,7 @@ const server = createServer(async (request, response) => {
       : receivedRequest.body.model === "member-alias-duplicate-model" ? "member-alias-duplicate-event"
         : receivedRequest.body.model === "baseball-event-model" ? "baseball-event"
         : receivedRequest.body.model === "undated-kit-duplicate-model" ? "undated-kit-event"
+          : receivedRequest.body.model === "historical-scope-model" ? "historical-metal-event"
           : receivedRequest.body.model === "talk-event-model" ? "talk-event"
         : receivedRequest.body.model === "reggae-model" ? "reggae-event"
         : receivedRequest.body.model === "non-heavy-model" ? "non-heavy-event"
@@ -198,13 +205,29 @@ const server = createServer(async (request, response) => {
                   : ["ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model) ? "ambiguous-japan-event"
                     : ["explicit-pop-model", "explicit-pop-rock-model"].includes(receivedRequest.body.model) ? "explicit-pop-event" : "official-event";
     const promptSourceUrl = receivedRequest.body.messages[1].content.match(
-      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event|talk-event|reggae-event)/,
+      /http:\/\/127\.0\.0\.1:\d+\/(?:official-event(?:-\d+)?|split-date-event|baseball-event|undated-kit-event|non-heavy-event|corrupt-event|foreign-only-event|wrong-location-event|ambiguous-japan-event|explicit-pop-event|talk-event|reggae-event|historical-metal-event)/,
     )?.[0];
     const sourceUrl = `http://127.0.0.1:${server.address().port}/${sourcePath}`;
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "talk-event-model"
+    const candidate = receivedRequest.body.model === "historical-scope-model"
+      ? {
+          id: "test-act-history-metal-2099-01-02",
+          artists: ["TEST ACT"],
+          tourName: null,
+          date: "2099-01-02",
+          prefecture: "東京都",
+          venue: "TEST HALL",
+          genres: ["Heavy Metal"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "band_official",
+          sourceName: "TEST ACT official schedule",
+          confidence: "high",
+          reviewNotes: "fixture",
+        }
+      : receivedRequest.body.model === "talk-event-model"
       ? {
           id: "ito-masatsugu-talk-event-2099-12-15",
           artists: ["伊藤政則"],
@@ -857,6 +880,27 @@ try {
     "the malformed batch is not logged as complete before later batches run");
   assert.doesNotMatch(persistentMalformedReport, /detail=[^\n]*candidates/,
     "diagnostic details do not expose the model response body");
+  await writeFile(candidateFile, candidatesBeforeTimeout);
+
+  const historicalScopeInput = path.join(temp, "historical-scope-links.md");
+  await writeFile(historicalScopeInput, "#### Official artist page\n\n- TEST ACT official schedule\nhttp://127.0.0.1:" + port + "/historical-metal-event\n");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + historicalScopeInput, "--report=" + report, "--write"],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "historical-scope-model",
+      },
+    },
+  );
+  const historicalScopeReport = await readFile(report, "utf8");
+  assert.match(historicalScopeReport, /追加候補数: 0/, "an old metal-related appearance cannot establish the current event's scope");
+  assert.match(historicalScopeReport, /既知の対象アーティストも、ページ本文のメタル／ヘヴィ系根拠も確認できない/, "the report explains that only historical metal context was present");
   await writeFile(candidateFile, candidatesBeforeTimeout);
 
   const explicitPopInput = path.join(temp, "explicit-pop-links.md");

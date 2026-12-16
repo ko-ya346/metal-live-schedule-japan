@@ -489,15 +489,12 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     const needle = String(name).toLowerCase();
     if (!needle) return [];
     const contexts = [];
-    let position = 0;
-    let occurrences = 0;
-    while ((position = lowerSourceText.indexOf(needle, position)) >= 0 && occurrences < 8) {
+    const position = lowerSourceText.indexOf(needle);
+    if (position >= 0) {
       contexts.push(lowerSourceText.slice(
         Math.max(0, position - 600),
         position + needle.length + 600,
       ));
-      position += needle.length;
-      occurrences += 1;
     }
     return contexts;
   });
