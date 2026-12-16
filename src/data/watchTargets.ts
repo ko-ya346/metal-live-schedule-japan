@@ -65,6 +65,7 @@ export const priorityArtistKeywords = [
     "Tears Of Tragedy",
     "ASTERISM",
     "AINSEL",
+    "SAISEIGA",
     "兀突骨",
     "Gotsu Totsu Kotsu",
     "GOTSU TOTSU KOTSU",
@@ -100,6 +101,14 @@ export const priorityArtistSources: WatchSource[] = [
         region: "nationwide",
         priority: "high",
         notes: "人間椅子の公式ライブ情報。毎回確認する。",
+    },
+    {
+        name: "SAISEIGA official live",
+        url: "https://www.saiseiga.com/live/",
+        type: "band_official",
+        region: "nationwide",
+        priority: "high",
+        notes: "SAISEIGAの公式ライブ日程。既存候補アーティストの公演を確認する。",
     },
     {
         name: "兀突骨 eplus",
