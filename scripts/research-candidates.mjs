@@ -1458,7 +1458,7 @@ async function buildPageSummaries(sections) {
   const selections = [];
   const priorityArtistSourcePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
-  const domesticCandidatePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
+  const domesticCandidatePageBudget = Math.min(8, Math.ceil(maxTotalPages / 5));
 
   for (const section of sections) {
     if (!section.sourceName.includes("国内広域確認")) continue;
@@ -2452,7 +2452,7 @@ function buildPromptBatches(summaries, knownSummary, tokenBudget) {
 function buildReport({ sections, summaries, candidates, autoAdoptedCount, skipped, skippedReason, prompt, promptBatches, promptBatchTokenCounts, completedLlmBatchCount, failedLlmBatchIndex, candidateReview, diagnostics }) {
   const priorityArtistSourcePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
-  const domesticCandidatePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
+  const domesticCandidatePageBudget = Math.min(8, Math.ceil(maxTotalPages / 5));
   const pilotSourceNames = new Set([
     "仙台MACANA（国内広域確認）",
     "広島SECOND CRUTCH（国内広域確認）",
@@ -2478,6 +2478,17 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     if (summaries.length >= maxTotalPages) return "全体ページ上限";
     return "重複URLまたは未選定";
   };
+  const failedPages = summaries.filter((item) => item.error);
+  const reportUrl = (value) => {
+    try {
+      const url = new URL(value);
+      url.search = "";
+      url.hash = "";
+      return url.toString();
+    } catch {
+      return String(value).slice(0, 500);
+    }
+  };
   const lines = [
     "# 候補自動生成レポート (" + today + ")",
     "",
@@ -2493,6 +2504,12 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- 独立レビューで除外した件数: " + diagnostics.qaRejected,
     "- 要約対象ページ数: " + summaries.length,
     "- 要約ページ取得失敗数: " + summaries.filter((item) => item.error).length,
+    ...(failedPages.length ? [
+      "",
+      "## ページ取得失敗",
+      "",
+      ...failedPages.map((page) => `- ${page.sourceName}: ${reportUrl(page.url)} — ${page.error}`),
+    ] : []),
     "- リンク候補ゼロのソース数: " + sections.filter((section) => section.entries.length === 0 && !section.error).length,
     "- リンク収集失敗ソース数: " + sections.filter((section) => section.error).length,
     "- プロンプトモード: " + promptMode,
@@ -2751,7 +2768,8 @@ async function main() {
   const sections = parseResearchSections(markdown);
   console.error(`[candidate-collection] stage=page_summary status=start sources=${sections.length}`);
   const summaries = await buildPageSummaries(sections);
-  console.error(`[candidate-collection] stage=page_summary status=complete pages=${summaries.length}`);
+  const pageFetchFailures = summaries.filter((summary) => summary.error);
+  console.error(`[candidate-collection] stage=page_summary status=complete pages=${summaries.length} failures=${pageFetchFailures.length}`);
   const knownIds = buildKnownIdSet();
   const knownSummary = getKnownSummary();
   const knownArtistNames = new Set(
