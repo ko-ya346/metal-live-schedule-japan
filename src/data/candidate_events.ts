@@ -25019,6 +25019,181 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
         "reviewedAt": null
+    },
+
+    {
+        "id": "coldrain-2027-03-30-tohoku-sendai",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-03-30",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "MACANA",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceType": "band_official",
+        "sourceName": "coldrain official website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": null
+    },
+    {
+        "id": "coldrain-2027-03-31-tohoku-morioka",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-03-31",
+        "endDate": null,
+        "prefecture": "岩手県",
+        "venue": "CLUBCHANGE WAVE",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceType": "band_official",
+        "sourceName": "coldrain official website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": null
+    },
+    {
+        "id": "coldrain-2027-04-02-tohoku-akita",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-02",
+        "endDate": null,
+        "prefecture": "秋田県",
+        "venue": "Club SWINDLE",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceType": "band_official",
+        "sourceName": "coldrain official website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": null
+    },
+    {
+        "id": "coldrain-2027-04-03-tohoku-aomori",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-03",
+        "endDate": null,
+        "prefecture": "青森県",
+        "venue": "Quarter",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceType": "band_official",
+        "sourceName": "coldrain official website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": null
+    },
+    {
+        "id": "coldrain-2027-04-05-tohoku-yamagata",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-05",
+        "endDate": null,
+        "prefecture": "山形県",
+        "venue": "ミュージック昭和SESSION",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceType": "band_official",
+        "sourceName": "coldrain official website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": null
+    },
+    {
+        "id": "coldrain-2027-04-06-tohoku-koriyama",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-06",
+        "endDate": null,
+        "prefecture": "福島県",
+        "venue": "#9",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "sourceType": "band_official",
+        "sourceName": "coldrain official website",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "review_needed",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "collectedAt": "2026-12-17",
+        "reviewedAt": null
     }
 
 ];
