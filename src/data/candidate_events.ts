@@ -25019,6 +25019,56 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
         "reviewedAt": null
-    }
-
+    },
+    {
+        id: "cry-2026-12-26-058b843b-2d3e8952",
+        artists: [
+            "CRY",
+        ],
+        tourName: null,
+        date: "2026-12-26",
+        endDate: null,
+        prefecture: "大阪府",
+        venue: "心斎橋CLAPPER",
+        genres: [
+            "Heavy Metal",
+        ],
+        isInternational: false,
+        ticketUrl: null,
+        ticketLinks: [
+                        {
+                provider: "other",
+                url: "https://t-dv.com/cryzxmas26",
+                affiliateUrl: null,
+                price: 1000,
+                saleStartsAt: "2026-12-08",
+                saleStatus: "on_sale",
+                saleEndsAt: "2026-12-26",
+                priority: 1,
+            },
+                        {
+                provider: "other",
+                url: "https://t-dv.com/cryzxmas26",
+                affiliateUrl: null,
+                price: 2000,
+                saleStartsAt: "2026-12-08",
+                saleStatus: "on_sale",
+                saleEndsAt: "2026-12-26",
+                priority: 1,
+            },
+        ],
+        imageUrl: "https://storage.googleapis.com/ticketdive/ogp.webp",
+        organizerName: null,
+        organizerUrl: null,
+        officialUrl: null,
+        sourceUrl: "https://t-dv.com/cryzxmas26",
+        sourceType: "ticket",
+        sourceName: "TicketDive",
+        confidence: "medium",
+        eventStatus: "scheduled",
+        reviewStatus: "review_needed",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 CRYは金属系バンドとして認識されていますが、イベントのジャンルが明示されていません。",
+        collectedAt: "2026-12-17",
+        reviewedAt: null,
+    },
 ];
