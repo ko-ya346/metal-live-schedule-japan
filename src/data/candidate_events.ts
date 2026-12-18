@@ -25194,6 +25194,56 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
         "collectedAt": "2026-12-17",
         "reviewedAt": null
-    }
-
+    },
+    {
+        id: "cry-2026-12-26-058b843b-2d3e8952",
+        artists: [
+            "CRY",
+        ],
+        tourName: null,
+        date: "2026-12-26",
+        endDate: null,
+        prefecture: "大阪府",
+        venue: "心斎橋CLAPPER",
+        genres: [
+            "Heavy Metal",
+        ],
+        isInternational: false,
+        ticketUrl: null,
+        ticketLinks: [
+                        {
+                provider: "other",
+                url: "https://t-dv.com/cryzxmas26",
+                affiliateUrl: null,
+                price: 1000,
+                saleStartsAt: "2026-12-08",
+                saleStatus: "on_sale",
+                saleEndsAt: "2026-12-26",
+                priority: 1,
+            },
+                        {
+                provider: "other",
+                url: "https://t-dv.com/cryzxmas26",
+                affiliateUrl: null,
+                price: 2000,
+                saleStartsAt: "2026-12-08",
+                saleStatus: "on_sale",
+                saleEndsAt: "2026-12-26",
+                priority: 1,
+            },
+        ],
+        imageUrl: "https://storage.googleapis.com/ticketdive/ogp.webp",
+        organizerName: null,
+        organizerUrl: null,
+        officialUrl: null,
+        sourceUrl: "https://t-dv.com/cryzxmas26",
+        sourceType: "ticket",
+        sourceName: "TicketDive",
+        confidence: "medium",
+        eventStatus: "scheduled",
+        reviewStatus: "review_needed",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 CRYZは国内金属バンドですが、イベントのジャンルが明示されていないため対象範囲要確認: イベントページに金属ジャンルの明示または出演アーティストのジャンル情報が必要",
+        collectedAt: "2026-12-19",
+        reviewedAt: null,
+    },
 ];
