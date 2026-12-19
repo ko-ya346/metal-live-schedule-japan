@@ -833,6 +833,16 @@ function isKnownEvent(candidate, knownEvents, summaries) {
       (knownTitle.includes(candidateTitle) || candidateTitle.includes(knownTitle));
     if (sameScheduleSlot && titlesClearlyMatch) return true;
 
+    // Models sometimes omit venue/location for an event already in the
+    // calendar. Require the shared artist, overlapping date, and matching
+    // event title before treating that incomplete proposal as a duplicate.
+    if (
+      !candidateVenue &&
+      !candidatePrefecture &&
+      titlesClearlyMatch &&
+      hasSharedArtist(candidateArtists, knownEvent.artists)
+    ) return true;
+
     if (hasSharedArtist(candidateArtists, knownEvent.artists)) {
       if (isSameVenue(candidateVenue, knownEvent.venue)) return true;
       return Boolean(candidatePrefecture && candidatePrefecture === knownEvent.prefecture);
