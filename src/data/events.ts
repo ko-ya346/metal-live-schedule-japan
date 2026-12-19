@@ -14635,6 +14635,38 @@ const realEvents: Event[] = [
         "updatedAt": "2026-12-06"
     },
     {
+        "id": "sex-machineguns-2027-women-festival-koenji-2027-02-22",
+        "artists": ["SEX MACHINEGUNS"],
+        "tourName": "2027 SEX MACHINEGUNS 女祭り",
+        "date": "2027-02-22",
+        "prefecture": "東京都",
+        "venue": "高円寺Club ROOTS!",
+        "genres": ["Heavy Metal"],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "http://sexmachineguns.smg-fire.com/?p=4161",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-20",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "sex-machineguns-2027-men-festival-koenji-2027-02-23",
+        "artists": ["SEX MACHINEGUNS"],
+        "tourName": "2027 SEX MACHINEGUNS 男祭り",
+        "date": "2027-02-23",
+        "prefecture": "東京都",
+        "venue": "高円寺Club ROOTS!",
+        "genres": ["Heavy Metal"],
+        "isInternational": false,
+        "ticketUrl": null,
+        "officialUrl": "http://sexmachineguns.smg-fire.com/?p=4165",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-20",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
         "id": "crystal-lake-solaris-2027-02-23-osaka",
         "artists": [
             "Crystal Lake"
