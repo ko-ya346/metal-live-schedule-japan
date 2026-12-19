@@ -15777,6 +15777,27 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-19",
         updatedAt: "2026-12-19",
     },
+    {
+        id: "rock-beats-cancer-presents-rock-2026-12-28-tokyo",
+        artists: [
+            "LOUDNESS",
+            "Akira Evolution",
+            "影山ヒロノブ（LAZY/JAM Project）",
+            "e-ZUKA（GRANRODEO）",
+        ],
+        tourName: "ROCK BEATS CANCER presents ROCK ～The Elements that Shaped Akira Takasaki～",
+        date: "2026-12-28",
+        prefecture: "東京都",
+        venue: "EX THEATER ROPPONGI",
+        genres: ["Heavy Metal", "Hard Rock"],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/sf/detail/4650130001-P0030001P021001",
+        officialUrl: "https://www.creativeman.co.jp/event/rbc-presents-rock/",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-19",
+        publishedAt: "2026-12-19",
+        updatedAt: "2026-12-19",
+    },
 ]; 
 
 export const publishedEvents = realEvents;
