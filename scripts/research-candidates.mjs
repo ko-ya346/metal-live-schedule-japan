@@ -10,7 +10,7 @@ import { publishedEvents } from "../src/data/events.ts";
 import { canFetchUrl } from "./lib/robots-policy.mjs";
 import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
 import { selectVisitingAnnouncementEntries } from "./lib/visiting-announcement-selection.mjs";
-import { hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
+import { hasArtistNameEvidence, hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 import {
   scheduledArtistNames,
   scheduledEntityKeywords,
@@ -364,7 +364,6 @@ function hasKnownVenuePrefecture(candidate) {
 
 function getSameEventSupportText(candidate, summaries) {
   if (!candidate.date || !candidate.venue) return "";
-  const artistNames = candidate.artists.map((artist) => normalizeForMatch(artist));
   const venue = normalizeForMatch(candidate.venue);
   return summaries
     .filter((summary) => !summary.error)
@@ -377,7 +376,7 @@ function getSameEventSupportText(candidate, summaries) {
       const normalizedText = normalizeForMatch(text);
       return hasExplicitDateEvidence(text, candidate.date) &&
         normalizedText.includes(venue) &&
-        artistNames.some((artist) => artist.length >= 2 && normalizedText.includes(artist));
+        candidate.artists.some((artist) => hasArtistNameEvidence(text, artist));
     })
     .map((summary) => [
       summary.linkTitle, summary.title, summary.description,
@@ -451,14 +450,14 @@ function getAutoAdoptionEvidence(candidate, summaries, knownArtistNames) {
     source.bodyText,
     getSameEventSupportText(candidate, summaries),
   ].filter(Boolean).join(" "));
-  const requiredFieldsMatch = sourceText.includes(normalizeForMatch(matchedKnownArtist)) &&
+  const requiredFieldsMatch = hasArtistNameEvidence(sourceText, matchedKnownArtist) &&
     hasExplicitDateEvidence(sourceText, candidate.date) &&
     sourceText.includes(normalizeForMatch(candidate.prefecture)) &&
     sourceText.includes(normalizeForMatch(candidate.venue));
   if (!requiredFieldsMatch) return null;
 
   const verifiedArtists = candidate.artists.filter((artist) =>
-    sourceText.includes(normalizeForMatch(artist)),
+    hasArtistNameEvidence(sourceText, artist),
   );
   return { sourceType: candidate.sourceType, sourceUrl: candidate.sourceUrl, sourceText, verifiedArtists };
 }
@@ -485,6 +484,14 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
   const supportText = getSameEventSupportText(candidate, summaries);
   const groundedSourceText = [sourceText, supportText].filter(Boolean).join(" ");
   const lowerSourceText = groundedSourceText.toLowerCase();
+  const unsupportedShortArtist = candidate.artists.find((artist) => {
+    const normalizedArtist = normalizeForMatch(artist);
+    return /^[a-z0-9]{1,4}$/.test(normalizedArtist) &&
+      !hasArtistNameEvidence(groundedSourceText, artist);
+  });
+  if (unsupportedShortArtist) {
+    return "根拠ページに候補アーティスト名の独立した一致がない（" + unsupportedShortArtist + "）";
+  }
   const candidateNames = [...candidate.artists, candidate.tourName].filter(Boolean);
   const eventContexts = candidateNames.flatMap((name) => {
     const needle = String(name).toLowerCase();
