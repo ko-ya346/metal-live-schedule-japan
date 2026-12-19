@@ -25194,6 +25194,47 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
         "collectedAt": "2026-12-17",
         "reviewedAt": null
-    }
-
+    },
+    {
+        id: "44magnum-2026-12-21-dcf8f596-a566cc06",
+        artists: [
+            "44MAGNUM",
+        ],
+        tourName: "44MAGNUM -CLUB GIG CIRCUIT 2026-（振替公演）",
+        date: "2026-12-21",
+        endDate: null,
+        prefecture: "神奈川県",
+        venue: "新横浜NEW SIDE BEACH!!",
+        genres: [
+            "Heavy Metal",
+            "Hard Rock",
+        ],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/sf/detail/4616390001-P0030001P021001",
+        ticketLinks: [
+            {
+                provider: "eplus",
+                url: "https://eplus.jp/sf/detail/4616390001-P0030001P021001",
+                affiliateUrl: null,
+                price: null,
+                saleStartsAt: "2026-10-31",
+                saleStatus: "on_sale",
+                saleEndsAt: "2026-12-20",
+                priority: 1,
+            },
+        ],
+        imageUrl: null,
+        organizerName: null,
+        organizerUrl: null,
+        officialUrl: "https://www.44magnum2001.com/",
+        sourceUrl: "https://eplus.jp/sf/detail/4616390001-P0030001P021001",
+        sourceType: "ticket",
+        sourceName: "イープラス",
+        confidence: "high",
+        eventStatus: "scheduled",
+        reviewStatus: "published",
+        reviewNotes: "Codex確認: 公式サイトで44MAGNUM CLUB GIG CIRCUIT 2026を確認。イープラスで振替公演の日付・会場・開場/開演を確認。チケットページの価格は未確認のため未記載。公開反映はこのPRの人間マージ後。",
+        collectedAt: "2026-12-19",
+        reviewedAt: "2026-12-19",
+    },
 ];
