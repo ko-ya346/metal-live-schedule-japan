@@ -1173,9 +1173,10 @@ function extractContextSnippets(text, keywords, snippetLimit = maxSnippets, wind
   const snippets = [];
   const seen = new Set();
   const relevantKeywords = [...new Set(keywords.map(compactText).filter(Boolean))];
-  const dateMatches = normalizedText.matchAll(
-    /(?:20\d{2}[./年-]\s?\d{1,2}[./月-]\s?\d{1,2}|\d{1,2}[./月]\s?\d{1,2})/g,
-  );
+  const datePattern = /(?:20\d{2}[./年-]\s?\d{1,2}[./月-]\s?\d{1,2}|20\d{2}\s+\d{1,2}[./]\s?\d{1,2}|\d{1,2}[./月]\s?\d{1,2})/g;
+  const allDateMatches = [...normalizedText.matchAll(datePattern)];
+  const yearQualifiedDateMatches = allDateMatches.filter((match) => /^20\d{2}/.test(match[0]));
+  const dateMatches = yearQualifiedDateMatches.length > 0 ? yearQualifiedDateMatches : allDateMatches;
 
   for (const match of dateMatches) {
     if (snippets.length >= snippetLimit) {
