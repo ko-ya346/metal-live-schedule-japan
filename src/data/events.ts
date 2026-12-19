@@ -15682,7 +15682,7 @@ const realEvents: Event[] = [
         updatedAt: "2026-12-19",
     },
     {
-        id: "zilqy-tour-2027-03-愛知県",
+        id: "zilqy-tour-2027-04-03-nagoya",
         artists: ["Zilqy", "DEVILOOF"],
         tourName: "Tour 2027 Duality - External Riot",
         date: "2027-04-03",
@@ -15698,7 +15698,7 @@ const realEvents: Event[] = [
         updatedAt: "2026-12-19",
     },
     {
-        id: "zilqy-tour-2027-04-愛知県",
+        id: "zilqy-tour-2027-04-04-nagoya",
         artists: ["Zilqy"],
         tourName: "Tour 2027 Duality - Internal Riot",
         date: "2027-04-04",
@@ -15714,7 +15714,7 @@ const realEvents: Event[] = [
         updatedAt: "2026-12-19",
     },
     {
-        id: "zilqy-tour-2027-10-大阪府",
+        id: "zilqy-tour-2027-04-10-osaka",
         artists: ["Zilqy", "Sable Hills"],
         tourName: "Tour 2027 Duality - External Riot",
         date: "2027-04-10",
@@ -15730,7 +15730,7 @@ const realEvents: Event[] = [
         updatedAt: "2026-12-19",
     },
     {
-        id: "zilqy-tour-2027-11-大阪府",
+        id: "zilqy-tour-2027-04-11-osaka",
         artists: ["Zilqy"],
         tourName: "Tour 2027 Duality - Internal Riot",
         date: "2027-04-11",
@@ -15746,7 +15746,7 @@ const realEvents: Event[] = [
         updatedAt: "2026-12-19",
     },
     {
-        id: "zilqy-tour-2027-28-東京都",
+        id: "zilqy-tour-2027-04-28-tokyo",
         artists: ["Zilqy", "KOIAI"],
         tourName: "Tour 2027 Duality - External Riot",
         date: "2027-04-28",
@@ -15762,7 +15762,7 @@ const realEvents: Event[] = [
         updatedAt: "2026-12-19",
     },
     {
-        id: "zilqy-tour-2027-30-東京都",
+        id: "zilqy-tour-2027-04-30-tokyo",
         artists: ["Zilqy"],
         tourName: "Tour 2027 Duality - Internal Riot",
         date: "2027-04-30",
