@@ -15860,6 +15860,458 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-19",
         updatedAt: "2026-12-19",
     },
+    {
+        "id": "coldrain-2027-08-02-chiba",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-02",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "千葉LOOK",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-08-04-kanagawa",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-04",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "横浜ベイホール",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-08-11-niigata",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-11",
+        "endDate": null,
+        "prefecture": "新潟県",
+        "venue": "NIIGATA LOTS",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-08-12-toyama",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-12",
+        "endDate": null,
+        "prefecture": "富山県",
+        "venue": "富山SoulPower",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-08-17-kumamoto",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-17",
+        "endDate": null,
+        "prefecture": "熊本県",
+        "venue": "熊本B.9 V1",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-08-19-fukuoka",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-19",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "UNITEDLAB",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-08-24-kagawa",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-24",
+        "endDate": null,
+        "prefecture": "香川県",
+        "venue": "高松DIME",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-08-28-miyagi",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-08-28",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "SENDAI GIGS",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-02-ibaraki",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-02",
+        "endDate": null,
+        "prefecture": "茨城県",
+        "venue": "水戸ライトハウス",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-09-gifu",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-09",
+        "endDate": null,
+        "prefecture": "岐阜県",
+        "venue": "岐阜 CLUB ROOTS",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-11-kyoto",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-11",
+        "endDate": null,
+        "prefecture": "京都府",
+        "venue": "KYOTO MUSE",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-12-nara",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-12",
+        "endDate": null,
+        "prefecture": "奈良県",
+        "venue": "EVANS CASTLE HALL",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-19-hiroshima",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-19",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "BLUE LIVE HIROSHIMA",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-20-yamaguchi",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-20",
+        "endDate": null,
+        "prefecture": "山口県",
+        "venue": "周南RISING HALL",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-25-hokkaido-1",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-25",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌PENNY LANE24",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-09-26-hokkaido-2",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-09-26",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌PENNY LANE24",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-10-02-osaka",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-10-02",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "なんばHATCH",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-2027-10-03-aichi",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "20TH ANNIVERSARY TOUR",
+        "date": "2027-10-03",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "COMTEC PORTBASE",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/news/20th-anniversary-tour-%E9%96%8B%E5%82%AC%E6%B1%BA%E5%AE%9A",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
+    {
+        "id": "coldrain-nrom-2027-10-09-makuhari-messe",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "coldrain 20TH ANNIVERSARY ONE MAN LIVE N.R.O.M AT 幕張メッセ",
+        "date": "2027-10-09",
+        "prefecture": "千葉県",
+        "venue": "幕張メッセ 国際展示場4・5ホール",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/coldrain-20th/",
+        "officialUrl": "https://www.sonymusic.co.jp/artist/coldrain/info/589259",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-20",
+        "publishedAt": "2026-12-20",
+        "updatedAt": "2026-12-20"
+    },
 ]; 
 
 export const publishedEvents = realEvents;
