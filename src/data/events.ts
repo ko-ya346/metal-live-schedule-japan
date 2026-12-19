@@ -15659,6 +15659,28 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-17",
         updatedAt: "2026-12-17",
     },
+    {
+        id: "44magnum-2026-12-21-dcf8f596-a566cc06",
+        artists: [
+            "44MAGNUM",
+        ],
+        tourName: "44MAGNUM -CLUB GIG CIRCUIT 2026-（振替公演）",
+        date: "2026-12-21",
+        prefecture: "神奈川県",
+        venue: "新横浜NEW SIDE BEACH!!",
+        genres: [
+            "Heavy Metal",
+            "Hard Rock",
+        ],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/sf/detail/4616390001-P0030001P021001",
+        imageUrl: null,
+        officialUrl: "https://www.44magnum2001.com/",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-19",
+        publishedAt: "2026-12-19",
+        updatedAt: "2026-12-19",
+    },
 ]; 
 
 export const publishedEvents = realEvents;
