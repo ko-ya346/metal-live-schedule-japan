@@ -24556,10 +24556,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-08-04-kanagawa",
@@ -24583,10 +24583,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-08-11-niigata",
@@ -24610,10 +24610,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-08-12-toyama",
@@ -24637,10 +24637,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-08-17-kumamoto",
@@ -24664,10 +24664,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-08-19-fukuoka",
@@ -24691,10 +24691,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-08-24-kagawa",
@@ -24718,10 +24718,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-08-28-miyagi",
@@ -24745,10 +24745,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-02-ibaraki",
@@ -24772,10 +24772,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-09-gifu",
@@ -24799,10 +24799,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-11-kyoto",
@@ -24826,10 +24826,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-12-nara",
@@ -24853,10 +24853,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-19-hiroshima",
@@ -24880,10 +24880,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-20-yamaguchi",
@@ -24907,10 +24907,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-25-hokkaido-1",
@@ -24934,10 +24934,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-09-26-hokkaido-2",
@@ -24961,10 +24961,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-10-02-osaka",
@@ -24988,10 +24988,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
     {
         "id": "coldrain-2027-10-03-aichi",
@@ -25015,10 +25015,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
+        "reviewStatus": "published",
         "reviewNotes": "open-weightのmetals-review:8bが公式ツアー告知から18日程を抽出。独立QAのqwen3:8bは全18日程を照合し、千葉公演の会場名が候補出力で「LOOK」と省略された点を指摘。ジャンルはソニーミュージック公式記事でラウドロックと記載。Codexが千葉の会場名と公式URLを一次情報に照らして修正。ツアー年は公式告知の2027年開催情報に基づく。チケット詳細は公式発表待ち。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-20"
     },
 
     {
