@@ -5,11 +5,16 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
+import { hasArtistNameEvidence, hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
 import { selectVisitingAnnouncementEntries } from "./lib/visiting-announcement-selection.mjs";
 
 const exec = promisify(execFile);
+assert.equal(hasArtistNameEvidence("CRYZ Xmas’26", "CRY"), false, "a short artist name cannot match a longer Latin name");
+assert.equal(hasArtistNameEvidence("CRY Xmas’26", "CRY"), true, "short artist names match when separated");
+assert.equal(hasArtistNameEvidence("U.D.O. live schedule", "UDO"), true, "short names allow punctuation separators");
+assert.equal(hasArtistNameEvidence("crystal lake", "cry"), false, "short names do not match inside unrelated words");
+
 const announcementItems = [
   { section: { sourceName: "Club Citta NEWS" }, entry: { title: "2026.11.28 公演情報 4/14,15 TX2 初来日公演決定！", url: "https://clubcitta.co.jp/information/450" }, score: 30, sectionIndex: 0, entryIndex: 1 },
   { section: { sourceName: "CHROSH ticket shop" }, entry: { title: "SATAN来日公演2日通し券", url: "https://chrosh.theshop.jp/items/133737080" }, score: 80, sectionIndex: 1, entryIndex: 0 },
@@ -1208,7 +1213,7 @@ try {
   }
   for (const [fixtureModel, eventPath, expectedReason] of [
     ["talk-event-model", "talk-event", /トーク・講演等のイベント/],
-    ["reggae-model", "reggae-event", /Pop等の明示的な非ヘヴィ系/],
+    ["reggae-model", "reggae-event", /(?:Pop等の明示的な非ヘヴィ系|候補アーティスト名の独立した一致がない)/],
   ]) {
     const input = path.join(temp, fixtureModel + "-links.md");
     await writeFile(input,
