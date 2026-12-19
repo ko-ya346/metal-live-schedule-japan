@@ -15798,6 +15798,22 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-19",
         updatedAt: "2026-12-19",
     },
+    {
+        id: "kinnikushoujotai-ensoku-2027-02-18-zepp-shinjuku",
+        artists: ["筋肉少女帯", "えんそく"],
+        tourName: "筋少とえんそくで遠足に行こう！",
+        date: "2027-02-18",
+        prefecture: "東京都",
+        venue: "Zepp Shinjuku",
+        genres: ["Heavy Metal"],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/sf/detail/0167710001-P0030198P021001?P1=0817",
+        officialUrl: "https://king-show.net/",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-19",
+        publishedAt: "2026-12-19",
+        updatedAt: "2026-12-19",
+    },
 ]; 
 
 export const publishedEvents = realEvents;
