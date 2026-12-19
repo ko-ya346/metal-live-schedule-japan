@@ -9944,6 +9944,20 @@ const realEvents: Event[] = [
         updatedAt: "2026-10-16",
     },
     {
+        id: "frozen-crown-2027-03-20-osaka-sunhall",
+        artists: ["FROZEN CROWN"],
+        tourName: "FROZEN CROWN 大阪単独公演 2027",
+        date: "2027-03-20",
+        prefecture: "大阪府",
+        venue: "Shinsaibashi SUNHALL",
+        genres: ["Power Metal", "Heavy Metal"],
+        isInternational: true,
+        ticketUrl: null,
+        officialUrl: "https://www.marquee.co.jp/avalon_new/legends_of_avalon_2027/",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-20",
+    },
+    {
         id: "legends-of-avalon-2027-kanagawa-club-citta",
         artists: [
             "FROZEN CROWN",
