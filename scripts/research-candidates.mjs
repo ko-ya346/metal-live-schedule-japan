@@ -1667,7 +1667,7 @@ function extractJsonObject(value) {
     const end = trimmed.lastIndexOf("}");
 
     if (start === -1 || end === -1 || end <= start) {
-      throw new Error("LLM response did not contain JSON");
+      throw new SyntaxError("LLM response did not contain JSON");
     }
 
     return JSON.parse(trimmed.slice(start, end + 1));
