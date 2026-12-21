@@ -15,12 +15,9 @@ mkdir -p "$state_dir" "$runs_dir"
 exec 9>"$state_dir/candidate-collection.lock"
 flock -n 9 || exit 0
 
-pending_pr="$(gh pr list --repo "$repo" --state open --base main --limit 100 \
-  --json number,headRefName,createdAt \
-  --jq '[.[] | select(.headRefName | startswith("automated-candidates"))] | sort_by(.createdAt) | last | .number // empty')"
-if [[ -n "$pending_pr" ]]; then
-  echo "Candidate PR #$pending_pr is awaiting review; collection skipped."
-  systemctl --user try-restart metals-candidate-review.service || true
+handoff_branch="automated-candidates-ubuntu-inbox"
+if git -C "$source_repo" ls-remote --exit-code --heads origin "refs/heads/$handoff_branch" >/dev/null 2>&1; then
+  echo "Candidate handoff branch exists; waiting for its GitHub Actions PR handoff. Collection skipped."
   exit 0
 fi
 
@@ -113,24 +110,8 @@ node ops/ubuntu/check-github-mentions.mjs candidate-pr.md
 
 git config user.name "metals-calendar-openweight"
 git config user.email "metals-calendar-openweight@users.noreply.github.com"
-git add src/data/candidate_events.ts src/data/events.ts
+git add src/data/candidate_events.ts src/data/events.ts candidate-report.md candidate-pr.md
 git commit -m "data: add open-weight candidate events"
-git push -u origin "$branch"
-
-
-
-pr_url="$(gh pr create --repo "$repo" --base main --head "$branch" \
-  --title "候補イベントを追加する $today" --body-file candidate-pr.md)"
-echo "$pr_url"
-
-if grep -Fq "Codex確認要（" candidate-report.md; then
-  codex_label="needs-codex-review"
-  if ! gh label list --repo "$repo" --limit 100 --json name --jq '.[].name' | grep -Fxq "$codex_label"; then
-    gh label create "$codex_label" --repo "$repo" --color "6f42c1" \
-      --description "Codex must verify candidate facts or scope flagged by the independent open-weight reviewer."
-  fi
-  gh pr edit "$pr_url" --repo "$repo" --add-label "$codex_label"
-fi
-
-systemctl --user restart metals-candidate-review.service
+git push origin "HEAD:refs/heads/$handoff_branch"
+echo "Candidate handoff pushed to $handoff_branch; GitHub Actions will validate and open the PR."
 

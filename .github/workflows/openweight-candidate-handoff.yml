@@ -1,0 +1,70 @@
+name: Open-weight candidate handoff
+
+on:
+  push:
+    branches: [automated-candidates-ubuntu-inbox]
+  schedule:
+    - cron: "*/15 * * * *"
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: openweight-candidate-handoff
+  cancel-in-progress: false
+
+jobs:
+  open-review-pr:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check for pending handoff
+        id: inbox
+        run: |
+          branch="automated-candidates-ubuntu-inbox"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            git fetch origin "$branch"
+            git checkout FETCH_HEAD
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate candidate handoff
+        if: steps.inbox.outputs.exists == 'true'
+        run: |
+          npm ci
+          npm run data:validate
+          npm run copy:check
+          npm run build
+      - name: Create candidate review PR
+        if: steps.inbox.outputs.exists == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          branch="automated-candidates-ubuntu-inbox"
+          pr_url="$(gh pr list --repo "$GH_REPO" --state open --head "$branch" --json url --jq '.[0].url // empty')"
+          if [ -z "$pr_url" ]; then
+            today="$(TZ=Asia/Tokyo date +%Y-%m-%d)"
+            pr_url="$(gh pr create --repo "$GH_REPO" --base main --head "$branch" --title "候補イベントを追加する $today" --body-file candidate-pr.md)"
+          fi
+          echo "Candidate review PR: $pr_url" >> "$GITHUB_STEP_SUMMARY"
+          if grep -Fq "Codex確認要（" candidate-report.md; then
+            gh pr edit "$pr_url" --repo "$GH_REPO" --add-label needs-codex-review || true
+          fi
+  clean-closed-handoff:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'automated-candidates-ubuntu-inbox'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete completed inbox branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh api --method DELETE "repos/$GH_REPO/git/refs/heads/automated-candidates-ubuntu-inbox" || true
