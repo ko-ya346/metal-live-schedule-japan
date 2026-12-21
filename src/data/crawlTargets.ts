@@ -255,6 +255,18 @@ export const crawlTargets: CrawlTarget[] = [
         broadDiscovery: true,
     },
     {
+        id: "rockateria-sendai",
+        name: "ROCKATERIA Sendai",
+        type: "venue",
+        url: "https://rockateria.net/schedule/",
+        region: "other",
+        enabled: true,
+        priority: "high",
+        notes: "Official monthly schedule for ROCKATERIA in Sendai. Includes heavy acts such as DOOM and GASTUNK; inspect all listed co-performers for future Tohoku shows.",
+        lastCheckedAt: null,
+        broadDiscovery: true,
+    },
+    {
         id: "hiroshima-second-crutch",
         name: "広島SECOND CRUTCH",
         type: "venue",
