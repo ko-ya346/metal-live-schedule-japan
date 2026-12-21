@@ -16312,6 +16312,52 @@ const realEvents: Event[] = [
         "publishedAt": "2026-12-20",
         "updatedAt": "2026-12-20"
     },
+    {
+        id: "candidate-2027-01-23-e5c260b9-35694786",
+        artists: [
+            "花冷え。",
+        ],
+        tourName: "花冷え。",
+        date: "2027-01-23",
+        prefecture: "東京都",
+        venue: "Shibuya Club Asia",
+        genres: [
+            "Loud Rock",
+            "Metalcore",
+            "Harajuku Core",
+        ],
+        isInternational: false,
+        ticketUrl: "http://hanabeemania.jp/",
+        imageUrl: null,
+        officialUrl: "https://www.sonymusic.co.jp/artist/hanabie/live/56095",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-21",
+        publishedAt: "2026-12-21",
+        updatedAt: "2026-12-21",
+    },
+    {
+        id: "candidate-2027-03-21-62625f53-24b23193",
+        artists: [
+            "花冷え。",
+        ],
+        tourName: "MEGA VEGAS 2027",
+        date: "2027-03-21",
+        prefecture: "兵庫県",
+        venue: "神戸ワールド記念ホール",
+        genres: [
+            "Loud Rock",
+            "Metalcore",
+            "Harajuku Core",
+        ],
+        isInternational: false,
+        ticketUrl: "https://eplus.jp/megavegas/",
+        imageUrl: null,
+        officialUrl: "https://www.sonymusic.co.jp/artist/hanabie/live/56083",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-21",
+        publishedAt: "2026-12-21",
+        updatedAt: "2026-12-21",
+    },
 ]; 
 
 export const publishedEvents = realEvents;
