@@ -1476,6 +1476,27 @@ async function buildPageSummaries(sections) {
   const priorityArtistSourcePageBudget = Math.min(4, Math.ceil(maxTotalPages / 10));
   const trackedSchedulePageBudget = Math.min(8, Math.ceil(maxTotalPages / 4));
   const domesticCandidatePageBudget = Math.min(8, Math.ceil(maxTotalPages / 5));
+  const monthlyScheduleEntries = entries
+    .filter((item) =>
+      item.section.sourceName.includes("\u56fd\u5185\u5e83\u57df\u78ba\u8a8d") &&
+      item.entry.title.toLowerCase().includes("official monthly schedule"),
+    )
+    .sort((left, right) => {
+      const leftPeriod = getRegionalEntryPeriod(left.entry, today);
+      const rightPeriod = getRegionalEntryPeriod(right.entry, today);
+      return (leftPeriod?.start ?? "9999-12-31").localeCompare(rightPeriod?.start ?? "9999-12-31") ||
+        left.sectionIndex - right.sectionIndex;
+    });
+
+  for (const item of monthlyScheduleEntries.slice(0, Math.min(4, maxTotalPages))) {
+    if (selections.length >= maxTotalPages || seenUrls.has(item.entry.url)) continue;
+    const sourceCount = sourceCounts.get(item.section.sourceName) ?? 0;
+    if (sourceCount >= pageLimitForSource(item.section.sourceName)) continue;
+
+    seenUrls.add(item.entry.url);
+    sourceCounts.set(item.section.sourceName, sourceCount + 1);
+    selections.push({ ...item, selectionReason: "monthly-schedule-reserve" });
+  }
 
   for (const section of sections) {
     if (!section.sourceName.includes("国内広域確認")) continue;
@@ -2734,7 +2755,7 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
       const formatPages = (items) => items.length
         ? items.map((page) => `${truncateText(page.linkTitle || page.title || "タイトルなし", 100)} — ${page.url}`).join("<br>")
         : "なし";
-      const regionalPages = pages.filter((page) => page.selectionReason === "regional-reserve");
+      const regionalPages = pages.filter((page) => ["regional-reserve", "monthly-schedule-reserve"].includes(page.selectionReason));
       const scoredPages = pages.filter((page) => page.selectionReason === "score");
       const reasons = new Map();
       for (const entry of section.entries) {
