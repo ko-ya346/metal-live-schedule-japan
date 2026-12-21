@@ -107,6 +107,26 @@ const curatedSources = [
   },
 ];
 
+const rockateriaTarget = crawlTargets.find((target) => target.id === "rockateria-sendai");
+const rockateriaMonthlySources = rockateriaTarget?.enabled
+  ? Array.from({ length: 4 }, (_, offset) => {
+      const [year, month] = today.split("-").map(Number);
+      const scheduleMonth = new Date(Date.UTC(year, month - 1 + offset, 1));
+      const scheduleYear = scheduleMonth.getUTCFullYear();
+      const scheduleMonthNumber = String(scheduleMonth.getUTCMonth() + 1).padStart(2, "0");
+      const url = new URL(rockateriaTarget.url);
+      url.searchParams.set("y", String(scheduleYear));
+      url.searchParams.set("month", scheduleMonthNumber);
+      return {
+        name: `ROCKATERIA ${scheduleYear}.${scheduleMonthNumber}`,
+        url: url.toString(),
+        region: rockateriaTarget.region,
+        maxLinks: 6,
+        broadDiscovery: true,
+      };
+    })
+  : [];
+
 const curatedSourceUrls = new Set(curatedSources.map((source) => source.url));
 const configuredWatchSourceUrls = new Set([
   ...promoterTicketSources.map((source) => source.url),
@@ -149,6 +169,7 @@ const sources = [
             : 4,
       broadDiscovery: target.broadDiscovery,
     })),
+  ...rockateriaMonthlySources,
 ];
 
 const regionLabels = {
@@ -423,6 +444,18 @@ function isRyzmOfficialScheduleRoot(source, url) {
   }
 }
 
+function isRockateriaMonthlySchedule(source) {
+  try {
+    const url = new URL(source.url);
+    return url.hostname === "rockateria.net" &&
+      url.pathname === "/schedule/" &&
+      url.searchParams.has("y") &&
+      url.searchParams.has("month");
+  } catch {
+    return false;
+  }
+}
+
 function isOfficialArtistScheduleRoot(source) {
   if (source.type !== "band_official") return false;
 
@@ -477,6 +510,18 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
             ? ["公式日程"]
             : matchedKeywords,
         officialScheduleEntry: officialScheduleEntry || recurringScheduleRoot,
+      });
+    }
+
+    if (
+      isRockateriaMonthlySchedule(source) &&
+      !candidates.some((candidate) => candidate.url === source.url)
+    ) {
+      candidates.unshift({
+        title: `${source.name} official monthly schedule`,
+        url: source.url,
+        matchedKeywords: ["official schedule"],
+        officialScheduleEntry: true,
       });
     }
 
