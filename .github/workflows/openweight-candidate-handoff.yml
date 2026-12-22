@@ -4,7 +4,7 @@ on:
   push:
     branches: [automated-candidates-ubuntu-inbox]
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/30 * * * *"
   pull_request:
     branches: [main]
     types: [closed]
@@ -27,17 +27,28 @@ jobs:
           ref: main
       - name: Check for pending handoff
         id: inbox
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           branch="automated-candidates-ubuntu-inbox"
           if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            git fetch origin "$branch"
-            git checkout FETCH_HEAD
+            pr_url="$(gh pr list --repo "$GH_REPO" --state open --head "$branch" --json url --jq '.[0].url // empty')"
+            if [ -n "$pr_url" ]; then
+              echo "needs_pr=false" >> "$GITHUB_OUTPUT"
+              echo "An open review PR already exists; validation skipped."
+            else
+              echo "needs_pr=true" >> "$GITHUB_OUTPUT"
+              git fetch origin "$branch"
+              git checkout FETCH_HEAD
+            fi
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "needs_pr=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Validate candidate handoff
-        if: steps.inbox.outputs.exists == 'true'
+        if: steps.inbox.outputs.needs_pr == 'true'
         run: |
           npm ci
           npm run data:validate
