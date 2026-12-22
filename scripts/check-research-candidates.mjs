@@ -230,7 +230,23 @@ const server = createServer(async (request, response) => {
     const groundedSourceUrl = isKnownBandCase || ["foreign-only-model", "wrong-location-model", "ambiguous-japan-model", "known-venue-location-model"].includes(receivedRequest.body.model)
       ? sourceUrl
       : promptSourceUrl ?? sourceUrl;
-    const candidate = receivedRequest.body.model === "numbered-pending-model"
+    const candidate = receivedRequest.body.model === "qa-reject-model"
+      ? {
+          id: "qa-reject-2099-01-02",
+          artists: ["TEST METAL"],
+          tourName: "TEST METAL JAPAN TOUR 2099",
+          date: "2099-01-02",
+          prefecture: "東京都",
+          venue: "東京 TEST HALL",
+          genres: ["Heavy Metal"],
+          isInternational: false,
+          sourceUrl: groundedSourceUrl,
+          sourceType: "promoter",
+          sourceName: "QA Reject Fixture",
+          confidence: "high",
+          reviewNotes: "fixture",
+        }
+      : receivedRequest.body.model === "numbered-pending-model"
       ? receivedRequest.body.messages[1].content.includes("One upcoming numbered live entry")
         ? {
             id: "saiseiga-numbered-2099-01-02",
@@ -526,12 +542,15 @@ const server = createServer(async (request, response) => {
     const reviewerIds = [...receivedRequest.body.messages[1].content.matchAll(/"id":"([^"]+)"/g)]
       .map((match) => match[1]);
     const isAmbiguousLocationReview = receivedRequest.body.messages[1].content.includes('"prefecture":"青森県"');
+    const isQaRejectReview = receivedRequest.body.messages[1].content.includes("\"sourceName\":\"QA Reject Fixture\"");
     const content = receivedRequest.body.model === "fixture-reviewer"
       ? JSON.stringify({
-          decision: isAmbiguousLocationReview ? "codex_review" : "supported",
+          decision: isAmbiguousLocationReview ? "codex_review" : isQaRejectReview ? "reject" : "supported",
           reason: isAmbiguousLocationReview
             ? "fixture QA: genre evidence is missing"
-            : reviewerIds.length > 0 ? "fixture reviewer passed" : "fixture reviewer received one candidate",
+            : isQaRejectReview
+              ? "fixture QA rejected the event"
+              : reviewerIds.length > 0 ? "fixture reviewer passed" : "fixture reviewer received one candidate",
         })
       : shouldReturnMalformedJson ? "{\"candidates\": [}" : JSON.stringify({ candidates: candidate ? [candidate] : [] });
     response.writeHead(200, { "Content-Type": "text/event-stream" });
@@ -600,6 +619,26 @@ try {
   assert.match(reportText, /独立QAモデル: fixture-reviewer/);
   assert.match(reportText, /test-metal-2099-01-02-[a-z0-9-]+/);
   assert.match(reportText, /supported: fixture reviewer passed/);
+
+  const qaRejectReport = path.join(temp, "qa-reject-report.md");
+  await run(
+    process.execPath,
+    ["--experimental-strip-types", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/research-candidates.mjs", "--input=" + input, "--report=" + qaRejectReport],
+    {
+      cwd: new URL("..", import.meta.url),
+      env: {
+        ...process.env,
+        OPENAI_API_KEY: "",
+        CANDIDATE_LLM_API_KEY: "",
+        CANDIDATE_LLM_BASE_URL: "http://127.0.0.1:" + port + "/v1",
+        CANDIDATE_LLM_MODEL: "qa-reject-model",
+        CANDIDATE_REVIEW_LLM_MODEL: "fixture-reviewer",
+      },
+    },
+  );
+  const qaRejectText = await readFile(qaRejectReport, "utf8");
+  assert.match(qaRejectText, /追加候補数: 0/, "an independent QA rejection is excluded");
+  assert.match(qaRejectText, /Open-weight QA reject — fixture QA rejected the event/, "the QA rejection is reported without crashing");
 
   const oversizedSummaryInput = path.join(temp, "oversized-summary-links.md");
   const oversizedSummaryReport = path.join(temp, "oversized-summary-report.md");
