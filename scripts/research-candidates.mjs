@@ -3085,7 +3085,7 @@ async function main() {
     if (modelReview.decision === "reject") {
       skipped += 1;
       candidateRejectionReasons.push(
-        candidateAuditLabel(candidate, candidateInputSourceName) + ": Open-weight QA reject — " + modelReview.reasons.join(" / "),
+        candidateAuditLabel(candidate, candidate.sourceName) + ": Open-weight QA reject — " + modelReview.reasons.join(" / "),
       );
       continue;
     }
