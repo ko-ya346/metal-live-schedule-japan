@@ -110,7 +110,8 @@ node ops/ubuntu/check-github-mentions.mjs candidate-pr.md
 
 git config user.name "metals-calendar-openweight"
 git config user.email "metals-calendar-openweight@users.noreply.github.com"
-git add src/data/candidate_events.ts src/data/events.ts candidate-report.md candidate-pr.md
+git add src/data/candidate_events.ts src/data/events.ts candidate-pr.md
+git add -f candidate-report.md
 git commit -m "data: add open-weight candidate events"
 git push "git@github.com:${repo}.git" "HEAD:refs/heads/$handoff_branch"
 echo "Candidate handoff pushed to $handoff_branch; GitHub Actions will validate and open the PR."
