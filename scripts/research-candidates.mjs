@@ -1037,6 +1037,16 @@ function scoreResearchEntry(section, entry) {
     score += 4;
   }
 
+  const specificEventDatePattern = /(?:20\d{2}[./-]\d{1,2}[./-]\d{1,2}|(?:^|\D)\d{1,2}[./]\d{1,2}(?:\D|$))/;
+  if (
+    section.sourceName.includes("\u56fd\u5185\u5e83\u57df\u78ba\u8a8d") &&
+    isUpcomingRegionalEntry(entry) &&
+    !isRegionalScheduleOverview(entry) &&
+    specificEventDatePattern.test(entry.title)
+  ) {
+    score += 12;
+  }
+
   return score;
 }
 
