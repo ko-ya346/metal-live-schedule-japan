@@ -337,6 +337,13 @@ const japanesePrefectureNames = [
   "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県",
   "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県",
 ];
+
+function normalizeJapanesePrefecture(value) {
+  const text = toNullableString(value);
+  if (!text) return null;
+  return japanesePrefectureNames.find((prefecture) => text.startsWith(prefecture)) ?? text;
+}
+
 const japaneseCityNames = [
   "Tokyo", "Osaka", "Kyoto", "Nagoya", "Fukuoka", "Sapporo", "Sendai",
   "Kawasaki", "Yokohama", "Kobe", "Hiroshima", "Chiba", "Saitama", "Niigata",
@@ -754,8 +761,12 @@ function inferSourceType(sourceType, sourceUrl) {
 }
 
 function buildKnownEvents() {
-  return [...publishedEvents, ...candidateEvents].map((event) => ({
+  return [
+    ...publishedEvents.map((event) => ({ ...event, recordType: "published" })),
+    ...candidateEvents.map((event) => ({ ...event, recordType: "candidate" })),
+  ].map((event) => ({
     id: event.id,
+    recordType: event.recordType,
     date: event.date ?? null,
     endDate: event.endDate ?? null,
     prefecture: normalizeForMatch(event.prefecture),
@@ -788,7 +799,7 @@ function isSameVenue(leftVenue, rightVenue) {
   );
 }
 
-function isKnownEvent(candidate, knownEvents, summaries) {
+function findKnownEvent(candidate, knownEvents, summaries) {
   const candidateArtists = candidate.artists.map((artist) => normalizeForMatch(artist));
   const candidatePrefecture = normalizeForMatch(candidate.prefecture);
   const candidateVenue = normalizeForMatch(candidate.venue);
@@ -804,7 +815,7 @@ function isKnownEvent(candidate, knownEvents, summaries) {
     ...(source?.headings ?? []).slice(0, 3),
   ].filter(Boolean).join(" "));
 
-  return knownEvents.some((knownEvent) => {
+  return knownEvents.find((knownEvent) => {
     const knownTitle = knownEvent.tourName ?? "";
     const candidateTitle = normalizeForMatch(candidate.tourName || source?.title || "");
 
@@ -1758,7 +1769,7 @@ function candidateAuditLabel(candidate, inputSourceName = null) {
     "; model_source=" + safe(candidate.modelSourceName || candidate.sourceName || "unknown", 80) + "]";
 }
 
-function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusions) {
+function normalizeCandidate(candidate, knownIds, knownCandidateIds, knownPublishedIds, knownEvents, summaries, exclusions) {
   const modelArtists = Array.isArray(candidate.artists)
     ? candidate.artists.map((artist) => String(artist).trim()).filter(Boolean)
     : [];
@@ -1795,7 +1806,7 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
     artists.splice(0, artists.length, numberedEntry.numberedLiveArtist);
   }
   const endDate = normalizeDateValue(candidate.endDate);
-  const prefecture = toNullableString(candidate.prefecture);
+  const prefecture = normalizeJapanesePrefecture(candidate.prefecture);
   const rawVenue = toNullableString(candidate.venue);
   const venue = numberedEntry ? null : rawVenue && !/^(?:未明|不明|未定|未確認|unknown|tbd)$/i.test(rawVenue)
     ? rawVenue
@@ -1840,6 +1851,9 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
 
   if (knownIds.has(id)) {
     exclusions.duplicate += 1;
+    if (knownCandidateIds.has(id)) exclusions.existingCandidateDuplicate += 1;
+    else if (knownPublishedIds.has(id)) exclusions.publishedDuplicate += 1;
+    else exclusions.sameRunDuplicate += 1;
     if (exclusions.duplicateExamples.length < 12) {
       exclusions.duplicateExamples.push({
         id,
@@ -1952,8 +1966,12 @@ function normalizeCandidate(candidate, knownIds, knownEvents, summaries, exclusi
       normalizedCandidate.reviewNotes;
   }
 
-  if (isKnownEvent(normalizedCandidate, knownEvents, summaries)) {
+  const matchedKnownEvent = findKnownEvent(normalizedCandidate, knownEvents, summaries);
+  if (matchedKnownEvent) {
     exclusions.duplicate += 1;
+    if (matchedKnownEvent.recordType === "candidate") exclusions.existingCandidateDuplicate += 1;
+    else if (matchedKnownEvent.recordType === "published") exclusions.publishedDuplicate += 1;
+    else exclusions.sameRunDuplicate += 1;
     if (exclusions.duplicateExamples.length < 12) {
       exclusions.duplicateExamples.push({
         id: normalizedCandidate.id,
@@ -2638,6 +2656,9 @@ function buildReport({ sections, summaries, candidates, autoAdoptedCount, skippe
     "- モデルから受け取った候補数: " + diagnostics.raw,
     "- 必須情報不足で除外した件数: " + diagnostics.invalid,
     "- 既知の重複で除外した件数: " + diagnostics.duplicate,
+    "- 既存候補と一致して再検出: " + diagnostics.existingCandidateDuplicate,
+    "- 公開済みイベントと一致して再検出: " + diagnostics.publishedDuplicate,
+    "- 同一実行内の重複: " + diagnostics.sameRunDuplicate,
     "- 日付・出典・対象範囲などで除外した件数: " + diagnostics.other,
     "- 独立レビューに渡した件数: " + diagnostics.eligible,
     "- 独立レビューで除外した件数: " + diagnostics.qaRejected,
@@ -2916,6 +2937,8 @@ async function main() {
   const pageFetchFailures = summaries.filter((summary) => summary.error);
   console.error(`[candidate-collection] stage=page_summary status=complete pages=${summaries.length} failures=${pageFetchFailures.length}`);
   const knownIds = buildKnownIdSet();
+  const knownCandidateIds = new Set(candidateEvents.map((candidate) => candidate.id));
+  const knownPublishedIds = new Set(publishedEvents.map((event) => event.id));
   const knownSummary = getKnownSummary();
   const knownArtistNames = new Set(
     publishedEvents
@@ -3009,12 +3032,19 @@ async function main() {
   let skipped = skippedReasons.length ? 1 : 0;
   const knownEvents = buildKnownEvents();
   const eligibleCandidates = [];
-  const exclusions = { invalid: 0, duplicate: 0, duplicateExamples: [] };
+  const exclusions = {
+    invalid: 0,
+    duplicate: 0,
+    existingCandidateDuplicate: 0,
+    publishedDuplicate: 0,
+    sameRunDuplicate: 0,
+    duplicateExamples: [],
+  };
 
   // Remove malformed, past, known-duplicate, and clearly out-of-scope events
   // before calling the more expensive independent reviewer.
   for (const rawCandidate of rawCandidates) {
-    const candidate = normalizeCandidate(rawCandidate, knownIds, knownEvents, summaries, exclusions);
+    const candidate = normalizeCandidate(rawCandidate, knownIds, knownCandidateIds, knownPublishedIds, knownEvents, summaries, exclusions);
 
     if (!candidate) {
       skipped += 1;
@@ -3059,6 +3089,7 @@ async function main() {
     eligibleCandidates.push({ candidate, scopeFailureReason, needsCodexJapanReview });
     knownEvents.push({
       id: candidate.id,
+      recordType: "run",
       date: candidate.date,
       endDate: candidate.endDate,
       prefecture: normalizeForMatch(candidate.prefecture),
