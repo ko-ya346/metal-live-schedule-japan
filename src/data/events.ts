@@ -16388,6 +16388,28 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-21",
         updatedAt: "2026-12-21",
     },
+    {
+        id: "dir-en-grey-2027-06-25-26893fdd-5fe544f2",
+        artists: [
+            "DIR EN GREY",
+        ],
+        tourName: "DIR EN GREY",
+        date: "2027-06-25",
+        prefecture: "宮城県",
+        venue: "仙台銀行ホール イズミティ21 大ホール",
+        genres: [
+            "Alternative Metal",
+            "Heavy Rock",
+        ],
+        isInternational: false,
+        ticketUrl: null,
+        imageUrl: null,
+        officialUrl: "https://www.gip-web.co.jp/schedule/",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-25",
+        publishedAt: "2026-12-25",
+        updatedAt: "2026-12-25",
+    },
 ]; 
 
 export const publishedEvents = realEvents;
