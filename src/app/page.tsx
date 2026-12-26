@@ -218,7 +218,7 @@ function FeaturedEventCard({ event }: { event: Event }) {
   return (
     <Link
       className={styles.featuredCard}
-      href={`/events/${event.id}`}
+      href={`/events/${encodeURIComponent(event.id)}`}
       prefetch={false}
     >
       <span className={styles.featuredTopLine}>
@@ -428,7 +428,7 @@ export default function Page() {
               {featuredEvents.slice(0, 2).map((event) => (
                 <Link
                   className={styles.discoveryCard}
-                  href={`/events/${event.id}`}
+                  href={`/events/${encodeURIComponent(event.id)}`}
                   key={event.id}
                   prefetch={false}
                 >
@@ -567,7 +567,7 @@ export default function Page() {
                 {recentlyPublishedEvents.map((event) => (
                   <Link
                     className={styles.recentItem}
-                    href={`/events/${event.id}`}
+                    href={`/events/${encodeURIComponent(event.id)}`}
                     key={event.id}
                     prefetch={false}
                   >
