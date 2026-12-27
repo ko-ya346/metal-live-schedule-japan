@@ -25448,9 +25448,9 @@ export const candidateEvents: CandidateEvent[] = [
         confidence: "high",
         eventStatus: "scheduled",
         reviewStatus: "published",
-        reviewNotes: "Codex確認: GIP公式公演詳細に2027-06-20、青森県リンクモア平安閣市民ホール、DIR EN GREYを確認。同ページに2027-06-25の仙台公演もあり、ツアー日程を確認。";
+        reviewNotes: "Codex確認: GIP公式公演詳細に2027-06-20、青森県リンクモア平安閣市民ホール、DIR EN GREYを確認。同ページに2027-06-25の仙台公演もあり、ツアー日程を確認。",
         collectedAt: "2026-12-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-27",
     },
     {
         id: "dir-en-grey-2027-06-25-26893fdd-5fe544f2",
