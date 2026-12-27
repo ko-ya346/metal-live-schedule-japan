@@ -57,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const lastModified = getEventModifiedDate(event);
 
     return {
-      url: `${siteUrl}/events/${event.id}`,
+      url: `${siteUrl}/events/${encodeURIComponent(event.id)}`,
       ...(lastModified ? { lastModified } : {}),
     };
   });

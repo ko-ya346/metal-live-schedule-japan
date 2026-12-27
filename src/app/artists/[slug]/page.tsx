@@ -206,7 +206,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
           </p>
           <div className={styles.heroActions} aria-label="主要ページ">
             {nextEvent ? (
-              <Link className={styles.primaryLink} href={`/events/${nextEvent.id}`}>
+              <Link className={styles.primaryLink} href={`/events/${encodeURIComponent(nextEvent.id)}`}>
                 次回公演
               </Link>
             ) : (
@@ -255,7 +255,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
           <div className={styles.discoveryCardGrid}>
             <Link
               className={styles.discoveryCard}
-              href={`/events/${nextEvent.id}`}
+              href={`/events/${encodeURIComponent(nextEvent.id)}`}
               prefetch={false}
             >
               <span className={styles.discoveryCardLabel}>

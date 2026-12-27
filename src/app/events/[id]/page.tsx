@@ -45,8 +45,17 @@ type EventPageProps = {
 
 export const dynamicParams = false;
 
+function decodeEventId(id: string) {
+  try {
+    return decodeURIComponent(id);
+  } catch {
+    return id;
+  }
+}
+
 function findEvent(id: string) {
-  return events.find((event) => event.id === id);
+  const decodedId = decodeEventId(id);
+  return events.find((event) => event.id === decodedId);
 }
 
 function formatEventPageTitle(event: NonNullable<ReturnType<typeof findEvent>>) {
@@ -316,7 +325,7 @@ export async function generateMetadata({
 
   const title = formatEventPageTitle(event);
   const description = formatEventPageDescription(event);
-  const eventUrl = `${siteUrl}/events/${event.id}`;
+  const eventUrl = `${siteUrl}/events/${encodeURIComponent(event.id)}`;
   const imageUrls = getEventImageUrls({ event, eventUrl });
   const imageUrl = imageUrls[0];
 
@@ -324,12 +333,12 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `/events/${event.id}`,
+      canonical: `/events/${encodeURIComponent(event.id)}`,
     },
     openGraph: {
       title: `${title} | ${siteName}`,
       description,
-      url: `/events/${event.id}`,
+      url: `/events/${encodeURIComponent(event.id)}`,
       type: "article",
       images: [
         {
@@ -358,7 +367,7 @@ export default async function EventPage({ params }: EventPageProps) {
   }
 
   const shouldShowSetlistLink = isPastEventDate(event.date);
-  const eventUrl = `${siteUrl}/events/${event.id}`;
+  const eventUrl = `${siteUrl}/events/${encodeURIComponent(event.id)}`;
   const ticketLinks = getTicketLinks(event);
   const officialLink = getOfficialEventLink(event);
   const verifiedDetails = getVerifiedEventDetails(event);

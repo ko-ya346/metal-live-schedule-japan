@@ -335,7 +335,7 @@ export function UpdatesReview({
                   {event && (
                     <a
                       className={styles.secondaryLink}
-                      href={`/events/${event.id}`}
+                      href={`/events/${encodeURIComponent(event.id)}`}
                       target="_blank"
                     >
                       公開ページを見る

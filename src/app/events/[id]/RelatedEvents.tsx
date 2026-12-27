@@ -122,7 +122,7 @@ function RelatedEventList({
         {events.map((event) => (
           <Link
             className={styles.relatedEventCard}
-            href={`/events/${event.id}`}
+            href={`/events/${encodeURIComponent(event.id)}`}
             key={event.id}
             prefetch={false}
           >
