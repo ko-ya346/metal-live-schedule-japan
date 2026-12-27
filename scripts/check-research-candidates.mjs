@@ -609,6 +609,7 @@ try {
   assert.match(JSON.stringify(generatorRequest.body.messages), /Do not infer it from a venue name/, "the model must not guess a prefecture from the venue name");
   assert.match(JSON.stringify(generatorRequest.body.messages), /Only create candidates for events in Japan/, "the model must exclude foreign-only tours");
   assert.match(JSON.stringify(generatorRequest.body.messages), /Every non-null event date, venue, and prefecture must be visible/, "event location fields must be grounded in the captured source");
+  assert.match(JSON.stringify(generatorRequest.body.messages), /treat each event entry or card as a separate evidence unit/, "neighboring event cards must not share event details");
   assert.match(reviewerRequest.body.messages[0].content, /independent event-data reviewer/);
   assert.match(reviewerRequest.body.messages[1].content, /test-metal-2099-01-02-[a-z0-9-]+/);
   assert.match(reviewerRequest.body.messages[1].content, /候補は1件だけ/);
