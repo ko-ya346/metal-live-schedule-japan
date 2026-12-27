@@ -16389,6 +16389,28 @@ const realEvents: Event[] = [
         updatedAt: "2026-12-21",
     },
     {
+        id: "dir-en-grey-2027-06-20-26893fdd-7de70b47",
+        artists: [
+            "DIR EN GREY",
+        ],
+        tourName: "DIR EN GREY 30th Anniversary 列島激震行脚 2027 SCREAM OF THE DAMNED",
+        date: "2027-06-20",
+        prefecture: "青森県",
+        venue: "リンクモア平安閣市民ホール(青森市民ホール)",
+        genres: [
+            "Alternative Metal",
+            "Heavy Rock",
+        ],
+        isInternational: false,
+        ticketUrl: null,
+        imageUrl: null,
+        officialUrl: "https://www.gip-web.co.jp/schedule/detail/8828",
+        status: "scheduled",
+        candidateCreatedAt: "2026-12-25",
+        publishedAt: "2026-12-27",
+        updatedAt: "2026-12-27",
+    },
+    {
         id: "dir-en-grey-2027-06-25-26893fdd-5fe544f2",
         artists: [
             "DIR EN GREY",
