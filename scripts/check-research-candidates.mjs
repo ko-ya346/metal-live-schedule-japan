@@ -316,10 +316,10 @@ const server = createServer(async (request, response) => {
         }
       : receivedRequest.body.model === "reggae-model"
       ? {
-          id: "ragga-channel-2026-12-27",
+          id: "ragga-channel-2099-12-27",
           artists: ["U-Key"],
           tourName: "Ragga Channel",
-          date: "2026-12-27",
+          date: "2099-12-27",
           prefecture: "東京都",
           venue: "SOCORE FACTORY",
           genres: ["Reggae"],
