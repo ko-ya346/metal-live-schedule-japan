@@ -2382,6 +2382,7 @@ function buildPrompt(summaries, knownSummary) {
     "- If the official source explicitly describes the performer as indie/pop/idol or similar, exclude it unless the same event page also gives clear metal/heavy evidence or includes a known target artist.",
     "- If concrete event details exist but no reliable heavy-scope connection can be found, skip the candidate. Do not invent a generic label such as Heavy Music or Heavy Metal to make it fit.",
     "- When scope has some positive evidence but remains uncertain, keep a low-confidence review candidate and start reviewNotes with 対象範囲要確認:; state the positive evidence and the uncertainty.",
+    "- When a page contains multiple events, treat each event entry or card as a separate evidence unit. Never combine dates, venues, performers, or ticket links from adjacent entries. Assign a field only when it is supported by the same event entry; if the boundary is unclear, skip the candidate rather than merging context.",
     "- Keep reviewNotes concise (at most 160 characters); state only source-grounded facts and unresolved questions.",
     "- If names or event details are corrupted/garbled in the source text, do not guess them; skip the candidate.",
     "- Only create candidates for events in Japan. A band's overseas activity, including a North American/European tour, is not a Japan event unless the captured source explicitly announces a Japan show or Japan tour.",
