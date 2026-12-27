@@ -16432,6 +16432,23 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-25",
         updatedAt: "2026-12-25",
     },
+    {
+        id: "saiseiga-metal-pride-2027-01-11-ageo",
+        artists: ["HELL FREEZES OVER", "SAISEIGA", "兀突骨", "MELT4"],
+        tourName: "ULTRA MUSIC presents METAL PRIDE vol.1",
+        date: "2027-01-11",
+        prefecture: "埼玉県",
+        venue: "イコス上尾",
+        genres: ["Heavy Metal"],
+        isInternational: false,
+        ticketUrl: "https://www.ageo-kousya.or.jp/event/detail.php?eid=00263",
+        imageUrl: null,
+        officialUrl: "https://www.ageo-kousya.or.jp/event/detail.php?eid=00263",
+        status: "scheduled",
+        candidateCreatedAt: "2026-11-25",
+        publishedAt: "2026-12-27",
+        updatedAt: "2026-12-27",
+    },
 ]; 
 
 export const publishedEvents = realEvents;
