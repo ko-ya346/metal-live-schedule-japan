@@ -2,6 +2,13 @@
 
 Ubuntuのopen-weightモデルが定期収集した候補と、自動採用条件を満たした公開イベントの提案です。公開サイトへの反映はこのPRを人間がマージした後です。
 
+## Codex verification after human review (2026-12-29)
+
+- Open-weight model output: SAISEIGA / MELT4 / Broken By The Scream / BRIDEAR, 2027-02-20, venue 横浜BuzzFront; the model incorrectly set 東京都.
+- Codex verification: SAISEIGA official schedule and LivePocket confirm 神奈川県, the four billed acts, 17:00 doors / 17:30 start, and the ticket page.
+- The same show already existed in main as `saiseiga-2027-02-20-13694d7d-fab9c67c` with venue pending. Updated that record instead of keeping the duplicate model-generated ID.
+- The entry remains `review_needed`; no public event was created or changed.
+
 ## Open-weight candidate generator
 
 # 候補自動生成レポート (2026-12-28)
@@ -68,7 +75,7 @@ Ubuntuのopen-weightモデルが定期収集した候補と、自動採用条件
 
 ## Open-weight QA reviewer
 
-- saiseiga-2027-02-20-13694d7d-1900b8da — codex_review: 出典に記載の会場が「横浜BuzzFront」であり、都道府県は「神奈川県」であるが、候補の都道府県は「東京都」であり矛盾している
+- saiseiga-2027-02-20-13694d7d-fab9c67c — codex_review: 出典に記載の会場が「横浜BuzzFront」であり、都道府県は「神奈川県」であるが、候補の都道府県は「東京都」であり矛盾している
 
 ## ソース別結果
 
@@ -384,9 +391,9 @@ Ubuntuのopen-weightモデルが定期収集した候補と、自動採用条件
 
 ### 人間確認待ち（/admin/candidates）
 
-- saiseiga-2027-02-20-13694d7d-1900b8da
+- saiseiga-2027-02-20-13694d7d-fab9c67c
   - SAISEIGA / MELT4 / Broken By The Scream / BRIDEAR
-  - 2027-02-20 / 東京都 / 横浜BuzzFront
+  - 2027-02-20 / 神奈川県 / 横浜BuzzFront
   - low / SAISEIGA official live
   - https://www.saiseiga.com/live/
   - 確認メモ: Codex確認要（Open-weight QA）: 出典に記載の会場が「横浜BuzzFront」であり、都道府県は「神奈川県」であるが、候補の都道府県は「東京都」であり矛盾している。公式ページで確認してください。 Open-weight生成メモ（未検証）: SAISEIGA is on the preferred watch list. Confirmed metal/heavy scope via event title and lineup.
