@@ -1,5 +1,5 @@
 export function hasEventSpecificUrlDateEvidence(urlValue, date, text) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(date ?? ""))) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date ?? ""))) return false;
 
   let url;
   try {
