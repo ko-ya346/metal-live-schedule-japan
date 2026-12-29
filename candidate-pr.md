@@ -384,25 +384,24 @@ Ubuntuのopen-weightモデルが定期収集した候補と、自動採用条件
 
 - 候補生成スキップ理由: zeke-deux-2027-02-13-f9896304-acb710fb [artists=Zeke Deux; date=2027-02-13; source=ROCKATERIA 2027.02（国内広域確認）; model_source=ROCKATERIA]: 公式ページにポップ／インディー等の明示があり、ヘヴィ系の根拠がない; candidate-2027-03-22-6b7b352e-e54a61b0 [artists=アイリフドーパ; date=2027-03-22; source=ROCKATERIA 2027.03（国内広域確認）; model_source=ROCKATERIA]: 根拠ページに候補の日付が確認できない; x-a-2027-01-17-c0375ec7-44216edd [artists=�X�ɘa / �␣�m�I / �X�쏫�F / ������ / ��茛���Y / ���c����; date=2027-01-17; source=SUNDAY FOLK PROMOTION（国内広域確認）; model_source=SUNDAY FOLK PROMOTION（国内広域確認）]: 根拠ページの文字化けにより出演者・会場を確認できない; the-frank-vox-2027-01-17-c82439d8-6b604163 [artists=THE FRANK VOX / Crazy Monkey; date=2027-01-17; source=Mount Alive schedule（国内広域確認）; model_source=Mount Alive schedule（国内広域確認）]: 根拠ページに候補の日付が確認できない; xanvala-2026-12-06-20b384b4-d159a76e [artists=XANVALA; date=2026-12-06; source=仙台MACANA（国内広域確認）; model_source=仙台MACANA（国内広域確認）]: 過去の公演日（2026-12-06）; tc-2027-01-05-bef001dd-8f54a5a3 [artists=TCクラクション / そいつどいつ / ストレッチーズ / ファイヤーサンダー / 小松海佑 / フランツ / 十九人 / タワー / 少女仮面 / 兄弟 / 無尽蔵 / ドラマ☆麺 / オッパショ石; date=2027-01-05; source=TicketDive metal; model_source=TicketDive]: 根拠ページがスポーツ・芸能イベントを示し、音楽公演の根拠がない; knosis-2026-11-23-f5f4cd8f-bd0f8dab [artists=KNOSIS; date=2026-11-23; source=Club Citta NEWS; model_source=CLUB CITTA']: 過去の公演日（2026-11-23）; u-key-2026-12-27-f8ee42a0-3c19e05c [artists=U-Key / Mighty Wavers / Erika Crymson / Yugo Taguchi / Jody Bigfoot / Sister Sheez / BunBun the MC / Tel改めtel; date=2026-12-27; source=SOCORE FACTORY; model_source=SOCORE FACTORY]: 過去の公演日（2026-12-27）
 
-## Open-weight candidate generator — 候補と確認先
+## Open-weight model output
 
-### 人間確認待ち（/admin/candidates）
+- REZET / ICE WAR / Antagonizor / BAFOMET — 2027-02-12, 新大久保EARTHDOM. The model omitted BAFOMET and reported the advance price as 0 yen.
+- UNDYING WORDS / DOLL PARTS / ASTERISM / MANATY — 2027-01-09. The model used レイフラットビルB1F as the venue and did not expand the tour dates.
+- Independent open-weight QA (qwen3:8b) marked both candidates supported.
 
-- rezet-2027-02-12-eef9a52a-06b39308
-  - REZET / ICE WAR / Antagonizor
-  - 2027-02-12 / 東京都 / 新大久保EARTHDOM
-  - high / イープラス
-  - https://eplus.jp/sf/detail/4645330001-P0030001P021001
-  - 確認メモ: Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 TRUE THRASH FEST 2027-Warm up party は金属系フェスの暖場。
-- undying-words-2027-01-09-6b2110cf-045ac45f
-  - UNDYING WORDS / DOLL PARTS / ASTERISM / MANATY
-  - 2027-01-09 / 東京都 / レイフラットビルB1F
-  - low / SHINJUKU ANTIKNOCK
-  - https://www.antiknock.net/schedule/20270109/
-  - 確認メモ: Codex確認要（Open-weight QA）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない。公式ページで確認してください。 Open-weight生成メモ（未検証）: 国内メタルバンドの出演が確認済み。
-## Codex review requested
+## Codex reviewer verification
 
-独立Open-weight QAが情報の不一致や対象範囲の不確実さを検出しました。Codexが該当候補の根拠ページを確認し、修正・対象外・候補維持をPRで判断してください。このラベルはレビュー待ちの目印です。
+- eplus confirms the REZET event's four acts, venue, date, times, and 3,900 yen advance price. The candidate fields are corrected.
+- ANTIKNOCK, ASTERISM, and LivePocket confirm the January 9 event and ticket details. The venue is corrected to 新宿ANTIKNOCK, and the LivePocket and streaming ticket links are separated.
+- UNDYING WORDS' official tour page confirms the full four-date run: January 9, February 11 at アメリカ村DROP, March 28 at 札幌KLUB COUNTER ACTION, and April 23 at 六本木unravel tokyo. TIGET confirms March 28's lineup and ticket details. The three additional dates are added with unannounced details left blank.
+- All five candidates added in this PR remain `review_needed`; there are no changes to published events.
+
+## What the human should review
+
+1. Confirm the four UNDYING WORDS dates and venues against the linked official tour page.
+2. Confirm the REZET four-act lineup and 3,900 yen advance ticket against eplus.
+3. After merge, review these candidates in the admin queue before any publication.
 
 ## Human review
 
