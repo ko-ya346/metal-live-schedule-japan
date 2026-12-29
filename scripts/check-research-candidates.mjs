@@ -8,12 +8,58 @@ import { promisify } from "node:util";
 import { hasArtistNameEvidence, hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
 import { selectVisitingAnnouncementEntries } from "./lib/visiting-announcement-selection.mjs";
+import { hasEventSpecificUrlDateEvidence } from "./lib/event-date-evidence.mjs";
 
 const exec = promisify(execFile);
 assert.equal(hasArtistNameEvidence("CRYZ Xmas’26", "CRY"), false, "a short artist name cannot match a longer Latin name");
 assert.equal(hasArtistNameEvidence("CRY Xmas’26", "CRY"), true, "short artist names match when separated");
 assert.equal(hasArtistNameEvidence("U.D.O. live schedule", "UDO"), true, "short names allow punctuation separators");
 assert.equal(hasArtistNameEvidence("crystal lake", "cry"), false, "short names do not match inside unrelated words");
+assert.equal(
+  hasEventSpecificUrlDateEvidence(
+    "https://example.test/schedule/20270109/",
+    "2027-01-09",
+    "NIGHT 01/ 09 SAT UNDYING WORDS 新宿ANTIKNOCK",
+  ),
+  true,
+  "an exact event-date path plus matching split month/day text grounds the date",
+);
+assert.equal(
+  hasEventSpecificUrlDateEvidence(
+    "https://example.test/schedule/20270109/",
+    "2027-01-10",
+    "NIGHT 01/ 09 SAT UNDYING WORDS 新宿ANTIKNOCK",
+  ),
+  false,
+  "a URL date cannot support a different candidate date",
+);
+assert.equal(
+  hasEventSpecificUrlDateEvidence(
+    "https://example.test/schedule/2027/01/",
+    "2027-01-09",
+    "NIGHT 01/ 09 SAT UNDYING WORDS 新宿ANTIKNOCK",
+  ),
+  false,
+  "a generic monthly page URL cannot supply a missing event date",
+);
+assert.equal(
+  hasEventSpecificUrlDateEvidence(
+    "https://example.test/schedule/event?date=20270109",
+    "2027-01-09",
+    "NIGHT 01/ 09 SAT UNDYING WORDS 新宿ANTIKNOCK",
+  ),
+  false,
+  "a date in a query string is not accepted as event-specific URL evidence",
+);
+assert.equal(
+  hasEventSpecificUrlDateEvidence(
+    "https://example.test/schedule/20270109/",
+    "2027-01-09",
+    "NIGHT 02/ 11 SAT UNDYING WORDS 大阪",
+  ),
+  false,
+  "the event page body must also show the candidate month and day",
+);
 
 const announcementItems = [
   { section: { sourceName: "Club Citta NEWS" }, entry: { title: "2026.11.28 公演情報 4/14,15 TX2 初来日公演決定！", url: "https://clubcitta.co.jp/information/450" }, score: 30, sectionIndex: 0, entryIndex: 1 },
