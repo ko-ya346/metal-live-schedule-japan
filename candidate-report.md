@@ -1,3 +1,20 @@
+## Codex verification (2026-12-29)
+
+### Open-weight model output
+
+The scheduled run generated two new review candidates and the independent Qwen QA marked both supported. The REZET candidate omitted BAFOMET and recorded the advance price as 0 yen. The UNDYING WORDS candidate used the building name as its venue and the venue page as its ticket URL. The model found only the January 9 date from the tour.
+
+### Codex verification and corrections
+
+- eplus confirms the TRUE THRASH FEST warm-up show on 2027-02-12 at 新大久保EARTHDOM, all four acts (REZET, ICE WAR, Antagonizor, BAFOMET), doors at 18:00 / start at 18:30, and 3,900 yen advance. The candidate is corrected.
+- The SHINJUKU ANTIKNOCK page, ASTERISM's official schedule, and LivePocket confirm the January 9 UNDYING WORDS show, venue 新宿ANTIKNOCK, four acts, times, and ticket prices. Its venue and ticket fields are corrected.
+- The UNDYING WORDS official tour page lists February 11 at アメリカ村DROP, March 28 at 札幌KLUB COUNTER ACTION, and April 23 at 六本木unravel tokyo. TIGET confirms the March 28 lineup, times, and ticket details. Three additional review candidates were added; unannounced details remain blank.
+- All five candidates added by this PR remain `review_needed`. `src/data/events.ts` is unchanged.
+
+The original open-weight report follows unchanged as an audit record. Its generated fields and QA decisions are not the corrected candidate data.
+
+---
+
 # 候補自動生成レポート (2026-12-29)
 
 候補データと公開イベントデータへの変更を含む提案です。公開サイトへの反映は人間がPRをマージした後です。
