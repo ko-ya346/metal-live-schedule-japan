@@ -10,6 +10,7 @@ import { publishedEvents } from "../src/data/events.ts";
 import { canFetchUrl } from "./lib/robots-policy.mjs";
 import { findRejectedCandidateSource } from "./lib/rejected-candidate-sources.mjs";
 import { selectVisitingAnnouncementEntries } from "./lib/visiting-announcement-selection.mjs";
+import { hasEventSpecificUrlDateEvidence } from "./lib/event-date-evidence.mjs";
 import { hasArtistNameEvidence, hasOfficialBandMetalEvidence } from "./lib/candidate-scope-evidence.mjs";
 import {
   scheduledArtistNames,
@@ -393,10 +394,11 @@ function getSameEventSupportText(candidate, summaries) {
     .join(" ");
 }
 
-function getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText) {
+function getCandidateJapanLocationFailureReason(candidate, sourceText, eventContextText, sourceUrl = null) {
   const normalizedSource = normalizeForMatch(sourceText);
   const knownVenueMatchesPrefecture = hasKnownVenuePrefecture(candidate);
-  if (candidate.date && !hasExplicitDateEvidence(sourceText, candidate.date)) {
+  if (candidate.date && !hasExplicitDateEvidence(sourceText, candidate.date) &&
+    !hasEventSpecificUrlDateEvidence(sourceUrl, candidate.date, sourceText)) {
     return "根拠ページに候補の日付が確認できない";
   }
   if (candidate.venue && !normalizedSource.includes(normalizeForMatch(candidate.venue))) {
@@ -563,7 +565,7 @@ function getCandidateScopeFailureReason(candidate, summaries, knownScopeArtistNa
     return "公式ページにポップ／インディー等の明示があり、ヘヴィ系の根拠がない";
   }
 
-  const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, groundedSourceText, eventContextText);
+  const locationFailureReason = getCandidateJapanLocationFailureReason(candidate, groundedSourceText, eventContextText, source.url);
   if (locationFailureReason) return locationFailureReason;
 
   if (isKnownHeavyArtist) return null;
