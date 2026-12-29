@@ -1,3 +1,17 @@
+## Codex verification (2026-12-29)
+
+### Open-weight model output
+
+The scheduled model run proposed the 2027-02-20 SAISEIGA show at Yokohama BuzzFront, but labeled the prefecture as Tokyo. It also emitted a new ID for a show that already existed as a review-needed candidate.
+
+### Codex verification
+
+The SAISEIGA official schedule and LivePocket confirm Kanagawa, Yokohama BuzzFront, all four billed acts, 17:00 doors / 17:30 start, and the 4,400 yen advance ticket. The PR updates the existing record `saiseiga-2027-02-20-13694d7d-fab9c67c`, removes the duplicate generated ID, and keeps the candidate in `review_needed`. No published event was created or changed.
+
+The original open-weight report follows unchanged for audit history; its candidate fields above this note were corrected in the PR data file.
+
+---
+
 # 候補自動生成レポート (2026-12-28)
 
 候補データと公開イベントデータへの変更を含む提案です。公開サイトへの反映は人間がPRをマージした後です。
