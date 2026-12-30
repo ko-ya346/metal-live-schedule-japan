@@ -322,8 +322,21 @@
     text-align: center;
   }
 
+  .calendarCell {
+    min-height: 88px;
+  }
+
+  .calendarDateButton {
+    min-height: 44px;
+  }
+
+  .calendarMobileSummaryButton {
+    min-height: 32px;
+  }
+
   .monthButton {
     grid-row: 2;
+    min-height: 44px;
   }
 
   .calendarGrid {

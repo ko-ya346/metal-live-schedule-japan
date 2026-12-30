@@ -1877,8 +1877,13 @@
   }
 
   .topSearchPanel .filterCheckboxField {
-    min-height: 34px;
+    min-height: 44px;
     font-size: 0.82rem;
+  }
+
+  .topSearchPanel .filterField input,
+  .topSearchPanel .searchField input {
+    min-height: 44px;
   }
 
   .searchControlBar {
@@ -1902,7 +1907,7 @@
   }
 
   .segmentedControl button {
-    min-height: 34px;
+    min-height: 44px;
     padding: 0 5px;
     font-size: 0.76rem;
   }
@@ -2074,6 +2079,7 @@
 
   .resetButton {
     width: 100%;
+    min-height: 44px;
   }
 
 }
