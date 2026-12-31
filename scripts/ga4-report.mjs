@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const readonlyScope = "https://www.googleapis.com/auth/analytics.readonly";
 const tokenUrl = "https://oauth2.googleapis.com/token";
@@ -401,6 +402,163 @@ const ticketBreakdowns = [
   { parameter: "prefecture", title: "Ticket Clicks by Prefecture" },
 ];
 
+export async function getGa4DashboardData({ startDate, endDate, includeDetails = true }) {
+  const propertyId = process.env.GA4_PROPERTY_ID;
+
+  if (!propertyId) {
+    throw new Error("GA4_PROPERTY_ID is missing.");
+  }
+
+  const accessToken = await getAccessToken();
+  const queryOptions = { accessToken, propertyId, startDate, endDate };
+  const [
+    summary,
+    events,
+    channels,
+    topPages,
+    eventPagesSummary,
+    eventPages,
+    outboundByLinkType,
+    ticketBreakdownReports,
+  ] = await Promise.all([
+    runReport({
+      ...queryOptions,
+      metrics: ["activeUsers", "sessions", "screenPageViews", "eventCount"],
+    }),
+    runReport({
+      ...queryOptions,
+      dimensions: ["eventName"],
+      metrics: ["eventCount"],
+      limit: 50,
+    }),
+    includeDetails
+      ? runReport({
+          ...queryOptions,
+          dimensions: ["sessionDefaultChannelGroup"],
+          metrics: ["sessions"],
+          limit: 20,
+        })
+      : null,
+    includeDetails
+      ? runReport({
+          ...queryOptions,
+          dimensions: ["pagePath"],
+          metrics: ["screenPageViews"],
+          limit: 25,
+        })
+      : null,
+    runReport({
+      ...queryOptions,
+      metrics: ["screenPageViews"],
+      dimensionFilter: dimensionFilter("pagePath", "/events/", "BEGINS_WITH"),
+      limit: 1,
+    }),
+    includeDetails
+      ? runReport({
+          ...queryOptions,
+          dimensions: ["pagePath"],
+          metrics: ["screenPageViews"],
+          dimensionFilter: dimensionFilter("pagePath", "/events/", "BEGINS_WITH"),
+          limit: 25,
+        })
+      : null,
+    tryRunReport({
+      ...queryOptions,
+      dimensions: ["customEvent:link_type"],
+      metrics: ["eventCount"],
+      dimensionFilter: dimensionFilter("eventName", "outbound_event_link_click"),
+      limit: 20,
+    }),
+    includeDetails
+      ? Promise.all(
+          ticketBreakdowns.map(async ({ parameter, title }) => ({
+            parameter,
+            title,
+            ...await tryRunReport({
+              ...queryOptions,
+              dimensions: [`customEvent:${parameter}`],
+              metrics: ["eventCount"],
+              dimensionFilter: andFilters([
+                dimensionFilter("eventName", "outbound_event_link_click"),
+                dimensionFilter("customEvent:link_type", "ticket"),
+              ]),
+              limit: parameter === "prefecture" ? 50 : 20,
+            }),
+          })),
+        )
+      : [],
+  ]);
+
+  return {
+    propertyId,
+    startDate,
+    endDate,
+    summary,
+    events,
+    channels,
+    topPages,
+    eventPagesSummary,
+    eventPages,
+    outboundByLinkType,
+    ticketBreakdownReports,
+  };
+}
+
+function reportItems(report, dimensionName, metricName) {
+  return (report?.rows ?? []).map((row) => ({
+    name: getDimensionValue(row, 0),
+    value: getMetricFromRow(report, row, metricName),
+    dimension: dimensionName,
+  }));
+}
+
+export function summarizeGa4DashboardData(data) {
+  const activeUsers = getMetricValue(data.summary, "activeUsers");
+  const sessions = getMetricValue(data.summary, "sessions");
+  const pageViews = getMetricValue(data.summary, "screenPageViews");
+  const eventDetailViews = getMetricValue(data.eventPagesSummary, "screenPageViews");
+  const outboundClicks = getEventCountByName(data.events, "outbound_event_link_click");
+  const linkTypeRows = data.outboundByLinkType.data
+    ? data.outboundByLinkType.data.rows ?? []
+    : [];
+  const linkTypeClicks = (linkType) =>
+    data.outboundByLinkType.data
+      ? linkTypeRows
+          .filter((row) => getDimensionValue(row, 0) === linkType)
+          .reduce(
+            (sum, row) =>
+              sum + getMetricFromRow(data.outboundByLinkType.data, row, "eventCount"),
+            0,
+          )
+      : null;
+  const ticketProviderReport = data.ticketBreakdownReports.find(
+    ({ parameter }) => parameter === "ticket_provider",
+  );
+
+  return {
+    startDate: data.startDate,
+    endDate: data.endDate,
+    activeUsers,
+    sessions,
+    pageViews,
+    eventDetailViews,
+    outboundClicks,
+    ticketClicks: linkTypeClicks("ticket"),
+    officialClicks: linkTypeClicks("official"),
+    ticketCtr: Number.isFinite(getTicketCtr(linkTypeClicks("ticket"), eventDetailViews))
+      ? getTicketCtr(linkTypeClicks("ticket"), eventDetailViews)
+      : null,
+    channels: reportItems(data.channels, "Channel", "sessions"),
+    topPages: reportItems(data.topPages, "Page", "screenPageViews"),
+    eventPages: reportItems(data.eventPages, "Event page", "screenPageViews"),
+    ticketProviders: ticketProviderReport?.data
+      ? reportItems(ticketProviderReport.data, "Provider", "eventCount")
+      : [],
+    linkTypeAvailable: data.outboundByLinkType.error === null,
+    ticketProviderAvailable: Boolean(ticketProviderReport?.data),
+  };
+}
+
 function buildReport({
   propertyId,
   startDate,
@@ -553,96 +711,8 @@ async function main() {
 
   const outputPath =
     options.output || path.join("docs", "analytics-reports", `${options.endDate}.md`);
-  const accessToken = await getAccessToken();
-  const queryOptions = {
-    accessToken,
-    propertyId,
-    startDate: options.startDate,
-    endDate: options.endDate,
-  };
-
-  const [
-    summary,
-    events,
-    channels,
-    topPages,
-    eventPagesSummary,
-    eventPages,
-    outboundByLinkType,
-    ticketBreakdownReports,
-  ] =
-    await Promise.all([
-      runReport({
-        ...queryOptions,
-        metrics: ["activeUsers", "sessions", "screenPageViews", "eventCount"],
-      }),
-      runReport({
-        ...queryOptions,
-        dimensions: ["eventName"],
-        metrics: ["eventCount"],
-        limit: 50,
-      }),
-      runReport({
-        ...queryOptions,
-        dimensions: ["sessionDefaultChannelGroup"],
-        metrics: ["sessions"],
-        limit: 20,
-      }),
-      runReport({
-        ...queryOptions,
-        dimensions: ["pagePath"],
-        metrics: ["screenPageViews"],
-        limit: 25,
-      }),
-      runReport({
-        ...queryOptions,
-        metrics: ["screenPageViews"],
-        dimensionFilter: dimensionFilter("pagePath", "/events/", "BEGINS_WITH"),
-        limit: 1,
-      }),
-      runReport({
-        ...queryOptions,
-        dimensions: ["pagePath"],
-        metrics: ["screenPageViews"],
-        dimensionFilter: dimensionFilter("pagePath", "/events/", "BEGINS_WITH"),
-        limit: 25,
-      }),
-      tryRunReport({
-        ...queryOptions,
-        dimensions: ["customEvent:link_type"],
-        metrics: ["eventCount"],
-        dimensionFilter: dimensionFilter("eventName", "outbound_event_link_click"),
-        limit: 20,
-      }),
-      Promise.all(ticketBreakdowns.map(async ({ parameter, title }) => ({
-        parameter,
-        title,
-        ...await tryRunReport({
-          ...queryOptions,
-          dimensions: [`customEvent:${parameter}`],
-          metrics: ["eventCount"],
-          dimensionFilter: andFilters([
-            dimensionFilter("eventName", "outbound_event_link_click"),
-            dimensionFilter("customEvent:link_type", "ticket"),
-          ]),
-          limit: parameter === "prefecture" ? 50 : 20,
-        }),
-      }))),
-    ]);
-
-  const report = buildReport({
-    propertyId,
-    startDate: options.startDate,
-    endDate: options.endDate,
-    summary,
-    events,
-    channels,
-    topPages,
-    eventPagesSummary,
-    eventPages,
-    outboundByLinkType,
-    ticketBreakdownReports,
-  });
+  const reportData = await getGa4DashboardData(options);
+  const report = buildReport(reportData);
 
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
   await fs.writeFile(outputPath, report);
@@ -650,7 +720,9 @@ async function main() {
   console.log(`GA4 report written to ${outputPath}`);
 }
 
-main().catch((error) => {
-  console.error(error.message);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
+}

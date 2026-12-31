@@ -93,6 +93,9 @@ export default async function AdminCandidatesPage({
               公開イベント管理へ
             </Link>
           )}
+          <Link className={styles.secondaryLink} href="/admin/analytics">
+            GA4ダッシュボード
+          </Link>
           <Link className={styles.secondaryLink} href="/">
             公開ページへ
           </Link>
