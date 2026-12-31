@@ -16762,7 +16762,4346 @@ const realEvents: Event[] = [
         publishedAt: "2026-12-27",
         updatedAt: "2026-12-27",
     },
-]; 
+    {
+        "id": "keep-it-true-japan-2027-warm-up-show",
+        "artists": [
+            "SABBAT(Japan)"
+        ],
+        "tourName": "KEEP IT TRUE JAPAN 2027 WARM-UP SHOW",
+        "date": "2027-11-11",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "高円寺HIGH",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://chrosh.theshop.jp/items/165639700",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.theshop.jp/items/165639700",
+                "affiliateUrl": null,
+                "price": 5500,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/8c1cf37f55381921cd7f8d3ca1107591.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "officialUrl": "https://chrosh.theshop.jp/items/165639700",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "keep-it-true-japan-2027-main-festival",
+        "artists": [
+            "Crimson Glory",
+            "OMEN",
+            "SEX MACHINEGUNS",
+            "VOID"
+        ],
+        "tourName": "KEEP IT TRUE JAPAN 2027 MAIN FESTIVAL",
+        "date": "2027-11-12",
+        "endDate": "2027-11-13",
+        "prefecture": "神奈川県",
+        "venue": "CLUB CITTA'",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://chrosh.theshop.jp/items/165639491",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.theshop.jp/items/165639491",
+                "affiliateUrl": null,
+                "price": 35000,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/61db938ada439ab27bf36fc0995c07c8.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "officialUrl": "https://chrosh.theshop.jp/items/165639491",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "keep-it-true-japan-2027-aftershow",
+        "artists": [
+            "SABBRABELLS"
+        ],
+        "tourName": "KEEP IT TRUE JAPAN 2027 AFTERSHOW",
+        "date": "2027-11-14",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "SERBIAN NIGHT",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://chrosh.theshop.jp/items/165640038",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.theshop.jp/items/165640038",
+                "affiliateUrl": null,
+                "price": 6500,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/798809ea8af95977254c53e46cd662b1.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "officialUrl": "https://chrosh.theshop.jp/items/165640038",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "knosis-2027-01-03-space-odd",
+        "artists": [
+            "Knosis",
+            "Indication"
+        ],
+        "tourName": "Knosis / Indication",
+        "date": "2027-01-03",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SPACE ODD",
+        "genres": [
+            "Metalcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4043670001-P0030047P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4043670001-P0030047P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4043670001-P0030047P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ryuketsu-blizzard-jigokuguruma-2027-01-08",
+        "artists": [
+            "流血ブリザード",
+            "地獄車"
+        ],
+        "tourName": "Outout PRESENTS 流血ブリザード VS 地獄車 OKINAWA TWO-MAN LIVE",
+        "date": "2027-01-08",
+        "endDate": null,
+        "prefecture": "沖縄県",
+        "venue": "output",
+        "genres": [
+            "Hardcore",
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4618100001-P0030001P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4618100001-P0030001P021001",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4618100001-P0030001P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-18",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "heaven-in-her-arms-end-of-purification-2027-nagoya",
+        "artists": [
+            "heaven in her arms"
+        ],
+        "tourName": "The End Of Purification Release Show in Nagoya",
+        "date": "2027-02-27",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "stiff slack Live Venue",
+        "genres": [
+            "Post-Hardcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4633170001-P0030001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4633170001-P0030001",
+                "affiliateUrl": null,
+                "price": null,
+                "saleStartsAt": "2026-11-15",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-02-26",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4633170001-P0030001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-19",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "heaven-in-her-arms-end-of-purification-2027-kobe",
+        "artists": [
+            "heaven in her arms"
+        ],
+        "tourName": "The End Of Purification Release Show",
+        "date": "2027-03-13",
+        "endDate": null,
+        "prefecture": "兵庫県",
+        "venue": "Harbor Studio",
+        "genres": [
+            "Post-Hardcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4434020002-P0030003P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4434020002-P0030003P021001",
+                "affiliateUrl": null,
+                "price": null,
+                "saleStartsAt": "2026-11-15",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-03-12",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "NO MEMORIES",
+        "organizerUrl": null,
+        "officialUrl": "https://note.com/nomemories/n/n0859594d4a7c",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-19",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "heaven-in-her-arms-white-halo-2027-tokyo",
+        "artists": [
+            "heaven in her arms"
+        ],
+        "tourName": "LIGHT TO THE HOPE: White Halo 10th Anniversary Full Album Show",
+        "date": "2027-03-20",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "Shibuya WWW",
+        "genres": [
+            "Post-Hardcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4434020001-P0030002P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4434020001-P0030002P021001",
+                "affiliateUrl": null,
+                "price": 5000,
+                "saleStartsAt": "2026-11-15",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-03-19",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "HOT STUFF PROMOTION",
+        "organizerUrl": "https://www.red-hot.ne.jp/",
+        "officialUrl": "https://www.red-hot.ne.jp/play/detail.php?pid=py28963",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-19",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "mardelas-raccoon-festival-vol-2-2027-tokyo",
+        "artists": [
+            "Mardelas"
+        ],
+        "tourName": "Raccoon Festival vol.2",
+        "date": "2027-01-09",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "青山RizM",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4634150001-P0030001P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4634150001-P0030001P021001",
+                "affiliateUrl": null,
+                "price": null,
+                "saleStartsAt": "2026-11-28",
+                "saleStatus": "not_started",
+                "saleEndsAt": "2027-01-08",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4634150001-P0030001P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-19",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "uchikubi-countdown-japan-2026-12-31-chiba",
+        "artists": [
+            "打首獄門同好会"
+        ],
+        "tourName": "rockin'on presents COUNTDOWN JAPAN 26/27",
+        "date": "2026-12-31",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "幕張メッセ国際展示場",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://countdownjapan.jp/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "ロッキング・オン・ジャパン",
+        "organizerUrl": null,
+        "officialUrl": "https://countdownjapan.jp/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "uchikubi-2027-01-09-kobe-kokusai-kaikan",
+        "artists": [
+            "打首獄門同好会"
+        ],
+        "tourName": "ライブハウス＆ホール ワンマンツアー 2026-2027",
+        "date": "2027-01-09",
+        "endDate": null,
+        "prefecture": "兵庫県",
+        "venue": "神戸国際会館 こくさいホール",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/uchikubi/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/uchikubi/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-08-29",
+                "saleStatus": "sold_out",
+                "saleEndsAt": "2027-01-08",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "清水音泉",
+        "organizerUrl": null,
+        "officialUrl": "https://uchikubi.site/livehouse-hall-tour/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "uchikubi-2027-01-16-sendai-talknet-hall",
+        "artists": [
+            "打首獄門同好会"
+        ],
+        "tourName": "ライブハウス＆ホール ワンマンツアー 2026-2027",
+        "date": "2027-01-16",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "トークネットホール仙台",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/uchikubi/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/uchikubi/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-08-29",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-01-15",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "GIP",
+        "organizerUrl": null,
+        "officialUrl": "https://uchikubi.site/livehouse-hall-tour/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "uchikubi-2027-01-24-nagoya-forest-hall",
+        "artists": [
+            "打首獄門同好会"
+        ],
+        "tourName": "ライブハウス＆ホール ワンマンツアー 2026-2027",
+        "date": "2027-01-24",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋フォレストホール",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/uchikubi/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/uchikubi/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-08-29",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-01-23",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "サンデーフォークプロモーション",
+        "organizerUrl": null,
+        "officialUrl": "https://uchikubi.site/livehouse-hall-tour/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "uchikubi-2027-01-31-fukuoka-international-conference-center",
+        "artists": [
+            "打首獄門同好会"
+        ],
+        "tourName": "ライブハウス＆ホール ワンマンツアー 2026-2027",
+        "date": "2027-01-31",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "福岡国際会議場 メインホール",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/uchikubi/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/uchikubi/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-08-29",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-01-30",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "BEA",
+        "organizerUrl": null,
+        "officialUrl": "https://uchikubi.site/livehouse-hall-tour/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "uchikubi-2027-02-07-sgc-hall-ariake",
+        "artists": [
+            "打首獄門同好会"
+        ],
+        "tourName": "ライブハウス＆ホール ワンマンツアー 2026-2027",
+        "date": "2027-02-07",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SGC HALL ARIAKE",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/uchikubi/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/uchikubi/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-11-07",
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "ソーゴー東京",
+        "organizerUrl": null,
+        "officialUrl": "https://uchikubi.site/livehouse-hall-tour/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "uchikubi-bukurock-2027-02-11-makuhari",
+        "artists": [
+            "打首獄門同好会"
+        ],
+        "tourName": "ブクロックフェスティバル2027幕張",
+        "date": "2027-02-11",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "幕張メッセ国際展示場",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ldandk.com/bukurock/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "LD&K",
+        "organizerUrl": null,
+        "officialUrl": "https://ldandk.com/bukurock/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "pupirittoparo-uchikubi-2027-02-25-ebisu-liquidroom",
+        "artists": [
+            "プピリットパロ",
+            "打首獄門同好会"
+        ],
+        "tourName": "プピリットパロ Road to LIQUIDROOM「精神と時の部屋ツアー 2026-2027」TOUR FINAL ROOM",
+        "date": "2027-02-25",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "恵比寿LIQUIDROOM",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/pupirittoparock/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/pupirittoparock/",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/pupirittoparock/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "sace6-2027-01-29-tokyo-space-odd",
+        "artists": [
+            "sace6"
+        ],
+        "tourName": "sace6",
+        "date": "2027-01-29",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "代官山 SPACE ODD",
+        "genres": [
+            "Alternative Metal",
+            "Pop"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4626120001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.creativeman.co.jp/event/sace6_2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "hamamatsu-onkyusai-2027",
+        "artists": [
+            "Earthists.",
+            "打首獄門同好会",
+            "CRYSTAL LAKE",
+            "ROTTENGRAFFTY"
+        ],
+        "tourName": "浜松音球祭2027",
+        "date": "2027-01-23",
+        "endDate": "2027-01-24",
+        "prefecture": "静岡県",
+        "venue": "Live House浜松窓枠",
+        "genres": [
+            "Metalcore",
+            "Loud Rock",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4377750001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://onkyusai.com/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-23",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ailifdopa-hyper-wednesday-gig-2027-01-06-tokyo",
+        "artists": [
+            "アイリフドーパ",
+            "銀幕一楼とTIMECAFE"
+        ],
+        "tourName": "アイリフドーパ pre「開運！ハイパーウェンズデーGIG 2027」",
+        "date": "2027-01-06",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺Planet K",
+        "genres": [
+            "Loud Rock",
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4618720001-P0030001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "アイリフドーパ",
+        "organizerUrl": "https://ailifdopa.com/",
+        "officialUrl": "https://ailifdopa.com/live/b69c1e7c-7605-4d3d-b38c-bc0f606ae2ae",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-24",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ailifdopa-hyper-wednesday-gig-2027-01-13-tokyo",
+        "artists": [
+            "アイリフドーパ",
+            "おはようございます"
+        ],
+        "tourName": "アイリフドーパ pre 開運！ハイパーウェンズデーGIG 2027",
+        "date": "2027-01-13",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "大塚Deepa",
+        "genres": [
+            "Loud Rock",
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4618490001-P0030001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "アイリフドーパ",
+        "organizerUrl": "https://ailifdopa.com/",
+        "officialUrl": "https://ailifdopa.com/live/160ee885-c17a-4384-bf5c-4ea1a1311571",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-24",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ailifdopa-raging-pit-2027-01-17-tokyo",
+        "artists": [
+            "アイリフドーパ",
+            "View From The Soyuz",
+            "Azami",
+            "C-GATE"
+        ],
+        "tourName": "DAIGOFEST制作委員会 & ANTIKNOCK pre. RAGING PIT",
+        "date": "2027-01-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Loud Rock",
+            "Metalcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://livepocket.jp/e/ragingpit4",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "DAIGOFEST制作委員会 / ANTIKNOCK",
+        "organizerUrl": null,
+        "officialUrl": "https://ailifdopa.com/live/2bdf9f5a-0a82-4fef-ac07-4770966613eb",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-24",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ailifdopa-hyper-wednesday-gig-2027-01-20-tokyo",
+        "artists": [
+            "アイリフドーパ",
+            "CHAQLA."
+        ],
+        "tourName": "アイリフドーパ pre 開運！ハイパーウェンズデーGIG 2027",
+        "date": "2027-01-20",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "浅草VAMPKIN",
+        "genres": [
+            "Loud Rock",
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4618210001-P0030001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "アイリフドーパ",
+        "organizerUrl": "https://ailifdopa.com/",
+        "officialUrl": "https://ailifdopa.com/live/5a773be7-59f1-45a6-9ce1-2a38d675f660",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-24",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ailifdopa-piano-zombie-2027-02-20-kashiwa",
+        "artists": [
+            "ピアノゾンビ",
+            "アイリフドーパ"
+        ],
+        "tourName": "ピアノゾンビ 骨殺しナイト 2MAN Circuit 再生編",
+        "date": "2027-02-20",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "柏PALOOZA",
+        "genres": [
+            "Loud Rock",
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4626840001-P0030001P021001?P1=0817",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "ピアノゾンビ",
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4626840001-P0030001P021001?P1=0817",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-24",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "keep-it-true-japan-2027-tokyo",
+        "artists": [
+            "KEEP IT TRUE"
+        ],
+        "tourName": "KEEP IT TRUE JAPAN 2027",
+        "date": "2027-11-12",
+        "endDate": "2027-11-13",
+        "prefecture": "神奈川県",
+        "venue": "川崎 CLUB CITTA'",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://chrosh.com/wp-content/uploads/2026/11/KIT-japanA5flyer-rbg.jpg",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.com/",
+        "officialUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-25",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "keep-it-true-japan-2027-tokyo-warm-up",
+        "artists": [
+            "KEEP IT TRUE"
+        ],
+        "tourName": "KEEP IT TRUE JAPAN 2027",
+        "date": "2027-11-11",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "高円寺HIGH",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://chrosh.com/wp-content/uploads/2026/11/KIT-japanA5flyer-rbg.jpg",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.com/",
+        "officialUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-25",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "keep-it-true-japan-2027-tokyo-after-show",
+        "artists": [
+            "KEEP IT TRUE"
+        ],
+        "tourName": "KEEP IT TRUE JAPAN 2027",
+        "date": "2027-11-14",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "川崎 SERBIAN NIGHT",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://chrosh.com/wp-content/uploads/2026/11/KIT-japanA5flyer-rbg.jpg",
+        "organizerName": "CHROSH Bookings",
+        "organizerUrl": "https://chrosh.com/",
+        "officialUrl": "https://chrosh.com/2026/11/06/keep-it-ture-japan-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-25",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ailifdopa-bukurock-fes2027-chiba",
+        "artists": [
+            "アイリフドーパ"
+        ],
+        "tourName": "ブクロック!フェスティバル 2027幕張",
+        "date": "2027-02-11",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "幕張メッセ 国際展示場 1～3ホール",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/bukurock-fes2027/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/bukurock-fes2027/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-11-14",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-02-07",
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://eplus.jp/s/eplus/img/webclip.png",
+        "organizerName": "イープラス",
+        "organizerUrl": "https://eplus.jp/",
+        "officialUrl": "https://eplus.jp/bukurock-fes2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-25",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "frostvoid-pre-frozen-alliance-vol1-2027-tokyo",
+        "artists": [
+            "Frostvoid",
+            "Alphoenix",
+            "Risingfall",
+            "Kitsunevi"
+        ],
+        "tourName": "Frostvoid Pre Frozen Alliance Vol.1",
+        "date": "2027-01-31",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/46686",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ws-tokyo.com/events/46686",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "rikugo-shigan-yaso-vol5-2027-tokyo",
+        "artists": [
+            "六合",
+            "Evraak",
+            "Child"
+        ],
+        "tourName": "六合 Presents「此岸夜奏 -SHIGAN YASO- Vol.5」",
+        "date": "2027-02-27",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Progressive Metal",
+            "Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/533197",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ws-tokyo.com/events/46980",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "cat-winter-fes-2027-tokyo",
+        "artists": [
+            "山本恭司 Special Session Band",
+            "CIGARS・SODA",
+            "SUPERBLOOD",
+            "CALAVERAS feat. Nadir D'Priest",
+            "DJ Take/Ucky with CatGirl"
+        ],
+        "tourName": "Club Rock Event Cathouse Japan presents 33th Anniversary Party CAT冬FES2027",
+        "date": "2027-02-21",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "WildSide Tokyo",
+        "genres": [
+            "Hard Rock",
+            "Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://ws-tokyo.com/events/47271",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ws-tokyo.com/events/47271",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "media-burst-out-vol3-2027-tokyo",
+        "artists": [
+            "MEDIA",
+            "CASBAH",
+            "ELIZA",
+            "the HAMMERED",
+            "FILL IT UP"
+        ],
+        "tourName": "MEDIA presents BURST OUT Vol.3",
+        "date": "2027-01-16",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺CRESCENDO",
+        "genres": [
+            "Heavy Metal",
+            "Thrash Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/530445",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://the-hammered.com/tour/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "aresz-rumiko-mikio-birthday-day1-2027-tokyo",
+        "artists": [
+            "ARESZ",
+            "aphasia",
+            "FILL IT UP",
+            "ゆるっと～！",
+            "Magistina Saga",
+            "OmorinOsbourne"
+        ],
+        "tourName": "瑠海狐&mikio生誕祭2DAYS☆人生は食べ放題&飲み放題-DAY1-",
+        "date": "2027-01-23",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺CRESCENDO",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/534890",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://aresz.com/web/news/live.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "aresz-rumiko-mikio-birthday-day2-2027-tokyo",
+        "artists": [
+            "ARESZ",
+            "天燐",
+            "OMEGA DRIPP",
+            "Rosario Ark",
+            "RED HEELS",
+            "Kenshin"
+        ],
+        "tourName": "瑠海狐&mikio生誕祭2DAYS☆人生は食べ放題&飲み放題-DAY2-",
+        "date": "2027-01-24",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺CRESCENDO",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/534899",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://aresz.com/web/news/live.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "xanadu-leading-the-way-release-2027-tokyo",
+        "artists": [
+            "XANADU",
+            "Papilio Effectus",
+            "VRAIN"
+        ],
+        "tourName": "XANADU new album “LEADING THE WAY” Release Party",
+        "date": "2027-01-11",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺CRESCENDO",
+        "genres": [
+            "Heavy Metal",
+            "Power Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/534708",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://tiget.net/events/534708",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "live-or-die-2027-tokyo",
+        "artists": [
+            "Thunder",
+            "NERVOUS BREAKDOWN",
+            "VRAIN",
+            "BRAVESTAKER"
+        ],
+        "tourName": "Live or Die 2027",
+        "date": "2027-01-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺CRESCENDO",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://vrain.jp/livesche.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "nein-larmers-orchestra-fes-primal-order-2027-tokyo",
+        "artists": [
+            "NEiN",
+            "KING",
+            "堊羅々木探偵事務所",
+            "断頭台のメロディー",
+            "W.A.R.P.",
+            "SEXMANIAC",
+            "VORCHAOS",
+            "Vagu*Project"
+        ],
+        "tourName": "NEiN presents Lärmers Orchestra fes+「the PRIMAL ORDER」",
+        "date": "2027-01-30",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "吉祥寺CRESCENDO",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://vaguproject.jp/schedule.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "omorock-coliseum-day1-2027-02-06",
+        "artists": [
+            "THE冠",
+            "SEX MACHINEGUNS",
+            "花団",
+            "アシュラシンドローム",
+            "THE NUGGETS",
+            "ロマンス&バカンス",
+            "MELT4"
+        ],
+        "tourName": "”重”ROCK COLISEUM 〜オモロック コロシアム2027〜 DAY.1",
+        "date": "2027-02-06",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "柏PALOOZA",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock",
+            "Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/539283",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://romavaca.com/live/omorock-coliseum-2027-day1/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "omorock-coliseum-day2-2027-02-07",
+        "artists": [
+            "THE冠",
+            "ADAM at",
+            "セックスマシーン!!",
+            "仮面女子",
+            "Broken By The Scream",
+            "プピリットパロ",
+            "虎の子ラミー"
+        ],
+        "tourName": "”重”ROCK COLISEUM 〜オモロック コロシアム2027〜 DAY.2",
+        "date": "2027-02-07",
+        "endDate": null,
+        "prefecture": "千葉県",
+        "venue": "柏PALOOZA",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock",
+            "Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/539286",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://toranoko-rammy.com/schedule/detail/index/124164",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "trident-yeeet-tour-2027-01-09-nagoya",
+        "artists": [
+            "TRiDENT"
+        ],
+        "tourName": "TRiDENT EP “Yeeet!” RELEASE TOUR Yeeet! TOUR 2027",
+        "date": "2027-01-09",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "NAGOYA JAMMIN'",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://t.pia.jp/en/pia/event/event.do?eventBundleCd=b2667781",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://trident-japan.com/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "trident-yeeet-tour-2027-01-16-osaka",
+        "artists": [
+            "TRiDENT"
+        ],
+        "tourName": "TRiDENT EP “Yeeet!” RELEASE TOUR Yeeet! TOUR 2027",
+        "date": "2027-01-16",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "OSAKA MUSE",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://t.pia.jp/en/pia/event/event.do?eventBundleCd=b2667781",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://trident-japan.com/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "trident-yeeet-tour-2027-02-13-tokyo",
+        "artists": [
+            "TRiDENT"
+        ],
+        "tourName": "TRiDENT EP “Yeeet!” RELEASE TOUR Yeeet! TOUR 2027",
+        "date": "2027-02-13",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "LIQUIDROOM",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://t.pia.jp/en/pia/event/event.do?eventBundleCd=b2667781",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://trident-japan.com/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-11-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "converge-japan-tour-2027-osaka",
+        "artists": [
+            "CONVERGE",
+            "VMO a.k.a Violent Music Orchestra",
+            "Balázs Pándi"
+        ],
+        "tourName": "CONVERGE JAPAN TOUR 2027",
+        "date": "2027-01-13",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "Yogibo META VALLEY",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/converge/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/converge/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-11-24",
+                "saleStatus": "presale",
+                "saleEndsAt": "2026-12-06",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "SMASH",
+        "organizerUrl": "https://www.smash-jpn.com/",
+        "officialUrl": "https://www.smash-jpn.com/live/?id=4822",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "converge-japan-tour-2027-nagoya",
+        "artists": [
+            "CONVERGE",
+            "UNHOLY GRAVE",
+            "Balázs Pándi"
+        ],
+        "tourName": "CONVERGE JAPAN TOUR 2027",
+        "date": "2027-01-14",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "NAGOYA CLUB QUATTRO",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/converge/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/converge/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-11-24",
+                "saleStatus": "presale",
+                "saleEndsAt": "2026-12-06",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "SMASH",
+        "organizerUrl": "https://www.smash-jpn.com/",
+        "officialUrl": "https://www.smash-jpn.com/live/?id=4822",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "converge-japan-tour-2027-tokyo",
+        "artists": [
+            "CONVERGE",
+            "kamomekamome",
+            "MERZBOW and Balázs Pándi",
+            "geji"
+        ],
+        "tourName": "CONVERGE JAPAN TOUR 2027",
+        "date": "2027-01-15",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "LIQUIDROOM",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/converge/",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/converge/",
+                "affiliateUrl": null,
+                "saleStartsAt": "2026-11-24",
+                "saleStatus": "presale",
+                "saleEndsAt": "2026-12-06",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "SMASH",
+        "organizerUrl": "https://www.smash-jpn.com/",
+        "officialUrl": "https://www.smash-jpn.com/live/?id=4822",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "disembodied-xibalba-palm-japan-tour-2027-tokyo-shinjuku-antiknock",
+        "artists": [
+            "DISEMBODIED",
+            "XIBALBA",
+            "PALM"
+        ],
+        "tourName": "DISEMBODIED / XIBALBA / PALM JAPAN TOUR 2027",
+        "date": "2027-03-18",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000054707",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/word/0000054707",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/disembodied-xibalba-palm-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "disembodied-xibalba-palm-japan-tour-2027-osaka-hokage",
+        "artists": [
+            "DISEMBODIED",
+            "XIBALBA",
+            "PALM"
+        ],
+        "tourName": "DISEMBODIED / XIBALBA / PALM JAPAN TOUR 2027",
+        "date": "2027-03-19",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋HOKAGE",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000054707",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/word/0000054707",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/disembodied-xibalba-palm-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "disembodied-xibalba-palm-japan-tour-2027-nagoya-huck-finn",
+        "artists": [
+            "DISEMBODIED",
+            "XIBALBA",
+            "PALM"
+        ],
+        "tourName": "DISEMBODIED / XIBALBA / PALM JAPAN TOUR 2027",
+        "date": "2027-03-20",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋HUCK FINN",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000054707",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/word/0000054707",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/disembodied-xibalba-palm-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "disembodied-xibalba-palm-japan-tour-2027-tokyo-shibuya-garret",
+        "artists": [
+            "DISEMBODIED",
+            "XIBALBA",
+            "PALM"
+        ],
+        "tourName": "DISEMBODIED / XIBALBA / PALM JAPAN TOUR 2027",
+        "date": "2027-03-21",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷GARRET",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000054707",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/word/0000054707",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/disembodied-xibalba-palm-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "stainless-take-da-crown-h81-houkou-2027-tokyo-antiknock",
+        "artists": [
+            "STAINLESS",
+            "H81",
+            "MACARBLE",
+            "DEAD END PATH",
+            "MINOR LEAGUE",
+            "IN FOR THE KILL",
+            "GOODFELLOWZ",
+            "Arise in Stability"
+        ],
+        "tourName": "H81 presents「咆哮」STAINLESS TAKE DA CROWN Tokyo 2027",
+        "date": "2027-03-21",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Hardcore",
+            "Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4639840001-P0030001P021001?P1=0817",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "H81",
+        "organizerUrl": null,
+        "officialUrl": "https://ais.x0.com/shows/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-10-shibuya-clubasia",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-10",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷clubasia",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-11-daikanyama-unit",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-11",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "代官山UNIT",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-12-americamura-drop",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-12",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "アメリカ村DROP",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-13-imaike-club3star",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-13",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "今池CLUB 3STAR",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drain-japan-tour-2027-2027-03-14-shinjuku-antiknock",
+        "artists": [
+            "DRAIN"
+        ],
+        "tourName": "DRAIN JAPAN TOUR 2027",
+        "date": "2027-03-14",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4625530001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/drain-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "heavy-garlic-metal-chaos-2027-tokyo-shinjuku-antiknock",
+        "artists": [
+            "GARLICBOYS",
+            "THE冠"
+        ],
+        "tourName": "ANTIKNOCK presents「HEAVY GARLIC METAL CHAOS」",
+        "date": "2027-03-22",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Heavy Metal",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4631250001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "新宿ANTIKNOCK",
+        "organizerUrl": "https://www.antiknock.net/schedule/20270322/",
+        "officialUrl": "https://garlicboys.net/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-19-tokyo-daikanyama-unit",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-19",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "代官山UNIT",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-20-yokohama-7th-avenue",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-20",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "横浜7th AVENUE",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-21-osaka-shinsaibashi-drop",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-21",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋DROP",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-22-kyoto-muse",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-22",
+        "endDate": null,
+        "prefecture": "京都府",
+        "venue": "京都MUSE",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "counterparts-japan-tour-2027-2027-02-23-tokyo-shinjuku-antiknock",
+        "artists": [
+            "COUNTERPARTS"
+        ],
+        "tourName": "COUNTERPARTS JAPAN TOUR 2027",
+        "date": "2027-02-23",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4643500001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "BLOODAXE TOUR",
+        "organizerUrl": "https://bloodaxefest.jp/baxetour/",
+        "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-19-tokyo-shinjuku-nine-spices",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-19",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿NINE SPICES",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-20-kanagawa-yokohama-bb-street",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-20",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "横浜B.B.STREET",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-21-osaka-shinsaibashi-pangea",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-21",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋PANGEA",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-22-aichi-nagoya-partyz",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-22",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋PARTY’z",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "drug-church-japan-tour-2027-2027-02-23-tokyo-shindaita-fever",
+        "artists": [
+            "DRUG CHURCH"
+        ],
+        "tourName": "DRUG CHURCH Japan Tour 2027",
+        "date": "2027-02-23",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新代田FEVER",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/word/0000159519",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "ICE GRILL$",
+        "organizerUrl": "https://icegrills.jp/",
+        "officialUrl": "https://icegrills.jp/drugchurchjapan2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "headbussa-retribute-tour-2027-2027-01-22-osaka-shinsaibashi-hokage",
+        "artists": [
+            "HEADBUSSA"
+        ],
+        "tourName": "RETRIBUTE TOUR 2027 - HEADBUSSA Live in Japan",
+        "date": "2027-01-22",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋HOKAGE",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "RETRIBUTION NETWORK / RETRIBUTE RECORDS",
+        "organizerUrl": "https://retribution.ocnk.net/",
+        "officialUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "headbussa-retribute-tour-2027-2027-01-23-nagoya-kamimaezu-club-zion",
+        "artists": [
+            "HEADBUSSA"
+        ],
+        "tourName": "RETRIBUTE TOUR 2027 - HEADBUSSA Live in Japan",
+        "date": "2027-01-23",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "上前津CLUB ZION",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "RETRIBUTION NETWORK / RETRIBUTE RECORDS",
+        "organizerUrl": "https://retribution.ocnk.net/",
+        "officialUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "headbussa-retribute-tour-2027-2027-01-24-tokyo-nakano-moonstep",
+        "artists": [
+            "HEADBUSSA"
+        ],
+        "tourName": "RETRIBUTE TOUR 2027 - HEADBUSSA Live in Japan",
+        "date": "2027-01-24",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "中野MOONSTEP",
+        "genres": [
+            "Hardcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "RETRIBUTION NETWORK / RETRIBUTE RECORDS",
+        "organizerUrl": "https://retribution.ocnk.net/",
+        "officialUrl": "https://retribution.ocnk.net/phone/product/26993",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "cancer-bats-give-me-dirt-japan-2027-02-09-osaka-namba-holy-mountain",
+        "artists": [
+            "CANCER BATS"
+        ],
+        "tourName": "CANCER BATS \"GIVE ME DIRT JAPAN\"",
+        "date": "2027-02-09",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "Yogibo HOLY MOUNTAIN",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/cancerbats",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "DARK HORSES",
+        "organizerUrl": "https://note.com/dh_darkhorses",
+        "officialUrl": "https://note.com/dh_darkhorses/n/n3636c2823ad1",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "cancer-bats-give-me-dirt-japan-2027-02-10-nagoya-imaike-club-3star",
+        "artists": [
+            "CANCER BATS"
+        ],
+        "tourName": "CANCER BATS \"GIVE ME DIRT JAPAN\"",
+        "date": "2027-02-10",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "今池CLUB 3STAR",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/cancerbats",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "DARK HORSES",
+        "organizerUrl": "https://note.com/dh_darkhorses",
+        "officialUrl": "https://note.com/dh_darkhorses/n/n3636c2823ad1",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "cancer-bats-give-me-dirt-japan-2027-02-11-tokyo-shibuya-cyclone",
+        "artists": [
+            "CANCER BATS"
+        ],
+        "tourName": "CANCER BATS \"GIVE ME DIRT JAPAN\"",
+        "date": "2027-02-11",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷CYCLONE",
+        "genres": [
+            "Hardcore",
+            "Metalcore"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/cancerbats",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "DARK HORSES",
+        "organizerUrl": "https://note.com/dh_darkhorses",
+        "officialUrl": "https://note.com/dh_darkhorses/n/n3636c2823ad1",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-01",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "kingdom-new-year-hard-rock-party-2027-day1-okayama",
+        "artists": [
+            "紫の虹",
+            "DAYONE",
+            "Mockery Crew",
+            "Are you canzy?617"
+        ],
+        "tourName": "KINGDOM NEW YEAR HARD ROCK PARTY 2027 Day1 CEO HIRAI Birthday celebration live",
+        "date": "2027-01-10",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4608130001-P0030001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "CRAZYMAMA KINGDOM / Banquet Union",
+        "organizerUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "officialUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "kingdom-new-year-hard-rock-party-2027-day2-okayama",
+        "artists": [
+            "大山まき",
+            "久保田陽子",
+            "Kanちゃん",
+            "渋谷有希子",
+            "Rie a.k.a.Suzaku",
+            "独楽樹ハル",
+            "小川友希",
+            "欧州 (tb-Europe)"
+        ],
+        "tourName": "KINGDOM NEW YEAR HARD ROCK PARTY 2027 Day2 CEO HIRAI Birthday celebration live",
+        "date": "2027-01-16",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4608190001-P0030001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "CRAZYMAMA KINGDOM / Banquet Union",
+        "organizerUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "officialUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-01-01",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "okayama-kingdom-metal-battle-zone-2027-03-13",
+        "artists": [
+            "YAVA HALEN (tb VAN HALEN)",
+            "OZZIKI Osbourne (tb Ozzy Osbourne)",
+            "LOVEHUNTER (tb Whitesnake)",
+            "OKAYAMA RISING FORCE (tb Rising Force)"
+        ],
+        "tourName": "OKAYAMA CRAZY MAMA KINGDOM 20th Anniversary Metal Battle Zone 2027",
+        "date": "2027-03-13",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "CRAZYMAMA KINGDOM / Banquet Union",
+        "organizerUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-03-01",
+        "officialUrl": "https://banquetunion.com/kingdom/schedule?startdate=2027-03-01",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "metal-illusion-kingdom-20th-show-vol2-2027-04-10",
+        "artists": [
+            "THE WORLD KISS (tb-KISS)",
+            "UudasPriest (tb-Judas Priest)",
+            "欧州 (tb-Europe)"
+        ],
+        "tourName": "METAL ILLUSION CEO HIRAI Presents KINGDOM 20th Anniversary SHOW Vol.2",
+        "date": "2027-04-10",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "岡山CRAZYMAMA KINGDOM",
+        "genres": [
+            "Heavy Metal",
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4622760001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4622760001-P0030001P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "monster-of-fxxk-day1-2027-02-13-hiroshima",
+        "artists": [
+            "SNAGGLETOOTH",
+            "VOLKIN",
+            "KICK ASS",
+            "DrugMisQ",
+            "はらだまさみバンド",
+            "PUNISHER"
+        ],
+        "tourName": "Monster of FxxK “2DAYS” 凍てつく狂宴！冬夜のメタル咆哮！ DAY.1",
+        "date": "2027-02-13",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "広島Live space Reed",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4641320001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "PUNISHER",
+        "organizerUrl": "https://ameblo.jp/gaqblog/entry-12985288214.html",
+        "officialUrl": "https://reed-music.jp/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "monster-of-fxxk-day2-2027-02-14-hiroshima",
+        "artists": [
+            "eFReeT",
+            "ROSENKREUZ",
+            "motoki",
+            "悪徒ノ魔II凛",
+            "Fang & claw",
+            "PUNISHER"
+        ],
+        "tourName": "Monster of FxxK “2DAYS” 凍てつく狂宴！冬夜のメタル咆哮！ DAY.2",
+        "date": "2027-02-14",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "広島Live space Reed",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4641330001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "PUNISHER",
+        "organizerUrl": "https://ameblo.jp/gaqblog/entry-12985288214.html",
+        "officialUrl": "https://reed-music.jp/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "alive-in-earthdom-2027-03-06-tokyo",
+        "artists": [
+            "ABIGAIL",
+            "DRACONIS INFERNUM (from Malaysia)",
+            "BARBATOS",
+            "POISONED BLOOD",
+            "ASBESTOS",
+            "ORGASM 666"
+        ],
+        "tourName": "ALIVE in....EARTHDOM 2027",
+        "date": "2027-03-06",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新大久保EARTHDOM",
+        "genres": [
+            "Heavy Metal",
+            "Black Metal",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4622340001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4622340001-P0030001P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "battle-deep-purple-rainbow-2027-05-22-kobe",
+        "artists": [
+            "TRIBUTE DEEP PURPLE ’72",
+            "CHASE THE Rainbow"
+        ],
+        "tourName": "Battle of DEEP PURPLE’72 & RAINBOW’76",
+        "date": "2027-05-22",
+        "endDate": null,
+        "prefecture": "兵庫県",
+        "venue": "神戸 CHICKEN GEORGE",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4592300001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://concerto-moon.com/2026/10/01/%E5%B3%B6-%E7%B4%80%E5%8F%B2%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E5%87%BA%E6%BC%94%E6%83%85%E5%A0%B1%E3%80%9027-5-22-battle-of-deep-purple72-rainbow76/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "mazzy-nokosare-zima-1-2027-06-06-shimokitazawa",
+        "artists": [
+            "HELLCHILD",
+            "CRY",
+            "HYDROPHOBIA",
+            "BASSAIUM"
+        ],
+        "tourName": "MAZZY PRESENTS 『NOKOSARE-ZIMA.1』",
+        "date": "2027-06-06",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "下北沢SHELTER",
+        "genres": [
+            "Death Metal",
+            "Hardcore",
+            "Grindcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4641980001-P0030001P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "MAZZY",
+        "organizerUrl": "https://eplus.jp/sf/detail/4641980001-P0030001P021001",
+        "officialUrl": "https://eplus.jp/sf/detail/4641980001-P0030001P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "blood-stain-child-25th-anniversary-origin-2027-07-17-tokyo",
+        "artists": [
+            "BLOOD STAIN CHILD"
+        ],
+        "tourName": "BLOOD STAIN CHILD 25TH ANNIVERSARY SHOW “ORIGIN”",
+        "date": "2027-07-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "clubasia",
+        "genres": [
+            "Melodic Death Metal",
+            "Trance Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/1115300001-P0030006P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/1115300001-P0030006P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "lumirise-release-tour-2027-01-08-tokyo",
+        "artists": [
+            "LUMiRiSE"
+        ],
+        "tourName": "1st EP「タイトル未定」RELEASE TOUR",
+        "date": "2027-01-08",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SHIBUYA O-Crest",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lumirise.biz/live/2f550c8c-f298-4619-b54e-0407d90f9bf6",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "lumirise-hapikore-circuit-2027-01-09-tokyo",
+        "artists": [
+            "LUMiRiSE"
+        ],
+        "tourName": "ハピコレ!!12th Anniversary!!『ハピコレ!! CIRCUIT 2027』",
+        "date": "2027-01-09",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "下北沢4会場サーキット (CLUB251 / ReG / MOSAiC / 近松)",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://livepocket.jp/e/hapikore2027",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lumirise.biz/live/deea2ed7-cd49-4de8-a199-c407c71a02ab",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "lumirise-release-tour-2027-01-17-osaka",
+        "artists": [
+            "LUMiRiSE"
+        ],
+        "tourName": "1st EP「タイトル未定」RELEASE TOUR",
+        "date": "2027-01-17",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "梅田Zeela",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lumirise.biz/live/325de988-480e-4d25-bcd5-ee9dc79f19f4",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "lumirise-hacho-kyomei-2027-02-06-hamamatsu",
+        "artists": [
+            "LUMiRiSE"
+        ],
+        "tourName": "波長共鳴 vol.6",
+        "date": "2027-02-06",
+        "endDate": null,
+        "prefecture": "静岡県",
+        "venue": "LiveHouse浜松窓枠",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/534290",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lumirise.biz/live/f7f81f9f-6735-4b25-98b3-f5f16d648bfb",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "lumirise-release-tour-2027-02-23-nagoya",
+        "artists": [
+            "LUMiRiSE"
+        ],
+        "tourName": "1st EP「タイトル未定」RELEASE TOUR",
+        "date": "2027-02-23",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "栄R・A・D",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lumirise.biz/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "lumirise-release-tour-final-2027-03-27-tokyo",
+        "artists": [
+            "LUMiRiSE"
+        ],
+        "tourName": "1st EP「タイトル未定」RELEASE TOUR FINAL",
+        "date": "2027-03-27",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SHIBUYA Eggman",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lumirise.biz/live/93de9213-bae1-4e22-a47a-143453a0ef85",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "lonesome-blue-into-the-blue-sky-2027-tokyo",
+        "artists": [
+            "Lonesome_Blue"
+        ],
+        "tourName": "Lonesome_Blue ONEMAN LIVE 2027「Into the Blue Sky」",
+        "date": "2027-01-16",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SHIBUYA CLUB QUATTRO",
+        "genres": [
+            "Hard Rock",
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/3772960001-P0030032P021001",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://lonesomeblue.jp/intothebluesky_live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-02",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "harem-scarem-japan-tour-2027-04-08-kawasaki",
+        "artists": [
+            "HAREM SCAREM"
+        ],
+        "tourName": "HAREM SCAREM JAPAN TOUR 2027 「Rise From The Wreckage」",
+        "date": "2027-04-08",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "CLUB CITTA'",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://clubcitta.co.jp/schedule/1871",
+        "ticketLinks": [
+            {
+                "provider": "pia",
+                "url": "https://w.pia.jp/t/haremscarem2027/",
+                "affiliateUrl": null,
+                "price": 12500,
+                "saleStartsAt": "2026-12-13",
+                "saleStatus": "not_started",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://s3-citta-contents.s3.ap-northeast-1.amazonaws.com/laravel/clubcitta.co.jp/news/main_images/UtGmnTT4O9itHd9iysaVM4RJAL3POLOevJBrlHKW.webp",
+        "organizerName": "CLUB CITTA'",
+        "organizerUrl": "https://clubcitta.co.jp/",
+        "officialUrl": "https://clubcitta.co.jp/schedule/1871",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-08",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "harem-scarem-japan-tour-2027-04-09-kawasaki",
+        "artists": [
+            "HAREM SCAREM"
+        ],
+        "tourName": "HAREM SCAREM JAPAN TOUR 2027 「Rise From The Wreckage」",
+        "date": "2027-04-09",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "CLUB CITTA'",
+        "genres": [
+            "Hard Rock"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://clubcitta.co.jp/schedule/1872",
+        "ticketLinks": [
+            {
+                "provider": "pia",
+                "url": "https://w.pia.jp/t/haremscarem2027/",
+                "affiliateUrl": null,
+                "price": 12500,
+                "saleStartsAt": "2026-12-13",
+                "saleStatus": "not_started",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://s3-citta-contents.s3.ap-northeast-1.amazonaws.com/laravel/clubcitta.co.jp/news/main_images/UtGmnTT4O9itHd9iysaVM4RJAL3POLOevJBrlHKW.webp",
+        "organizerName": "CLUB CITTA'",
+        "organizerUrl": "https://clubcitta.co.jp/",
+        "officialUrl": "https://clubcitta.co.jp/schedule/1872",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-08",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "the-halo-effect-the-sum-of-us-japan-2027-05-31-tokyo",
+        "artists": [
+            "THE HALO EFFECT"
+        ],
+        "tourName": "THE SUM OF US JAPAN 2027",
+        "date": "2027-05-31",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "EX THEATER ROPPONGI",
+        "genres": [
+            "Melodic Death Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.creativeman.co.jp/event/the-halo-effect_2027/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "CREATIVEMAN PRODUCTIONS",
+        "organizerUrl": "https://www.creativeman.co.jp/",
+        "officialUrl": "https://www.creativeman.co.jp/event/the-halo-effect_2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-08",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "the-halo-effect-the-sum-of-us-japan-2027-06-01-osaka",
+        "artists": [
+            "THE HALO EFFECT"
+        ],
+        "tourName": "THE SUM OF US JAPAN 2027",
+        "date": "2027-06-01",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "梅田 CLUB QUATTRO",
+        "genres": [
+            "Melodic Death Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://www.creativeman.co.jp/event/the-halo-effect_2027/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "CREATIVEMAN PRODUCTIONS",
+        "organizerUrl": "https://www.creativeman.co.jp/",
+        "officialUrl": "https://www.creativeman.co.jp/event/the-halo-effect_2027/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-08",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "gargoyle-40th-anniversary-japan-live-king-2027-02-28-tokyo",
+        "artists": [
+            "Gargoyle",
+            "ニューロティカ",
+            "バックドロップシンデレラ"
+        ],
+        "tourName": "Gargoyle 40th Anniversary Year special event『日本ライヴ王決定戦』",
+        "date": "2027-02-28",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "高田馬場CLUB PHASE",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4643060001-P0030001P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4643060001-P0030001P021001",
+                "saleStartsAt": "2026-12-10",
+                "saleStatus": "not_started",
+                "saleEndsAt": "2026-12-15",
+                "priority": 1
+            },
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4643060001-P0030001P021001",
+                "saleStartsAt": "2026-12-26",
+                "saleStatus": "not_started",
+                "saleEndsAt": null,
+                "priority": 2
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "ニューロティカ",
+        "organizerUrl": "https://newroteka.com/",
+        "officialUrl": "https://newroteka.com/events/gargoyle40",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-09",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "nocturnal-depression-last-shows-in-japan-tokyo-2027-01-2",
+        "artists": [
+            "Nocturnal Depression",
+            "Ethereal Sin",
+            "Eternal Ice"
+        ],
+        "tourName": "Nocturnal Depression / Ethereal Sin / Eternal Ice",
+        "date": "2027-01-24",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "Holiday Shinjuku",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": null,
+        "ticketLinks": [
+            {
+                "provider": "evp",
+                "url": "https://evp.jp/others/",
+                "affiliateUrl": null,
+                "price": 8800,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "EVP4U",
+        "organizerUrl": "https://evp.jp/others/",
+        "officialUrl": "https://evp.jp/others/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ainsel-2027-02-13-0b99e0f2-ff86e72c",
+        "artists": [
+            "AINSEL",
+            "ミズニ ウキクサ",
+            "LETITOUT-lelia-",
+            "UN RêVE",
+            "パステライド",
+            "Gimmicry"
+        ],
+        "tourName": "AINSEL 10th Anniversary",
+        "date": "2027-02-13",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "福岡OP's",
+        "genres": [
+            "Loud Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": "https://ryzm.imgee.io/sites/bfd5b6d1-e408-4050-bf0d-f66596646a16/images/1a2195e2-5bdd-4ae6-9128-f13e2509f564",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ainseljapan.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ainsel-2027-02-14-0b99e0f2-0960b02e",
+        "artists": [
+            "AINSEL",
+            "ミズニ ウキクサ",
+            "LETITOUT-lelia-",
+            "SETARIA",
+            "Gimmicry"
+        ],
+        "tourName": "AINSEL 10th Anniversary",
+        "date": "2027-02-14",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "小倉FUSE",
+        "genres": [
+            "Loud Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": "https://ryzm.imgee.io/sites/bfd5b6d1-e408-4050-bf0d-f66596646a16/images/1a2195e2-5bdd-4ae6-9128-f13e2509f564",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ainseljapan.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ainsel-2027-02-19-0b99e0f2-8f42560f",
+        "artists": [
+            "AINSEL",
+            "The Number Zero"
+        ],
+        "tourName": "AINSEL 10th Anniversary / The Number Zero GIVE ME A WORD TOUR 2026–2027 FINAL",
+        "date": "2027-02-19",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "渋谷Club ASIA",
+        "genres": [
+            "Loud Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": "https://ryzm.imgee.io/sites/bfd5b6d1-e408-4050-bf0d-f66596646a16/images/1a2195e2-5bdd-4ae6-9128-f13e2509f564",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ainseljapan.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "saiseiga-2027-02-20-13694d7d-fab9c67c",
+        "artists": [
+            "SAISEIGA",
+            "MELT4",
+            "Broken By The Scream",
+            "BRIDEAR"
+        ],
+        "tourName": "MELT4 Presents Welcome to Meltpolis Pt.3 - FLY HIGH, BUTTERFLY -",
+        "date": "2027-02-20",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "横浜BuzzFront",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://livepocket.jp/e/meltpolispt3",
+        "ticketLinks": [
+            {
+                "provider": "livepocket",
+                "url": "https://livepocket.jp/e/meltpolispt3",
+                "affiliateUrl": null,
+                "price": 4400,
+                "saleStartsAt": "2026-12-19",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-02-20",
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": "MELT4",
+        "organizerUrl": "https://melt4.com/",
+        "officialUrl": "https://www.saiseiga.com/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "delrium-2027-01-23-dd865087-b80cb532",
+        "artists": [
+            "DELRIUM"
+        ],
+        "tourName": "DELRIUM from KOREA JAPAN TOUR2027",
+        "date": "2027-01-23",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "Thunder Snake ATSUGI",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4651280001-P0030001P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4651280001-P0030001P021001",
+                "affiliateUrl": null,
+                "price": null,
+                "saleStartsAt": null,
+                "saleStatus": "not_started",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4651280001-P0030001P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "mardelas-raccoon-festival-vol-3-2027-03-20",
+        "artists": [
+            "Mardelas"
+        ],
+        "tourName": "Raccoon Festival vol.3",
+        "date": "2027-03-20",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "青山 RizM",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://mardelas.com/live/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "coldrain-2027-03-30-tohoku-sendai",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-03-30",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "MACANA",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "coldrain-2027-03-31-tohoku-morioka",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-03-31",
+        "endDate": null,
+        "prefecture": "岩手県",
+        "venue": "CLUBCHANGE WAVE",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "coldrain-2027-04-02-tohoku-akita",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-02",
+        "endDate": null,
+        "prefecture": "秋田県",
+        "venue": "Club SWINDLE",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "coldrain-2027-04-03-tohoku-aomori",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-03",
+        "endDate": null,
+        "prefecture": "青森県",
+        "venue": "Quarter",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "coldrain-2027-04-05-tohoku-yamagata",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-05",
+        "endDate": null,
+        "prefecture": "山形県",
+        "venue": "ミュージック昭和SESSION",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "coldrain-2027-04-06-tohoku-koriyama",
+        "artists": [
+            "coldrain"
+        ],
+        "tourName": "TOHOKU / 47 TOUR 2027",
+        "date": "2027-04-06",
+        "endDate": null,
+        "prefecture": "福島県",
+        "venue": "#9",
+        "genres": [
+            "Loud Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://coldrain.jp/blogs/live/tagged/tour",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-17",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-01-24-fukuoka",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-01-24",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "福岡graf",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-01-26-osaka",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-01-26",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "心斎橋CLAPPER",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-01-27-aichi",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-01-27",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "今池CLUB 3STAR",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-02-09-fukushima",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-02-09",
+        "endDate": null,
+        "prefecture": "福島県",
+        "venue": "福島PEAK ACTION",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-02-10-miyagi",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-02-10",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "仙台ROCKATERIA",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-03-28-ishikawa",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-03-28",
+        "endDate": null,
+        "prefecture": "石川県",
+        "venue": "金沢gate Black.",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-03-29-niigata",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-03-29",
+        "endDate": null,
+        "prefecture": "新潟県",
+        "venue": "新潟CLUB RIVERST",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-04-10-sapporo",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-04-10",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌VyPass.",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-04-11-sapporo",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-04-11",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌VyPass.",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-tour-2027-04-22-tokyo",
+        "artists": [
+            "Zeke Deux"
+        ],
+        "tourName": "Zeke Deux TOUR2027 [Salvation]",
+        "date": "2027-04-22",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "BLAZE GOTANDA",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://www.zekedeux.jp/pages/6207923/news",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "zeke-deux-salvation-extra-2027-02-24-tokyo",
+        "artists": [
+            "Zeke Deux",
+            "MeltyCΛlt",
+            "ALBEDO",
+            "GERTENA"
+        ],
+        "tourName": "Zeke Deux主催-地方創生交流イベント- [Salvation-Extra Edition-]",
+        "date": "2027-02-24",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "巣鴨獅子王",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://eplus.jp/sf/detail/4455470001-P0030031P021001?P1=0817",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "Starwave Records",
+        "organizerUrl": "https://www.zekedeux.jp/",
+        "officialUrl": "https://eplus.jp/sf/detail/4455470001-P0030031P021001?P1=0817",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-28",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "rezet-2027-02-12-eef9a52a-06b39308",
+        "artists": [
+            "REZET",
+            "ICE WAR",
+            "Antagonizor",
+            "BAFOMET"
+        ],
+        "tourName": "TRUE THRASH FEST 2027 - Warm up party",
+        "date": "2027-02-12",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新大久保EARTHDOM",
+        "genres": [
+            "Thrash Metal",
+            "Heavy Metal"
+        ],
+        "isInternational": true,
+        "ticketUrl": "https://eplus.jp/sf/detail/4645330001-P0030001P021001",
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/sf/detail/4645330001-P0030001P021001",
+                "affiliateUrl": null,
+                "price": 3900,
+                "saleStartsAt": "2026-12-05",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-02-10",
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://eplus.jp/s/image/464533/0001/000/20261206141854014.png",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://eplus.jp/sf/detail/4645330001-P0030001P021001",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "undying-words-2027-01-09-6b2110cf-045ac45f",
+        "artists": [
+            "UNDYING WORDS",
+            "DOLL PARTS",
+            "ASTERISM",
+            "MANATY"
+        ],
+        "tourName": "UNDYING WORDS pre. 1st Full Album「NOT WHAT I WAS」Release Tour 2027 Vol.1",
+        "date": "2027-01-09",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿ANTIKNOCK",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://livepocket.jp/e/uw_nwiw",
+        "ticketLinks": [
+            {
+                "provider": "livepocket",
+                "url": "https://livepocket.jp/e/uw_nwiw",
+                "affiliateUrl": null,
+                "price": 4000,
+                "saleStartsAt": "2026-12-06",
+                "saleStatus": "on_sale",
+                "saleEndsAt": "2027-01-08",
+                "priority": 1
+            },
+            {
+                "provider": "twitcasting",
+                "url": "https://premier.twitcasting.tv/antiknock1985/shopcart/467064",
+                "affiliateUrl": null,
+                "price": 3500,
+                "saleStartsAt": "2026-12-06",
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 2
+            }
+        ],
+        "imageUrl": "https://www.antiknock.net/wp/wp-content/uploads/2026/12/1.9.UNDYING-WORDS.jpg",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://asterism.asia/schedule/detail/?c=&id=398",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "undying-words-2027-02-11-not-what-i-was-vol2",
+        "artists": [
+            "UNDYING WORDS"
+        ],
+        "tourName": "UNDYING WORDS pre. 1st Full Album「NOT WHAT I WAS」Release Tour 2027 Vol.2",
+        "date": "2027-02-11",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "アメリカ村DROP",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.undyingwords.com/blank",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "undying-words-2027-03-28-not-what-i-was-vol3",
+        "artists": [
+            "UNDYING WORDS",
+            "Illumina from ArkRoyal",
+            "aika 27th BAND",
+            "Pinky Donna"
+        ],
+        "tourName": "UNDYING WORDS pre. NOT WHAT I WAS Release tour 2027 Vol.3",
+        "date": "2027-03-28",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌KLUB COUNTER ACTION",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://tiget.net/events/549672",
+        "ticketLinks": [
+            {
+                "provider": "tiget",
+                "url": "https://tiget.net/events/549672",
+                "affiliateUrl": null,
+                "price": 4000,
+                "saleStartsAt": "2026-12-28",
+                "saleStatus": "on_sale",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.undyingwords.com/blank",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "undying-words-2027-04-23-not-what-i-was-vol4",
+        "artists": [
+            "UNDYING WORDS"
+        ],
+        "tourName": "UNDYING WORDS pre. 1st Full Album「NOT WHAT I WAS」Release Tour 2027 Vol.4 - Tour Final One-Man",
+        "date": "2027-04-23",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "六本木unravel tokyo",
+        "genres": [
+            "Heavy Metal"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://www.undyingwords.com/blank",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-29",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+
+    {
+        "id": "w-o-d-2027-03-22",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-03-22",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "F.A.D YOKOHAMA",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-03-25",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-03-25",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌PENNY LANE24",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-03-27",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-03-27",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "帯広studio REST",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-04-03",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-04-03",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "image",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-04-04",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-04-04",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "セカンド・クラッチ",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-04-29",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-04-29",
+        "endDate": null,
+        "prefecture": "京都府",
+        "venue": "KYOTO MUSE",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-07",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-07",
+        "endDate": null,
+        "prefecture": "静岡県",
+        "venue": "浜松窓枠",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-09",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-09",
+        "endDate": null,
+        "prefecture": "香川県",
+        "venue": "高松DIME",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-14",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-14",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "BEAT STATION",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-15",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-15",
+        "endDate": null,
+        "prefecture": "熊本県",
+        "venue": "B9.V2",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-21",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-21",
+        "endDate": null,
+        "prefecture": "茨城県",
+        "venue": "水戸ライトハウス",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-30",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-30",
+        "endDate": null,
+        "prefecture": "栃木県",
+        "venue": "HEAVEN’S ROCK 宇都宮 VJ-2",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-06-11",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-06-11",
+        "endDate": null,
+        "prefecture": "長野県",
+        "venue": "CLUB JUNK BOX",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-06-12",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-06-12",
+        "endDate": null,
+        "prefecture": "新潟県",
+        "venue": "GOLDEN PIGS RED STAGE",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-06-18",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-06-18",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "仙台darwin",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-06-20-26893fdd-617b838c",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-06-20",
+        "endDate": null,
+        "prefecture": "岩手県",
+        "venue": "the five morioka",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-07-03",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-07-03",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "豊洲PIT",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-07-09",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-07-09",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋DIAMOND HALL",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-07-11",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-07-11",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "GORILLA HALL OSAKA",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-31",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "knosis-exdeus-release-show-2027-02-23",
+        "artists": [
+            "KNOSIS"
+        ],
+        "tourName": "KNOSIS",
+        "date": "2027-02-23",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "CLUB CITTA'",
+        "genres": [
+            "Metalcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [
+            {
+                "provider": "eplus",
+                "url": "https://eplus.jp/knosis/",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://s3-citta-contents.s3.ap-northeast-1.amazonaws.com/laravel/clubcitta.co.jp/events/image/GNJuUtdsZT15kfsTgChvCrm0WmHd8MJL5CJGav30.webp",
+        "organizerName": "KNOSIS",
+        "organizerUrl": "https://knosis.stores.jp/",
+        "officialUrl": "https://clubcitta.co.jp/schedule/1886",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ainsel-2027-01-22-drop-25354b0e",
+        "artists": [
+            "AINSEL",
+            "The Number Zero",
+            "ixSCREAM CORPSE",
+            "DIVIBE",
+            "ANYDOUBT"
+        ],
+        "tourName": "AINSEL 10th Anniversary / The Number Zero GIVE ME A WORD TOUR 2026–2027",
+        "date": "2027-01-22",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "大阪DROP",
+        "genres": [
+            "Metalcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": "https://ryzm.imgee.io/sites/bfd5b6d1-e408-4050-bf0d-f66596646a16/images/1a2195e2-5bdd-4ae6-9128-f13e2509f564",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ainseljapan.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ainsel-2027-01-23-kingsx-3bcd99b5",
+        "artists": [
+            "AINSEL",
+            "The Number Zero",
+            "Anny",
+            "AILLNESS",
+            "ノーサイド・アウトサイダー"
+        ],
+        "tourName": "AINSEL 10th Anniversary / The Number Zero GIVE ME A WORD TOUR 2026–2027",
+        "date": "2027-01-23",
+        "endDate": null,
+        "prefecture": "兵庫県",
+        "venue": "神戸KINGSX",
+        "genres": [
+            "Metalcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": "https://ryzm.imgee.io/sites/bfd5b6d1-e408-4050-bf0d-f66596646a16/images/1a2195e2-5bdd-4ae6-9128-f13e2509f564",
+        "organizerName": "RYZM",
+        "organizerUrl": "https://ainseljapan.ryzm.jp/live",
+        "officialUrl": "https://ainseljapan.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ainsel-2027-04-16-easygoings-8f615c0c",
+        "artists": [
+            "AINSEL"
+        ],
+        "tourName": "AINSEL 10th Anniversary",
+        "date": "2027-04-16",
+        "endDate": null,
+        "prefecture": "埼玉県",
+        "venue": "埼玉EASYGOINGS",
+        "genres": [
+            "Metalcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": "https://ryzm.imgee.io/sites/bfd5b6d1-e408-4050-bf0d-f66596646a16/images/1a2195e2-5bdd-4ae6-9128-f13e2509f564",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ainseljapan.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "ainsel-2027-04-17-heist-25291f95",
+        "artists": [
+            "AINSEL"
+        ],
+        "tourName": "AINSEL 10th Anniversary",
+        "date": "2027-04-17",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "新宿HEIST",
+        "genres": [
+            "Metalcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [],
+        "imageUrl": "https://ryzm.imgee.io/sites/bfd5b6d1-e408-4050-bf0d-f66596646a16/images/1a2195e2-5bdd-4ae6-9128-f13e2509f564",
+        "organizerName": null,
+        "organizerUrl": null,
+        "officialUrl": "https://ainseljapan.ryzm.jp/live",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-15",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+    {
+        "id": "souljapan-2027-01-02-a020fe20-b12d08a1",
+        "artists": [
+            "SOULJAPAN",
+            "View From The Soyuz",
+            "C-GATE",
+            "GUNGIRE",
+            "THE LA..."
+        ],
+        "tourName": "SOULJAPAN / View From The Soyuz / C-GATE / GUNGIRE / THE LA...",
+        "date": "2027-01-02",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "SHINJUKU ANTIKNOCK",
+        "genres": [
+            "Metalcore",
+            "Hardcore"
+        ],
+        "isInternational": false,
+        "ticketUrl": null,
+        "ticketLinks": [
+            {
+                "provider": "other",
+                "url": "https://www.antiknock.net/schedule/20270102/",
+                "affiliateUrl": null,
+                "saleStartsAt": null,
+                "saleStatus": "unknown",
+                "saleEndsAt": null,
+                "priority": 1
+            }
+        ],
+        "imageUrl": "https://www.antiknock.net/wp/wp-content/uploads/2026/11/6575c84599a7b44cd2dc03d545a4b842.jpg",
+        "organizerName": "SHINJUKU ANTIKNOCK",
+        "organizerUrl": "https://www.antiknock.net/",
+        "officialUrl": "https://www.antiknock.net/schedule/20270102/",
+        "status": "scheduled",
+        "candidateCreatedAt": "2026-12-30",
+        "publishedAt": "2026-12-31",
+        "updatedAt": "2026-12-31"
+    },
+];
 
 export const publishedEvents = realEvents;
 
