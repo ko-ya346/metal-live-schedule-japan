@@ -27071,5 +27071,45 @@ export const candidateEvents: CandidateEvent[] = [
         "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
         "collectedAt": "2026-12-31",
         "reviewedAt": "2026-12-31"
-    }
+    },
+    {
+        id: "maroon-5-2027-01-30-a887afa7-01f7e114",
+        artists: [
+            "Maroon 5",
+        ],
+        tourName: "Maroon 5 Asia 2027",
+        date: "2027-01-30",
+        endDate: "2027-02-02",
+        prefecture: "東京都",
+        venue: "東京ドーム",
+        genres: [
+            "ジャンル未確認",
+        ],
+        isInternational: true,
+        ticketUrl: "https://www.livenationhip.co.jp/all-events/maroon-5-tickets-ae618",
+        ticketLinks: [
+                        {
+                provider: "pia",
+                url: "https://www.livenationhip.co.jp/all-events/maroon-5-tickets-ae618",
+                affiliateUrl: null,
+                saleStartsAt: null,
+                saleStatus: "unknown",
+                saleEndsAt: null,
+                priority: 1,
+            },
+        ],
+        imageUrl: "https://networksites.livenationinternational.com/networksites/qybb2uad/static_outdoor-concertvision_1920x1080_maroon5_2027_regional_venue_date_v2.jpg",
+        organizerName: "LIVE NATION H.I.P.",
+        organizerUrl: "https://www.livenationhip.co.jp/all-events/maroon-5-tickets-ae618",
+        officialUrl: null,
+        sourceUrl: "https://www.livenationhip.co.jp/all-events/maroon-5-tickets-ae618",
+        sourceType: "promoter",
+        sourceName: "LIVE NATION H.I.P. tour schedule（国内広域確認）",
+        confidence: "low",
+        eventStatus: "scheduled",
+        reviewStatus: "review_needed",
+        reviewNotes: "Codex確認要（Open-weight QA）: 根拠ページから日本国内の開催地・都道府県を明確に判断できない / ジャンル未確認。公式ページで確認してください。 Open-weight生成メモ（未検証）: 海外アーティストの日本公演で、金属/重音楽の範囲に該当しない",
+        collectedAt: "2027-01-01",
+        reviewedAt: null,
+    },
 ];
