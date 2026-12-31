@@ -1,0 +1,180 @@
+.dashboard {
+  display: grid;
+  gap: 18px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  background: #101010;
+}
+
+.periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.periodLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  color: #f2f2ef;
+  background: #151515;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.activePeriod {
+  border-color: #ff6b6b;
+  color: #ffffff;
+  background: #351818;
+}
+
+.periodNote {
+  margin: 0;
+  color: #a9a9a2;
+  font-size: 0.84rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricCard,
+.panel,
+.notice {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  background: #151515;
+}
+
+.metricLabel {
+  margin: 0;
+  color: #b9b9b3;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.metricValue {
+  display: block;
+  margin-top: 8px;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.metricChange {
+  display: block;
+  margin-top: 8px;
+  color: #a9a9a2;
+  font-size: 0.78rem;
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.table th,
+.table td {
+  padding: 9px 6px;
+  border-bottom: 1px solid #303030;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th {
+  color: #b9b9b3;
+  font-size: 0.76rem;
+}
+
+.table td:first-child {
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  color: #a9a9a2;
+}
+
+.notice {
+  border-left: 4px solid #c52727;
+  color: #e5e5df;
+  line-height: 1.6;
+}
+
+.notice p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .metricCard,
+  .panel,
+  .notice {
+    padding: 12px;
+  }
+
+  .panelGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .periods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .periodLink {
+    padding: 0 8px;
+  }
+}
