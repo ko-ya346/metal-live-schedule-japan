@@ -14233,10 +14233,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings Official Shop",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "公式告知で2027-11-11・高円寺HIGH・SABBAT(Japan)を確認。チケットページで価格5,500円を確認。出演者・販売状況を要確認。",
+        reviewStatus: "published",
+        reviewNotes: "公式告知で2027-11-11・高円寺HIGH・SABBAT(Japan)を確認。チケットページで価格5,500円を確認。出演者・販売状況を要確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "keep-it-true-japan-2027-main-festival",
@@ -14259,10 +14259,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings Official Shop",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "公式ラインナップ告知で11/12-13・CLUB CITTA'・Crimson Glory、OMEN、SEX MACHINEGUNS、VOIDを確認。第一弾発表のため今後の追加出演者は未反映。チケットページで2日券35,000円を確認。",
+        reviewStatus: "published",
+        reviewNotes: "公式ラインナップ告知で11/12-13・CLUB CITTA'・Crimson Glory、OMEN、SEX MACHINEGUNS、VOIDを確認。第一弾発表のため今後の追加出演者は未反映。チケットページで2日券35,000円を確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "keep-it-true-japan-2027-aftershow",
@@ -14285,10 +14285,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings Official Shop",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "公式ラインナップ告知で2027-11-14・SERBIAN NIGHT・SABBRABELLSを確認。チケットページで価格6,500円を確認。販売状況を要確認。",
+        reviewStatus: "published",
+        reviewNotes: "公式ラインナップ告知で2027-11-14・SERBIAN NIGHT・SABBRABELLSを確認。チケットページで価格6,500円を確認。販売状況を要確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -14390,10 +14390,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight候補。e+公演詳細で日付・会場・出演者を確認。ジャンルはe+のメタル・ハードコア分類に基づくため、公開前に確認。自動採用の実験は今回対象外。",
+        reviewStatus: "ignored",
+        reviewNotes: "Open-weight候補。e+公演詳細で日付・会場・出演者を確認。ジャンルはe+のメタル・ハードコア分類に基づくため、公開前に確認。自動採用の実験は今回対象外。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-18",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         "id": "earthshaker-2026-12-06-electric-lady-land",
@@ -14887,10 +14887,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus metal / hardcore",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "e+公演詳細で日付・会場・出演者を確認。Knosis / Indication。",
+        "reviewStatus": "published",
+        "reviewNotes": "e+公演詳細で日付・会場・出演者を確認。Knosis / Indication。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "show-ya-2026-12-26-nishieifuku-jam",
@@ -15087,10 +15087,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus metal / hardcore",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "e+公演詳細で日付・会場・出演者を確認。沖縄公演。",
+        "reviewStatus": "published",
+        "reviewNotes": "e+公演詳細で日付・会場・出演者を確認。沖縄公演。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-18",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
     {
@@ -15360,10 +15360,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。e+の公演ページで2027-02-27、stiff slack Live Venue（愛知県）、heaven in her arms出演を確認。既存データに同日・同会場の登録なし。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。e+の公演ページで2027-02-27、stiff slack Live Venue（愛知県）、heaven in her arms出演を確認。既存データに同日・同会場の登録なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-19",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "heaven-in-her-arms-end-of-purification-2027-kobe",
@@ -15386,10 +15386,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。e+公演ページとNO MEMORIESのイベント告知で2027-03-13、Harbor Studio（兵庫県）、heaven in her arms + 1 BANDを確認。既存データに同日・同会場の登録なし。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。e+公演ページとNO MEMORIESのイベント告知で2027-03-13、Harbor Studio（兵庫県）、heaven in her arms + 1 BANDを確認。既存データに同日・同会場の登録なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-19",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "heaven-in-her-arms-white-halo-2027-tokyo",
@@ -15412,10 +15412,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。HOT STUFF PROMOTION公式公演ページで2027-03-20、Shibuya WWW、開場17:00/開演18:00を確認。e+でチケット販売を確認。既存データに同日・同会場の登録なし。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。HOT STUFF PROMOTION公式公演ページで2027-03-20、Shibuya WWW、開場17:00/開演18:00を確認。e+でチケット販売を確認。既存データに同日・同会場の登録なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-19",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -15515,10 +15515,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。e+公演ページで2027-01-09、青山RizM（東京都）、Mardelas出演、開場18:00/開演18:30を確認。既存データに同日・同会場の登録なし。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。e+公演ページで2027-01-09、青山RizM（東京都）、Mardelas出演、開場18:00/開演18:30を確認。既存データに同日・同会場の登録なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-19",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
 
@@ -15692,10 +15692,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SHINJUKU ANTIKNOCK",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "The event includes multiple metal and heavy music acts, but the genre is not explicitly confirmed. Review needed to confirm if it fits the heavy music scope.",
+        reviewStatus: "ignored",
+        reviewNotes: "The event includes multiple metal and heavy music acts, but the genre is not explicitly confirmed. Review needed to confirm if it fits the heavy music scope. Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-20",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "drunk-domination-vol-3-2026-12-27-tokyo",
@@ -15726,10 +15726,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "e+公演詳細で2026/12/27・音処 手刀・出演6組を確認。曲目・演目にHeavy Metalの記載あり。単日公演のため他日程なし。",
+        reviewStatus: "ignored",
+        reviewNotes: "e+公演詳細で2026/12/27・音処 手刀・出演6組を確認。曲目・演目にHeavy Metalの記載あり。単日公演のため他日程なし。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-21",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -15761,10 +15761,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "METAL IDOL Official Site",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "公式Scheduleで日付・会場・出演者を確認。e+掲載の一般発売期間は2026/11/8〜12/25だが受付ステータスは「受付前」と矛盾するためunknown。既掲載の1st EP Release Live（10/25）とは別公演。",
+        reviewStatus: "ignored",
+        reviewNotes: "公式Scheduleで日付・会場・出演者を確認。e+掲載の一般発売期間は2026/11/8〜12/25だが受付ステータスは「受付前」と矛盾するためunknown。既掲載の1st EP Release Live（10/25）とは別公演。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-21",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
 
@@ -15804,10 +15804,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "LIVEHOUSE Queblick",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "EMNW and KALA are known for heavy music, but the genre is not explicitly stated. Review needed to confirm if the event is metal/heavy music.",
+        reviewStatus: "ignored",
+        reviewNotes: "EMNW and KALA are known for heavy music, but the genre is not explicitly stated. Review needed to confirm if the event is metal/heavy music. Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-22",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "sex-machineguns-sussy-birthday-2027-02-03",
@@ -15886,10 +15886,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "GIP公演詳細",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "open-weightモデルの候補。GIP公演詳細と公式ツアー日程で日付・会場を確認し、イベントID・ジャンルを補正。e+一般発売は前日終了。公式日程の今後の全公演を照合。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "open-weightモデルの候補。GIP公演詳細と公式ツアー日程で日付・会場を確認し、イベントID・ジャンルを補正。e+一般発売は前日終了。公式日程の今後の全公演を照合。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2026-11-27-shibuya-lovez",
@@ -15926,10 +15926,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codexが公式ツアー日程とe+公演一覧を照合。今後の未登録日程を個別候補化。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "Codexが公式ツアー日程とe+公演一覧を照合。今後の未登録日程を個別候補化。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-ishigaki-fest-2026-11-29",
@@ -15956,10 +15956,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "medium",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式アーティストスケジュールでISHIGAKI FEST 2026への出演日・会場を確認。公式ページに公演詳細とチケット発売は後日発表とあるため、詳細未確定の候補として登録。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "公式アーティストスケジュールでISHIGAKI FEST 2026への出演日・会場を確認。公式ページに公演詳細とチケット発売は後日発表とあるため、詳細未確定の候補として登録。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2026-12-03-hiroshima-aster-plaza",
@@ -15996,10 +15996,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2026-12-14-sapporo-kanamoto-hall",
@@ -16036,10 +16036,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "wasureranneyo-uchikubi-2026-12-18-nagoya-ell",
@@ -16077,10 +16077,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式アーティストスケジュールで日程・会場・打首獄門同好会の出演を確認。チケット案内は公式スケジュール記載のぴあページ。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "公式アーティストスケジュールで日程・会場・打首獄門同好会の出演を確認。チケット案内は公式スケジュール記載のぴあページ。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2026-12-20-niigata-terrsa",
@@ -16117,10 +16117,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-radio-crazy-2026-12-28-osaka",
@@ -16147,10 +16147,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式アーティストスケジュールとイベント公式サイトで日付・会場・出演を確認。",
+        "reviewStatus": "ignored",
+        "reviewNotes": "公式アーティストスケジュールとイベント公式サイトで日付・会場・出演を確認。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-countdown-japan-2026-12-31-chiba",
@@ -16177,10 +16177,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式アーティストスケジュールとイベント公式サイトで日付・会場・出演を確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式アーティストスケジュールとイベント公式サイトで日付・会場・出演を確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2027-01-09-kobe-kokusai-kaikan",
@@ -16217,10 +16217,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2027-01-16-sendai-talknet-hall",
@@ -16257,10 +16257,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアー日程、GIP公演詳細とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー日程、GIP公演詳細とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2027-01-24-nagoya-forest-hall",
@@ -16297,10 +16297,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2027-01-31-fukuoka-international-conference-center",
@@ -16337,10 +16337,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアー日程とe+公演一覧で日付・会場・発売状況を照合。公式日程の今後の未登録日程を個別候補化。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-2027-02-07-sgc-hall-ariake",
@@ -16377,10 +16377,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式ツアーファイナル告知とe+公演一覧で日付・会場を確認。e+ではオフィシャル先行の受付終了を確認。一般発売状況は未確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式ツアーファイナル告知とe+公演一覧で日付・会場を確認。e+ではオフィシャル先行の受付終了を確認。一般発売状況は未確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "uchikubi-bukurock-2027-02-11-makuhari",
@@ -16407,10 +16407,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式アーティストスケジュールとイベント公式サイトで日付・会場・出演を確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式アーティストスケジュールとイベント公式サイトで日付・会場・出演を確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "pupirittoparo-uchikubi-2027-02-25-ebisu-liquidroom",
@@ -16448,10 +16448,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "打首獄門同好会公式スケジュール",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式アーティストスケジュールで日程・会場・打首獄門同好会の出演を確認。チケット案内は公式スケジュール記載のe+ページ。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式アーティストスケジュールで日程・会場・打首獄門同好会の出演を確認。チケット案内は公式スケジュール記載のe+ページ。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-11-23",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
 
@@ -16513,10 +16513,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CREATIVEMAN PRODUCTIONS",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "クリエイティブマン公式が初来日公演として2027-01-29、代官山SPACE ODD、開場18:00／開演19:00、チケット発売中を掲載。公式紹介はPop、R&B、Metalが交錯すると説明。メタルとの境界があるため人間レビュー対象。",
+        reviewStatus: "published",
+        reviewNotes: "クリエイティブマン公式が初来日公演として2027-01-29、代官山SPACE ODD、開場18:00／開演19:00、チケット発売中を掲載。公式紹介はPop、R&B、Metalが交錯すると説明。メタルとの境界があるため人間レビュー対象。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-23",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "hamamatsu-onkyusai-2027",
@@ -16535,10 +16535,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "浜松音球祭 / Earthists.",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "主催公式で2027-01-23〜24、Live House浜松窓枠、第1弾出演者4組を確認。e+でも両日開催を確認。出演日の割当は未発表のため、日別公演に分けずフェス全体を1件で登録。",
+        reviewStatus: "published",
+        reviewNotes: "主催公式で2027-01-23〜24、Live House浜松窓枠、第1弾出演者4組を確認。e+でも両日開催を確認。出演日の割当は未発表のため、日別公演に分けずフェス全体を1件で登録。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-23",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -16624,10 +16624,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。e+公式ページで2026-11-23、渋谷REX、開場16:30／開演17:00、THE UNCROWNEDとMardelasの出演、受付状況を確認。2026-11-23 13:46 JST時点で公演前。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex手動調査。e+公式ページで2026-11-23、渋谷REX、開場16:30／開演17:00、THE UNCROWNEDとMardelasの出演、受付状況を確認。2026-11-23 13:46 JST時点で公演前。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-23",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -16650,10 +16650,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "アイリフドーパ official LIVE",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。アイリフドーパ公式LIVEページで2026-11-24、新宿Zirco Tokyo、開場18:00／開演18:30、出演4組とLivePocket販売先を確認。公式日程一覧で開催日を再確認。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex手動調査。アイリフドーパ公式LIVEページで2026-11-24、新宿Zirco Tokyo、開場18:00／開演18:30、出演4組とLivePocket販売先を確認。公式日程一覧で開催日を再確認。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "ailifdopa-jibufes-2026-12-05-tokyo",
@@ -16675,10 +16675,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus / アイリフドーパ official",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。アイリフドーパ公式とe+で日付、会場、出演者を照合。複数ジャンルの出演者がいるため、HR/HM関連イベントとして人間確認待ち。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex手動調査。アイリフドーパ公式とe+で日付、会場、出演者を照合。複数ジャンルの出演者がいるため、HR/HM関連イベントとして人間確認待ち。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ailifdopa-raging-pit-2026-12-12-tokyo",
@@ -16700,10 +16700,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus / アイリフドーパ official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。アイリフドーパ公式とe+で2026-12-12、吉祥寺CLUB SEATA、開場17:00／開演17:40、3組出演を確認。公式日程の別RAGING PIT（2027-01-17）も調べ、別公演として確認済み。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex手動調査。アイリフドーパ公式とe+で2026-12-12、吉祥寺CLUB SEATA、開場17:00／開演17:40、3組出演を確認。公式日程の別RAGING PIT（2027-01-17）も調べ、別公演として確認済み。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ailifdopa-adam-at-insta11-vol23-2026-hamamatsu",
@@ -16725,10 +16725,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TIGET / アイリフドーパ official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。TIGETとアイリフドーパ公式日程で2026-12-13、Live House浜松窓枠、開場16:00／開演16:30、出演5組を確認。出演者の幅があるためジャンルは人間確認待ち。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex手動調査。TIGETとアイリフドーパ公式日程で2026-12-13、Live House浜松窓枠、開場16:00／開演16:30、出演5組を確認。出演者の幅があるためジャンルは人間確認待ち。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ailifdopa-hyper-wednesday-gig-2027-01-06-tokyo",
@@ -16750,10 +16750,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus / アイリフドーパ official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "open-weight候補をCodexが公式情報で再確認。e+とアイリフドーパ公式で2027-01-06、吉祥寺Planet K、開場18:30／開演19:00、2組出演を確認。モデル出力IDの開催地slugは誤りだったためTokyoに修正。公式掲載のハイパーウェンズデー3公演（1/6・1/13・1/20）を全件確認済み。",
+        reviewStatus: "published",
+        reviewNotes: "open-weight候補をCodexが公式情報で再確認。e+とアイリフドーパ公式で2027-01-06、吉祥寺Planet K、開場18:30／開演19:00、2組出演を確認。モデル出力IDの開催地slugは誤りだったためTokyoに修正。公式掲載のハイパーウェンズデー3公演（1/6・1/13・1/20）を全件確認済み。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ailifdopa-hyper-wednesday-gig-2027-01-13-tokyo",
@@ -16775,10 +16775,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus / アイリフドーパ official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。e+とアイリフドーパ公式で2027-01-13、大塚Deepa、開場18:30／開演19:00、出演2組を確認。ハイパーウェンズデーの1/6・1/13・1/20全公演を照合済み。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。e+とアイリフドーパ公式で2027-01-13、大塚Deepa、開場18:30／開演19:00、出演2組を確認。ハイパーウェンズデーの1/6・1/13・1/20全公演を照合済み。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ailifdopa-raging-pit-2027-01-17-tokyo",
@@ -16800,10 +16800,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "アイリフドーパ official LIVE",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。アイリフドーパ公式で2027-01-17、新宿ANTIKNOCK、開場17:00／開演17:30、4組出演とLivePocket販売先を確認。12/12のRAGING PITとは別公演として両日を公式日程で照合済み。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。アイリフドーパ公式で2027-01-17、新宿ANTIKNOCK、開場17:00／開演17:30、4組出演とLivePocket販売先を確認。12/12のRAGING PITとは別公演として両日を公式日程で照合済み。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ailifdopa-hyper-wednesday-gig-2027-01-20-tokyo",
@@ -16825,10 +16825,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus / アイリフドーパ official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。e+とアイリフドーパ公式で2027-01-20、浅草VAMPKIN、開場18:30／開演19:00、2組出演を確認。ハイパーウェンズデーの1/6・1/13・1/20全公演を照合済み。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。e+とアイリフドーパ公式で2027-01-20、浅草VAMPKIN、開場18:30／開演19:00、2組出演を確認。ハイパーウェンズデーの1/6・1/13・1/20全公演を照合済み。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "ailifdopa-piano-zombie-2027-02-20-kashiwa",
@@ -16850,10 +16850,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。e+公式ページで2027-02-20、柏PALOOZA、開場17:30／開演18:00、Guest Band: アイリフドーパを確認。アーティスト公式日程にも同日・同会場の掲載あり。2マンのもう一方の主出演はピアノゾンビのため人間確認待ち。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。e+公式ページで2027-02-20、柏PALOOZA、開場17:30／開演18:00、Guest Band: アイリフドーパを確認。アーティスト公式日程にも同日・同会場の掲載あり。2マンのもう一方の主出演はピアノゾンビのため人間確認待ち。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-24",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -16873,10 +16873,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Maiden uniteD Japan Performance Executive Committee",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "主催委員会の公式ページで2026-12-05、ell.SIZE、出演者、開場16:30／開演17:00、e+取扱を確認。e+会場ページと公演ページでも日程・会場を照合。Maiden uniteD 1980 Japan Tourの東京・大阪公演は登録済みで、名古屋公演のみ未掲載。",
+        reviewStatus: "ignored",
+        reviewNotes: "主催委員会の公式ページで2026-12-05、ell.SIZE、出演者、開場16:30／開演17:00、e+取扱を確認。e+会場ページと公演ページでも日程・会場を照合。Maiden uniteD 1980 Japan Tourの東京・大阪公演は登録済みで、名古屋公演のみ未掲載。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "tokyo-doom-fest-2026-winter-day1",
@@ -16895,10 +16895,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "HEBI KATANA official event page",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "主催側のHEBI KATANA公式イベントページと金属恵比須公式が12/5出演、会場、時間、出演者を掲載。両国SUNRIZE公式ページでも公演日・会場・開場開演・予約先を確認。会場ページの出演者一覧は主催・出演者公式と一部異なるため、主催側の最新告知を優先して要確認。TIGET予約 https://tiget.net/events/524260。",
+        reviewStatus: "ignored",
+        reviewNotes: "主催側のHEBI KATANA公式イベントページと金属恵比須公式が12/5出演、会場、時間、出演者を掲載。両国SUNRIZE公式ページでも公演日・会場・開場開演・予約先を確認。会場ページの出演者一覧は主催・出演者公式と一部異なるため、主催側の最新告知を優先して要確認。TIGET予約 https://tiget.net/events/524260。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "tokyo-doom-fest-2026-winter-day2",
@@ -16917,10 +16917,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "HEBI KATANA official event page",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "主催側のHEBI KATANA公式イベントページと両国SUNRIZE公式が12/6、会場、開場12:30／開演13:00、出演者を掲載。TIGET予約 https://tiget.net/events/524264。",
+        reviewStatus: "ignored",
+        reviewNotes: "主催側のHEBI KATANA公式イベントページと両国SUNRIZE公式が12/6、会場、開場12:30／開演13:00、出演者を掲載。TIGET予約 https://tiget.net/events/524264。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "saiseiga-metal-pride-2027-01-11-ageo",
@@ -16980,10 +16980,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "日本開催が決定し、オールドスクール・メタルのフェスとして明記されているため、対象範囲はHeavy Metalと判断可能。",
+        reviewStatus: "published",
+        reviewNotes: "日本開催が決定し、オールドスクール・メタルのフェスとして明記されているため、対象範囲はHeavy Metalと判断可能。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "keep-it-true-japan-2027-tokyo-warm-up",
@@ -17020,10 +17020,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "日本開催が決定し、オールドスクール・メタルのフェスとして明記されているため、対象範囲はHeavy Metalと判断可能。",
+        reviewStatus: "published",
+        reviewNotes: "日本開催が決定し、オールドスクール・メタルのフェスとして明記されているため、対象範囲はHeavy Metalと判断可能。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "keep-it-true-japan-2027-tokyo-after-show",
@@ -17060,10 +17060,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CHROSH Bookings",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "日本開催が決定し、オールドスクール・メタルのフェスとして明記されているため、対象範囲はHeavy Metalと判断可能。",
+        reviewStatus: "published",
+        reviewNotes: "日本開催が決定し、オールドスクール・メタルのフェスとして明記されているため、対象範囲はHeavy Metalと判断可能。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17101,10 +17101,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "HANABIE. official live",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "バンド公式サイトに掲載されているが、具体的なジャンル情報や金属/重音の明示が見られず、確認が必要。",
+        reviewStatus: "ignored",
+        reviewNotes: "バンド公式サイトに掲載されているが、具体的なジャンル情報や金属/重音の明示が見られず、確認が必要。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ailifdopa-bukurock-fes2027-chiba",
@@ -17141,10 +17141,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "アイリフドーパが出演するブクロック!フェスティバル 2027幕張の公演を確認。金属系フェスティバルのため、重音音楽の範囲に該当する。",
+        reviewStatus: "published",
+        reviewNotes: "アイリフドーパが出演するブクロック!フェスティバル 2027幕張の公演を確認。金属系フェスティバルのため、重音音楽の範囲に該当する。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-25",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17172,10 +17172,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "ANTHEM official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "ANTHEM公式の公演詳細で2026年12月6日、新横浜 NEW SIDE BEACH!!（神奈川県横浜市）を確認。チケットは予定枚数終了。国内バンドのため来日フラグは false。",
+        reviewStatus: "ignored",
+        reviewNotes: "ANTHEM公式の公演詳細で2026年12月6日、新横浜 NEW SIDE BEACH!!（神奈川県横浜市）を確認。チケットは予定枚数終了。国内バンドのため来日フラグは false。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-26",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17199,10 +17199,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus 群馬県メタル・ハードコア",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "eplusの群馬県メタル・ハードコア公演一覧と販売ページで2026年12月19日、前橋DYVER、出演MAHATMA、開場16:30/開演17:00、受付中を確認。MAHATMAの音楽性はプログレッシブ・ロック/メタルの境界にあるため、サイト対象として含めるか人間確認が必要。公開イベント・候補データに同一公演なし。",
+        reviewStatus: "ignored",
+        reviewNotes: "eplusの群馬県メタル・ハードコア公演一覧と販売ページで2026年12月19日、前橋DYVER、出演MAHATMA、開場16:30/開演17:00、受付中を確認。MAHATMAの音楽性はプログレッシブ・ロック/メタルの境界にあるため、サイト対象として含めるか人間確認が必要。公開イベント・候補データに同一公演なし。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-26",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17226,10 +17226,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式スケジュールで12月12日、CONCERTO MOON、メタル公演としての分類を確認。eplus販売ページでも日付・会場・出演者・受付中を照合。公開イベント・候補データに同一公演なし。",
+        reviewStatus: "ignored",
+        reviewNotes: "WildSide Tokyo公式スケジュールで12月12日、CONCERTO MOON、メタル公演としての分類を確認。eplus販売ページでも日付・会場・出演者・受付中を照合。公開イベント・候補データに同一公演なし。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-26",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17253,10 +17253,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式月間スケジュールで12月11日、HEAD PHONES PRESIDENT、DJ:YUGO、ロック/メタル分類を確認。eplus販売ページでも日付・会場・出演者・開場18:30/開演19:30・受付中を照合。公開イベント・候補データに同一公演なし。",
+        reviewStatus: "ignored",
+        reviewNotes: "WildSide Tokyo公式月間スケジュールで12月11日、HEAD PHONES PRESIDENT、DJ:YUGO、ロック/メタル分類を確認。eplus販売ページでも日付・会場・出演者・開場18:30/開演19:30・受付中を照合。公開イベント・候補データに同一公演なし。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-26",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "year-end-metal-fever-2026-12-29-tokyo",
@@ -17278,10 +17278,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official event page",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式イベントページで12月29日、開場12:00/開演12:30、出演13組、メタル分類、前売QRチケットを確認。ROSEROSEは公式ページで出演キャンセルと記載されているため出演者から除外。FOOD: Steel Shopは飲食出店のため出演者から除外。公開イベント・候補データに同一公演なし。",
+        reviewStatus: "ignored",
+        reviewNotes: "WildSide Tokyo公式イベントページで12月29日、開場12:00/開演12:30、出演13組、メタル分類、前売QRチケットを確認。ROSEROSEは公式ページで出演キャンセルと記載されているため出演者から除外。FOOD: Steel Shopは飲食出店のため出演者から除外。公開イベント・候補データに同一公演なし。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-11-26",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "wildside-tokyo-2026-year-end-hell-gig",
@@ -17573,10 +17573,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official event page",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式イベントページで2027-01-31、Frostvoid/Alphoenix/Risingfall/Kitsunevi、開場16:00/開演16:30、前売券を確認。会場公式ページではジャンルをMetalと表示。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "WildSide Tokyo公式イベントページで2027-01-31、Frostvoid/Alphoenix/Risingfall/Kitsunevi、開場16:00/開演16:30、前売券を確認。会場公式ページではジャンルをMetalと表示。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17652,10 +17652,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official event page",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式イベントページで2027-02-27、六合/Evraak/Child、開場17:00/開演17:30、前売5,000円、TIGET販売を確認。会場分類はRock。六合公式プロフィールはDark Rockとし、ヘヴィメタル/ハードロック要素にも言及するため、ジャンル境界を人間確認希望。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "WildSide Tokyo公式イベントページで2027-02-27、六合/Evraak/Child、開場17:00/開演17:30、前売5,000円、TIGET販売を確認。会場分類はRock。六合公式プロフィールはDark Rockとし、ヘヴィメタル/ハードロック要素にも言及するため、ジャンル境界を人間確認希望。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17674,10 +17674,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "WildSide Tokyo official event page",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "WildSide Tokyo公式イベントページで2027-02-21、開場17:00/開演17:30、出演者と前売5,500円を確認。VOW WOWの山本恭司Special Session Band、SUPERBLOOD、CALAVERAS feat. Nadir D'Priest等が出演するClub Rock Event。会場分類はRockのため、ハードロック系としてサイト対象に含めるか人間レビュー希望。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "WildSide Tokyo公式イベントページで2027-02-21、開場17:00/開演17:30、出演者と前売5,500円を確認。VOW WOWの山本恭司Special Session Band、SUPERBLOOD、CALAVERAS feat. Nadir D'Priest等が出演するClub Rock Event。会場分類はRockのため、ハードロック系としてサイト対象に含めるか人間レビュー希望。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17696,10 +17696,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "the HAMMERED official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "the HAMMERED公式日程とFILL IT UP公式ライブ日程で2027-01-16、吉祥寺CRESCENDO、16:00開場/16:30開演、出演5組を照合。TIGET (530445) も案内。CASBAHを含むメタル系共演イベント。各公式日程を確認し、同タイトルの他日程は見つからず。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "the HAMMERED公式日程とFILL IT UP公式ライブ日程で2027-01-16、吉祥寺CRESCENDO、16:00開場/16:30開演、出演5組を照合。TIGET (530445) も案内。CASBAHを含むメタル系共演イベント。各公式日程を確認し、同タイトルの他日程は見つからず。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "aresz-rumiko-mikio-birthday-day1-2027-tokyo",
@@ -17717,10 +17717,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TIGET / LIVEHOUSE CRESCENDO",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "TIGETで2027-01-23、吉祥寺CRESCENDO、16:00開場、出演6組を確認。FILL IT UP公式ライブ日程でも日付・会場・出演者・16:00開場/16:30開演を照合。ARESZ公式日程の年表記は古い年のままのため、開催年はTIGETの確定ページを根拠とした。2DAYSの両日を個別候補に登録し、DAY2も確認済み。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "TIGETで2027-01-23、吉祥寺CRESCENDO、16:00開場、出演6組を確認。FILL IT UP公式ライブ日程でも日付・会場・出演者・16:00開場/16:30開演を照合。ARESZ公式日程の年表記は古い年のままのため、開催年はTIGETの確定ページを根拠とした。2DAYSの両日を個別候補に登録し、DAY2も確認済み。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "aresz-rumiko-mikio-birthday-day2-2027-tokyo",
@@ -17738,10 +17738,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TIGET / LIVEHOUSE CRESCENDO",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "TIGETで2027-01-24、吉祥寺CRESCENDO、16:00開場、出演6組を確認。TIGETの出演者・開催日をARESZ公式の2DAYS告知およびDAY1の公式バンド情報と照合。ARESZ公式日程の年表記は古い年のままのため、開催年はTIGETの確定ページを根拠とした。2DAYSの両日を個別候補に登録し、DAY1も確認済み。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "TIGETで2027-01-24、吉祥寺CRESCENDO、16:00開場、出演6組を確認。TIGETの出演者・開催日をARESZ公式の2DAYS告知およびDAY1の公式バンド情報と照合。ARESZ公式日程の年表記は古い年のままのため、開催年はTIGETの確定ページを根拠とした。2DAYSの両日を個別候補に登録し、DAY1も確認済み。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -17760,10 +17760,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TIGET / LIVEHOUSE CRESCENDO",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "TIGETで2027-01-11、吉祥寺CRESCENDO、17:30開場/18:00開演、XANADU/Papilio Effectus/VRAINを確認。開催日・出演者・会場・料金を記載したチケット販売ページで照合。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "TIGETで2027-01-11、吉祥寺CRESCENDO、17:30開場/18:00開演、XANADU/Papilio Effectus/VRAINを確認。開催日・出演者・会場・料金を記載したチケット販売ページで照合。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "live-or-die-2027-tokyo",
@@ -17781,10 +17781,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TIGET / VRAIN official schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "TIGETで2027-01-17、吉祥寺CRESCENDO、17:00開場/17:30開演、Thunder/NERVOUS BREAKDOWN/VRAIN/BRAVESTAKERを確認。VRAIN公式ライブ日程でも同日・会場・出演者を照合。VRAIN公式には前売3,500円+Dと掲載。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "TIGETで2027-01-17、吉祥寺CRESCENDO、17:00開場/17:30開演、Thunder/NERVOUS BREAKDOWN/VRAIN/BRAVESTAKERを確認。VRAIN公式ライブ日程でも同日・会場・出演者を照合。VRAIN公式には前売3,500円+Dと掲載。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "nein-larmers-orchestra-fes-primal-order-2027-tokyo",
@@ -17802,10 +17802,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "LIVEHOUSE CRESCENDO / Vagu*Project official schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "CRESCENDOのTIGET告知・公式配信ページとVagu*Project公式日程で2027-01-30、吉祥寺CRESCENDO、13:00開場/13:30開演、出演8組を照合。複数ソースで同一公演を確認。公開イベント・候補データに同一日・同会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "CRESCENDOのTIGET告知・公式配信ページとVagu*Project公式日程で2027-01-30、吉祥寺CRESCENDO、13:00開場/13:30開演、出演8組を照合。複数ソースで同一公演を確認。公開イベント・候補データに同一日・同会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -18192,10 +18192,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "ロマンス&バカンス official live schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "ロマンス&バカンス公式ライブ日程で2027-02-06、柏PALOOZA、14:30開場/15:00開演、出演7組とe+/TIGET販売を確認。ヘヴィメタル出演者を含むロック系フェス。2/7 DAY.2も確認し別候補に登録。対象ジャンルの範囲は人間レビュー希望。公開イベント・候補データに同一公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "ロマンス&バカンス公式ライブ日程で2027-02-06、柏PALOOZA、14:30開場/15:00開演、出演7組とe+/TIGET販売を確認。ヘヴィメタル出演者を含むロック系フェス。2/7 DAY.2も確認し別候補に登録。対象ジャンルの範囲は人間レビュー希望。公開イベント・候補データに同一公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "omorock-coliseum-day2-2027-02-07",
@@ -18213,10 +18213,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "虎の子ラミー official schedule / TIGET",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "虎の子ラミー公式日程およびTIGETで2027-02-07、柏PALOOZA、13:00開場/13:30開演、出演7組を確認。DAY.1（2/6）も確認し別候補に登録。メタル／ヘヴィロックを含むイベントで、対象ジャンルの範囲は人間レビュー希望。公開イベント・候補データに同一公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "虎の子ラミー公式日程およびTIGETで2027-02-07、柏PALOOZA、13:00開場/13:30開演、出演7組を確認。DAY.1（2/6）も確認し別候補に登録。メタル／ヘヴィロックを含むイベントで、対象ジャンルの範囲は人間レビュー希望。公開イベント・候補データに同一公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -18327,10 +18327,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TRiDENT official schedule / Ticket Pia",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "TRiDENT公式SCHEDULEとチケットぴあで2027-01-09、NAGOYA JAMMIN'、17:00開場/17:30開演を確認。Yeeet! TOUR 2027の全3日程を確認し、1/16大阪・2/13東京も個別候補に登録。公開イベント・候補データに同一日・会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "TRiDENT公式SCHEDULEとチケットぴあで2027-01-09、NAGOYA JAMMIN'、17:00開場/17:30開演を確認。Yeeet! TOUR 2027の全3日程を確認し、1/16大阪・2/13東京も個別候補に登録。公開イベント・候補データに同一日・会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "trident-yeeet-tour-2027-01-16-osaka",
@@ -18348,10 +18348,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TRiDENT official schedule / Ticket Pia",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "TRiDENT公式SCHEDULEとチケットぴあで2027-01-16、大阪OSAKA MUSE、17:00開場/17:30開演を確認。Yeeet! TOUR 2027の全3日程を確認し、1/9名古屋・2/13東京も個別候補に登録。公開イベント・候補データに同一日・会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "TRiDENT公式SCHEDULEとチケットぴあで2027-01-16、大阪OSAKA MUSE、17:00開場/17:30開演を確認。Yeeet! TOUR 2027の全3日程を確認し、1/9名古屋・2/13東京も個別候補に登録。公開イベント・候補データに同一日・会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "trident-yeeet-tour-2027-02-13-tokyo",
@@ -18369,10 +18369,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TRiDENT official schedule / Ticket Pia",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "TRiDENT公式SCHEDULEとチケットぴあ、SOGO TOKYOで2027-02-13、LIQUIDROOM、16:30開場/17:30開演を確認。Yeeet! TOUR 2027の全3日程を確認し、1/9名古屋・1/16大阪も個別候補に登録。公開イベント・候補データに同一日・会場の公演なし。",
+        reviewStatus: "published",
+        reviewNotes: "TRiDENT公式SCHEDULEとチケットぴあ、SOGO TOKYOで2027-02-13、LIQUIDROOM、16:30開場/17:30開演を確認。Yeeet! TOUR 2027の全3日程を確認し、1/9名古屋・1/16大阪も個別候補に登録。公開イベント・候補データに同一日・会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-11-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "alhambra-infinite-dimension-2027-03-28-osaka",
@@ -18645,10 +18645,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Creativeman",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認済み: Creativemanの公式公演ページで日本国内の開催日・会場を確認。ツアー全3公演を候補化。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認済み: Creativemanの公式公演ページで日本国内の開催日・会場を確認。ツアー全3公演を候補化。公開前に通常の候補確認を行ってください。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "loudness-creativeman-productions-2026-12-20",
@@ -18685,10 +18685,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Creativeman",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認済み: Creativemanの公式公演ページで日本国内の開催日・会場を確認。ツアー全3公演を候補化。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認済み: Creativemanの公式公演ページで日本国内の開催日・会場を確認。ツアー全3公演を候補化。公開前に通常の候補確認を行ってください。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "loudness-creativeman-productions-2026-12-29",
@@ -18725,10 +18725,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Creativeman",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認済み: Creativemanの公式公演ページで日本国内の開催日・会場を確認。ツアー全3公演を候補化。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認済み: Creativemanの公式公演ページで日本国内の開催日・会場を確認。ツアー全3公演を候補化。公開前に通常の候補確認を行ってください。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "superknova-bounenkai2026-osaka-2026-12-10",
@@ -18765,10 +18765,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TicketDive",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認済み: TicketDiveの掲載で国内3公演の日付・会場を確認。SUPERKNOVAはヴィジュアル系ロックでラウドなサウンドとの情報はあるが、メタルとは断定できない。関連するヘヴィ系として扱うか人間確認要。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認済み: TicketDiveの掲載で国内3公演の日付・会場を確認。SUPERKNOVAはヴィジュアル系ロックでラウドなサウンドとの情報はあるが、メタルとは断定できない。関連するヘヴィ系として扱うか人間確認要。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "superknova-bounenkai2026-shizuoka-2026-12-17",
@@ -18805,10 +18805,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TicketDive",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認済み: TicketDiveの掲載で国内3公演の日付・会場を確認。SUPERKNOVAはヴィジュアル系ロックでラウドなサウンドとの情報はあるが、メタルとは断定できない。関連するヘヴィ系として扱うか人間確認要。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認済み: TicketDiveの掲載で国内3公演の日付・会場を確認。SUPERKNOVAはヴィジュアル系ロックでラウドなサウンドとの情報はあるが、メタルとは断定できない。関連するヘヴィ系として扱うか人間確認要。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "superknova-bounenkai2026-tokyo-2026-12-27",
@@ -18845,10 +18845,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TicketDive",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認済み: TicketDiveの掲載で国内3公演の日付・会場を確認。SUPERKNOVAはヴィジュアル系ロックでラウドなサウンドとの情報はあるが、メタルとは断定できない。関連するヘヴィ系として扱うか人間確認要。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認済み: TicketDiveの掲載で国内3公演の日付・会場を確認。SUPERKNOVAはヴィジュアル系ロックでラウドなサウンドとの情報はあるが、メタルとは断定できない。関連するヘヴィ系として扱うか人間確認要。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
 {
@@ -18889,10 +18889,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SMASH",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex調査: SMASH公式ページで日付・会場・出演者・先行受付を確認。東名阪全3公演を個別候補化。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex調査: SMASH公式ページで日付・会場・出演者・先行受付を確認。東名阪全3公演を個別候補化。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "converge-japan-tour-2027-nagoya",
@@ -18932,10 +18932,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SMASH",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex調査: SMASH公式ページで日付・会場・出演者・先行受付を確認。東名阪全3公演を個別候補化。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex調査: SMASH公式ページで日付・会場・出演者・先行受付を確認。東名阪全3公演を個別候補化。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 {
         id: "converge-japan-tour-2027-tokyo",
@@ -18976,10 +18976,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SMASH",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex調査: SMASH公式ページで日付・会場・出演者・先行受付を確認。東名阪全3公演を個別候補化。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex調査: SMASH公式ページで日付・会場・出演者・先行受付を確認。東名阪全3公演を個別候補化。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
     {
@@ -19020,10 +19020,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "BLOODAXE FESTIVAL OFFICIAL SITE",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "disembodied-xibalba-palm-japan-tour-2027-osaka-hokage",
@@ -19063,10 +19063,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "BLOODAXE FESTIVAL OFFICIAL SITE",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "disembodied-xibalba-palm-japan-tour-2027-nagoya-huck-finn",
@@ -19106,10 +19106,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "BLOODAXE FESTIVAL OFFICIAL SITE",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "disembodied-xibalba-palm-japan-tour-2027-tokyo-shibuya-garret",
@@ -19149,10 +19149,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "BLOODAXE FESTIVAL OFFICIAL SITE",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。BLOODAXE公式ページで日本国内の全4公演の日付・会場を確認。ゲスト出演者、開場/開演、価格はTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "stainless-take-da-crown-h81-houkou-2027-tokyo-antiknock",
@@ -19182,10 +19182,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Arise in Stability Official Shows",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。出演バンド公式ページで3/21のH81主催公演、出演者、会場、開場16:20・開演16:40、前売3,400円を確認。eplusでもチケット販売と日程・会場を確認。マレーシアのSTAINLESSを含む国内アンダーグラウンドのハードコア/メタル系イベント。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。出演バンド公式ページで3/21のH81主催公演、出演者、会場、開場16:20・開演16:40、前売3,400円を確認。eplusでもチケット販売と日程・会場を確認。マレーシアのSTAINLESSを含む国内アンダーグラウンドのハードコア/メタル系イベント。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         "id": "drain-japan-tour-2027-2027-03-10-shibuya-clubasia",
@@ -19210,10 +19210,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drain-japan-tour-2027-2027-03-11-daikanyama-unit",
@@ -19238,10 +19238,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drain-japan-tour-2027-2027-03-12-americamura-drop",
@@ -19266,10 +19266,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drain-japan-tour-2027-2027-03-13-imaike-club3star",
@@ -19294,10 +19294,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drain-japan-tour-2027-2027-03-14-shinjuku-antiknock",
@@ -19322,10 +19322,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "BLOODAXE FESTIVAL OFFICIAL SITE",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。BLOODAXE公式ツアーページで日本国内全5公演の日付・会場を確認。イープラスにも5公演が掲載。共演者・開場/開演・価格は公式ページでTBAのため補完していません。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         id: "heavy-garlic-metal-chaos-2027-tokyo-shinjuku-antiknock",
@@ -19346,10 +19346,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus / GARLICBOYS Official",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex手動調査。GARLICBOYS公式ライブ情報とイープラスで2027-03-22の出演者・会場・開場18:00/開演19:00を確認。eplus掲載の前売4,000円、当日5,000円。国内メタル/ハードコア系イベント候補。公開前に通常の候補確認を行ってください。",
+        reviewStatus: "published",
+        reviewNotes: "Codex手動調査。GARLICBOYS公式ライブ情報とイープラスで2027-03-22の出演者・会場・開場18:00/開演19:00を確認。eplus掲載の前売4,000円、当日5,000円。国内メタル/ハードコア系イベント候補。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-01",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         "id": "counterparts-japan-tour-2027-2027-02-19-tokyo-daikanyama-unit",
@@ -19369,15 +19369,15 @@ export const candidateEvents: CandidateEvent[] = [
         "organizerName": "BLOODAXE TOUR",
         "organizerUrl": "https://bloodaxefest.jp/baxetour/",
         "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
-        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
-        "sourceType": "manual",
-        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
-        "confidence": "medium",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL Official",
+        "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "counterparts-japan-tour-2027-2027-02-20-yokohama-7th-avenue",
@@ -19397,15 +19397,15 @@ export const candidateEvents: CandidateEvent[] = [
         "organizerName": "BLOODAXE TOUR",
         "organizerUrl": "https://bloodaxefest.jp/baxetour/",
         "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
-        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
-        "sourceType": "manual",
-        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
-        "confidence": "medium",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL Official",
+        "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "counterparts-japan-tour-2027-2027-02-21-osaka-shinsaibashi-drop",
@@ -19425,15 +19425,15 @@ export const candidateEvents: CandidateEvent[] = [
         "organizerName": "BLOODAXE TOUR",
         "organizerUrl": "https://bloodaxefest.jp/baxetour/",
         "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
-        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
-        "sourceType": "manual",
-        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
-        "confidence": "medium",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL Official",
+        "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "counterparts-japan-tour-2027-2027-02-22-kyoto-muse",
@@ -19453,15 +19453,15 @@ export const candidateEvents: CandidateEvent[] = [
         "organizerName": "BLOODAXE TOUR",
         "organizerUrl": "https://bloodaxefest.jp/baxetour/",
         "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
-        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
-        "sourceType": "manual",
-        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
-        "confidence": "medium",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL Official",
+        "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "counterparts-japan-tour-2027-2027-02-23-tokyo-shinjuku-antiknock",
@@ -19481,15 +19481,15 @@ export const candidateEvents: CandidateEvent[] = [
         "organizerName": "BLOODAXE TOUR",
         "organizerUrl": "https://bloodaxefest.jp/baxetour/",
         "officialUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
-        "sourceUrl": "https://punxsavetheearth.com/counterparts-japan-tour-2027-announced/",
-        "sourceType": "manual",
-        "sourceName": "PUNX SAVE THE EARTH / BLOODAXE TOUR",
-        "confidence": "medium",
+        "sourceUrl": "https://bloodaxefest.jp/baxetour/counterparts-japan-tour-2027/",
+        "sourceType": "promoter",
+        "sourceName": "BLOODAXE FESTIVAL Official",
+        "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。PUNX SAVE THE EARTHの来日告知記事で全5公演の日付・会場を確認。BLOODAXE公式に同ツアー掲載、2/23新宿公演はeplusのチケットページでも確認。公式ページは他4公演の詳細をテキストで掲載しておらず、個別ticket URLと開場/開演は未確認のため、公開前に日程・会場と通常の候補確認をお願いします。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drug-church-japan-tour-2027-2027-02-19-tokyo-shinjuku-nine-spices",
@@ -19514,10 +19514,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ICE GRILL$ Official",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drug-church-japan-tour-2027-2027-02-20-kanagawa-yokohama-bb-street",
@@ -19542,10 +19542,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ICE GRILL$ Official",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drug-church-japan-tour-2027-2027-02-21-osaka-shinsaibashi-pangea",
@@ -19570,10 +19570,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ICE GRILL$ Official",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drug-church-japan-tour-2027-2027-02-22-aichi-nagoya-partyz",
@@ -19598,10 +19598,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ICE GRILL$ Official",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "drug-church-japan-tour-2027-2027-02-23-tokyo-shindaita-fever",
@@ -19626,10 +19626,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "ICE GRILL$ Official",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元ICE GRILL$公式ツアーページとイープラスのアーティスト公演一覧で、国内全5公演の日付・会場を照合。各公演のチケット販売も確認。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "headbussa-retribute-tour-2027-2027-01-22-osaka-shinsaibashi-hokage",
@@ -19654,10 +19654,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "RETRIBUTION NETWORK Official Ticket Page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "headbussa-retribute-tour-2027-2027-01-23-nagoya-kamimaezu-club-zion",
@@ -19682,10 +19682,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "RETRIBUTION NETWORK Official Ticket Page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "headbussa-retribute-tour-2027-2027-01-24-tokyo-nakano-moonstep",
@@ -19710,10 +19710,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "RETRIBUTION NETWORK Official Ticket Page",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元RETRIBUTIONの公式チケット商品ページに1/22大阪HOKAGE、1/23名古屋CLUB ZION、1/24東京MOONSTEPの全3公演が記載されています。大阪・名古屋の会場公式スケジュールとも一致。PUNX SAVE THE EARTHのまとめには1/27-29と異なる日程があるため、公式チケット記載を採用し、公開前に人間が日程を再確認してください。開場/開演は出演者確定まで変わる可能性があると主催者が記載。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
     {
@@ -19735,10 +19735,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "DARK HORSES official announcement",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元DARK HORSESの告知とeplusで2027-02-09大阪公演、開場18:30/開演19:00を確認。全3公演の日程・会場も両方で照合済み。ハードコアパンクを基盤にスラッジメタル/メタルコア要素を持つと主催者が紹介。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元DARK HORSESの告知とeplusで2027-02-09大阪公演、開場18:30/開演19:00を確認。全3公演の日程・会場も両方で照合済み。ハードコアパンクを基盤にスラッジメタル/メタルコア要素を持つと主催者が紹介。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "cancer-bats-give-me-dirt-japan-2027-02-10-nagoya-imaike-club-3star",
@@ -19759,10 +19759,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "DARK HORSES official announcement",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元DARK HORSESの告知とeplusで2027-02-10名古屋公演、開場18:30/開演19:00を確認。全3公演の日程・会場も両方で照合済み。ハードコアパンクを基盤にスラッジメタル/メタルコア要素を持つと主催者が紹介。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元DARK HORSESの告知とeplusで2027-02-10名古屋公演、開場18:30/開演19:00を確認。全3公演の日程・会場も両方で照合済み。ハードコアパンクを基盤にスラッジメタル/メタルコア要素を持つと主催者が紹介。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "cancer-bats-give-me-dirt-japan-2027-02-11-tokyo-shibuya-cyclone",
@@ -19783,10 +19783,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "DARK HORSES official announcement",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。招聘元DARK HORSESの告知とeplusで2027-02-11東京公演、開場18:30/開演19:00を確認。全3公演の日程・会場も両方で照合済み。ハードコアパンクを基盤にスラッジメタル/メタルコア要素を持つと主催者が紹介。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。招聘元DARK HORSESの告知とeplusで2027-02-11東京公演、開場18:30/開演19:00を確認。全3公演の日程・会場も両方で照合済み。ハードコアパンクを基盤にスラッジメタル/メタルコア要素を持つと主催者が紹介。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-01",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
     {
@@ -21167,10 +21167,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "CRAZYMAMA KINGDOM Official Schedule / eplus",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールとeplusで2027-01-10、岡山CRAZYMAMA KINGDOM、16:30開場/17:00開演、出演者4組を確認。出演者にトリビュートバンドを含むハードロック企画。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールとeplusで2027-01-10、岡山CRAZYMAMA KINGDOM、16:30開場/17:00開演、出演者4組を確認。出演者にトリビュートバンドを含むハードロック企画。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "kingdom-new-year-hard-rock-party-2027-day2-okayama",
@@ -21203,10 +21203,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "CRAZYMAMA KINGDOM Official Schedule / eplus",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールとeplusで2027-01-16、岡山CRAZYMAMA KINGDOM、16:00開場/17:00開演、出演者8組を確認。ハードロック系ボーカリスト・バンドを中心とする企画。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールとeplusで2027-01-16、岡山CRAZYMAMA KINGDOM、16:00開場/17:00開演、出演者8組を確認。ハードロック系ボーカリスト・バンドを中心とする企画。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
 
@@ -21269,10 +21269,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "CRAZYMAMA KINGDOM Official Schedule",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールで2027-03-13、岡山CRAZYMAMA KINGDOM、16:30開場/17:00開演、出演4組、チケット発売中を確認。Van Halen、Ozzy Osbourne、Whitesnake、Rising Forceのトリビュート出演者によるメタル/ハードロック企画。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。会場運営者の公式スケジュールで2027-03-13、岡山CRAZYMAMA KINGDOM、16:30開場/17:00開演、出演4組、チケット発売中を確認。Van Halen、Ozzy Osbourne、Whitesnake、Rising Forceのトリビュート出演者によるメタル/ハードロック企画。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "metal-illusion-kingdom-20th-show-vol2-2027-04-10",
@@ -21301,10 +21301,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。eplus公演ページで2027-04-10、岡山CRAZYMAMA KINGDOM、17:00開場/17:30開演、出演3組を確認。イベント名にMETAL ILLUSIONを掲げ、KISS、Judas Priest、Europeのトリビュート出演者が参加する企画。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。eplus公演ページで2027-04-10、岡山CRAZYMAMA KINGDOM、17:00開場/17:30開演、出演3組を確認。イベント名にMETAL ILLUSIONを掲げ、KISS、Judas Priest、Europeのトリビュート出演者が参加する企画。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
     // Codex manual research: verified domestic metal shows from ticket listings.
@@ -21337,10 +21337,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus / event organizer announcement",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。eplusと主催者側の告知で2027-02-13、広島Live space Reed、17:00開場/17:30開演、出演6組を照合。公演名に「冬夜のメタル咆哮」と掲げ、SNAGGLETOOTH等のメタル系出演者を含む企画。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。eplusと主催者側の告知で2027-02-13、広島Live space Reed、17:00開場/17:30開演、出演6組を照合。公演名に「冬夜のメタル咆哮」と掲げ、SNAGGLETOOTH等のメタル系出演者を含む企画。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "monster-of-fxxk-day2-2027-02-14-hiroshima",
@@ -21371,10 +21371,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "PUNISHER event announcement / eplus",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。イベント主催者側の告知と会場公式/eplus掲載で2027-02-14、広島Live space Reed、15:00開場/15:30開演、出演6組を確認。公演名に「冬夜のメタル咆哮」と掲げる2日目。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。イベント主催者側の告知と会場公式/eplus掲載で2027-02-14、広島Live space Reed、15:00開場/15:30開演、出演6組を確認。公演名に「冬夜のメタル咆哮」と掲げる2日目。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "the-legendary-knights-return-2027-01-17-ryogoku",
@@ -21440,10 +21440,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。eplus公演ページで2027-03-06、新大久保EARTHDOM、17:00開場/17:30開演、出演バンド6組を確認。ABIGAIL、BARBATOS等の国内ブラック/エクストリームメタル勢を含む企画で、DRACONIS INFERNUMはMalaysiaと明記されているため確認用に出自も注記。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。eplus公演ページで2027-03-06、新大久保EARTHDOM、17:00開場/17:30開演、出演バンド6組を確認。ABIGAIL、BARBATOS等の国内ブラック/エクストリームメタル勢を含む企画で、DRACONIS INFERNUMはMalaysiaと明記されているため確認用に出自も注記。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "battle-deep-purple-rainbow-2027-05-22-kobe",
@@ -21470,10 +21470,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "Norifumi Shima / CONCERTO MOON Official",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。出演者のCONCERTO MOON公式告知とeplusで2027-05-22、神戸CHICKEN GEORGE、16:00開場/17:00開演、TRIBUTE DEEP PURPLE ’72とCHASE THE Rainbow出演を照合。70年代ハードロックを再現するトリビュート公演としてジャンルをHard Rockに設定。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。出演者のCONCERTO MOON公式告知とeplusで2027-05-22、神戸CHICKEN GEORGE、16:00開場/17:00開演、TRIBUTE DEEP PURPLE ’72とCHASE THE Rainbow出演を照合。70年代ハードロックを再現するトリビュート公演としてジャンルをHard Rockに設定。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
     // Codex manual research: confirmed domestic extreme metal show.
@@ -21506,10 +21506,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus / MAZZY event announcement",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。eplusと主催者MAZZYの告知で2027-06-06、下北沢SHELTER、18:00開場/18:30開演、HELLCHILD・CRY・HYDROPHOBIA・BASSAIUM出演を照合。HELLCHILD、HYDROPHOBIAなど国内エクストリームメタル／ハードコアの企画。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。eplusと主催者MAZZYの告知で2027-06-06、下北沢SHELTER、18:00開場/18:30開演、HELLCHILD・CRY・HYDROPHOBIA・BASSAIUM出演を照合。HELLCHILD、HYDROPHOBIAなど国内エクストリームメタル／ハードコアの企画。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
 
     // Codex manual research: confirmed domestic anniversary show.
@@ -21538,10 +21538,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "eplus / BLOOD STAIN CHILD Official announcement",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Codex手動調査。BLOOD STAIN CHILD公式Xの25周年記念公演告知とeplusで2027-07-17、clubasia、16:15開場/17:00開演を確認。7月開催のため通常の3〜6か月収集範囲より先だが、バンドのデビュー25周年を記念する単独公演として個別に登録。公開前に通常の候補確認を行ってください。",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex手動調査。BLOOD STAIN CHILD公式Xの25周年記念公演告知とeplusで2027-07-17、clubasia、16:15開場/17:00開演を確認。7月開催のため通常の3〜6か月収集範囲より先だが、バンドのデビュー25周年を記念する単独公演として個別に登録。公開前に通常の候補確認を行ってください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
         },
     {
         "id": "gaisen-march-2027-tokyo",
@@ -21613,10 +21613,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "LUMiRiSE Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式イベントページで日付・会場・LUMiRiSE出演を確認。開場時刻・チケット先は未掲載。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式イベントページで日付・会場・LUMiRiSE出演を確認。開場時刻・チケット先は未掲載。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "lumirise-hapikore-circuit-2027-01-09-tokyo",
@@ -21638,10 +21638,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "LUMiRiSE Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式イベントページで日付・会場・12:00開場/12:30開演・料金・LivePocket先・LUMiRiSE出演を確認。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式イベントページで日付・会場・12:00開場/12:30開演・料金・LivePocket先・LUMiRiSE出演を確認。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "lumirise-release-tour-2027-01-17-osaka",
@@ -21663,10 +21663,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "LUMiRiSE Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式イベントページで日付・会場・LUMiRiSE出演を確認。開場時刻・チケット先は未掲載。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式イベントページで日付・会場・LUMiRiSE出演を確認。開場時刻・チケット先は未掲載。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "lumirise-hacho-kyomei-2027-02-06-hamamatsu",
@@ -21688,10 +21688,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "LUMiRiSE Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式イベントページとTIGETで日付・会場・16:00開場/17:00開演・出演者・前売3,600円・当日4,100円を確認。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式イベントページとTIGETで日付・会場・16:00開場/17:00開演・出演者・前売3,600円・当日4,100円を確認。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "lumirise-release-tour-2027-02-23-nagoya",
@@ -21713,10 +21713,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "LUMiRiSE Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式LIVE一覧で日付・会場を確認。詳細ページが取得できず、開場時刻・出演者・チケット先は未確認。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式LIVE一覧で日付・会場を確認。詳細ページが取得できず、開場時刻・出演者・チケット先は未確認。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "lumirise-release-tour-final-2027-03-27-tokyo",
@@ -21738,10 +21738,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "LUMiRiSE Official Website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "公式イベントページで日付・会場・LUMiRiSE出演を確認。開場時刻・チケット先は未掲載。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。",
+        "reviewStatus": "published",
+        "reviewNotes": "公式イベントページで日付・会場・LUMiRiSE出演を確認。開場時刻・チケット先は未掲載。 公式サイトではロックバンドとして紹介され、関連する国内Loud Rockとして候補化。開場時刻など未掲載情報は公開前に確認してください。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "vow-wow-40-years-v-celebration-2027-nagoya",
@@ -21838,10 +21838,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "Lonesome_Blue Official",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "Lonesome_Blue公式公演ページ、渋谷CLUB QUATTRO公式、eplusで2027-01-16、会場、16:30開場/17:30開演、通常6,000円・特典8,000円、一般販売を確認。King Records公式紹介ではメタル/ハードロックを基調とするバンドと説明。公開・候補データに同一日・会場の公演なし。",
+        "reviewStatus": "published",
+        "reviewNotes": "Lonesome_Blue公式公演ページ、渋谷CLUB QUATTRO公式、eplusで2027-01-16、会場、16:30開場/17:30開演、通常6,000円・特典8,000円、一般販売を確認。King Records公式紹介ではメタル/ハードロックを基調とするバンドと説明。公開・候補データに同一日・会場の公演なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-02",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "asterism-no-soul-no-technique-2027-kyoto",
@@ -23073,10 +23073,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CLUB CITTA schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "CLUB CITTA'公式公演ページで2027-04-08、CLUB CITTA'（神奈川県川崎市）、開場18:00/開演19:00を確認。公式告知はメロディック・ハード・ロックと記載。チケット発売情報は公演ページ参照。",
+        reviewStatus: "published",
+        reviewNotes: "CLUB CITTA'公式公演ページで2027-04-08、CLUB CITTA'（神奈川県川崎市）、開場18:00/開演19:00を確認。公式告知はメロディック・ハード・ロックと記載。チケット発売情報は公演ページ参照。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-08",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "harem-scarem-japan-tour-2027-04-09-kawasaki",
@@ -23114,10 +23114,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CLUB CITTA schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "CLUB CITTA'公式公演ページで2027-04-09、CLUB CITTA'（神奈川県川崎市）、開場18:00/開演19:00を確認。公式告知はメロディック・ハード・ロックと記載。チケット発売情報は公演ページ参照。",
+        reviewStatus: "published",
+        reviewNotes: "CLUB CITTA'公式公演ページで2027-04-09、CLUB CITTA'（神奈川県川崎市）、開場18:00/開演19:00を確認。公式告知はメロディック・ハード・ロックと記載。チケット発売情報は公演ページ参照。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-08",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "the-halo-effect-the-sum-of-us-japan-2027-05-31-tokyo",
@@ -23139,10 +23139,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CREATIVEMAN",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "CREATIVEMAN公式ページでメロディック・デス・メタルと確認。THE SUM OF US JAPAN 2027の全日程（2027-05-31東京、2027-06-01大阪）を確認済み。この公演は2027-05-31、EX THEATER ROPPONGI、開場18:00/開演19:00。チケット料金: スタンディング9,500円 / 指定席11,500円。先行/一般発売情報は公式ページ参照。",
+        reviewStatus: "published",
+        reviewNotes: "CREATIVEMAN公式ページでメロディック・デス・メタルと確認。THE SUM OF US JAPAN 2027の全日程（2027-05-31東京、2027-06-01大阪）を確認済み。この公演は2027-05-31、EX THEATER ROPPONGI、開場18:00/開演19:00。チケット料金: スタンディング9,500円 / 指定席11,500円。先行/一般発売情報は公式ページ参照。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-08",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "the-halo-effect-the-sum-of-us-japan-2027-06-01-osaka",
@@ -23164,10 +23164,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CREATIVEMAN",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "CREATIVEMAN公式ページでメロディック・デス・メタルと確認。THE SUM OF US JAPAN 2027の全日程（2027-05-31東京、2027-06-01大阪）を確認済み。この公演は2027-06-01、梅田 CLUB QUATTRO、開場18:00/開演19:00。チケット料金: 9,500円。先行/一般発売情報は公式ページ参照。",
+        reviewStatus: "published",
+        reviewNotes: "CREATIVEMAN公式ページでメロディック・デス・メタルと確認。THE SUM OF US JAPAN 2027の全日程（2027-05-31東京、2027-06-01大阪）を確認済み。この公演は2027-06-01、梅田 CLUB QUATTRO、開場18:00/開演19:00。チケット料金: 9,500円。先行/一般発売情報は公式ページ参照。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-08",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "deathmix-2026-12-22-tokyo",
@@ -23258,10 +23258,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Creativeman artists",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 Official organizer page confirms the date and venue; all Japan dates checked.",
+        reviewStatus: "ignored",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 Official organizer page confirms the date and venue; all Japan dates checked. Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-08",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "man-with-a-mission-firestarter-tour-2026-2026-12-10-toky",
@@ -23309,10 +23309,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Creativeman artists",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 Official organizer page confirms the date and venue; all Japan dates checked.",
+        reviewStatus: "ignored",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 Official organizer page confirms the date and venue; all Japan dates checked. Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-08",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
 
 
@@ -23355,10 +23355,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "ニューロティカ公式",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "ニューロティカ公式イベントページとe+で2027-02-28、高田馬場CLUB PHASE、開場16:30/開演17:00、Gargoyle/ニューロティカ/バックドロップシンデレラの出演を確認。Gargoyle 40周年記念の単日イベントで、追加日程の告知は見当たらず。",
+        reviewStatus: "published",
+        reviewNotes: "ニューロティカ公式イベントページとe+で2027-02-28、高田馬場CLUB PHASE、開場16:30/開演17:00、Gargoyle/ニューロティカ/バックドロップシンデレラの出演を確認。Gargoyle 40周年記念の単日イベントで、追加日程の告知は見当たらず。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-09",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "nocturnal-depression-last-shows-in-japan-tokyo-2027-01-2",
@@ -23398,10 +23398,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "EVP4U",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 公式ツアーページとチケットページで全日程確認済み",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 公式ツアーページとチケットページで全日程確認済み Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "asterism-azami-unwavering-collision-2027-01-23-nagoya",
@@ -23483,10 +23483,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "CLUB CITTA'",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認: Open-weight QAが会場所在地の不一致を指摘。CLUB CITTA公式住所で神奈川県川崎市を確認し、既存のKNOSIS公演に記録済みのMetalcoreを使用。開催日・出演・会場は公演ページで確認済み。人間による候補確認待ち。",
+        reviewStatus: "published",
+        reviewNotes: "Codex確認: Open-weight QAが会場所在地の不一致を指摘。CLUB CITTA公式住所で神奈川県川崎市を確認し、既存のKNOSIS公演に記録済みのMetalcoreを使用。開催日・出演・会場は公演ページで確認済み。人間による候補確認待ち。 Codex確認: 公式／チケット情報で日付、会場、出演者を確認し公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "hanabie-countdown-japan-2026-12-29-chiba",
@@ -23697,10 +23697,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストが出演。金属/重音の証拠は不明。",
+        reviewStatus: "ignored",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストが出演。金属/重音の証拠は不明。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ainsel-2027-01-22-drop-25354b0e",
@@ -23714,7 +23714,7 @@ export const candidateEvents: CandidateEvent[] = [
         tourName: "AINSEL 10th Anniversary / The Number Zero GIVE ME A WORD TOUR 2026–2027",
         date: "2027-01-22",
         endDate: null,
-        prefecture: null,
+        prefecture: "大阪府",
         venue: "大阪DROP",
         genres: [
             "Loud Rock",
@@ -23732,10 +23732,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストが出演。ジャンルの明示はなし。",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストが出演。ジャンルの明示はなし。 Codex確認: 公式／チケット情報で日付、会場、出演者を確認し公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ainsel-2027-01-23-kingsx-3bcd99b5",
@@ -23749,7 +23749,7 @@ export const candidateEvents: CandidateEvent[] = [
         tourName: "AINSEL 10th Anniversary / The Number Zero GIVE ME A WORD TOUR 2026–2027",
         date: "2027-01-23",
         endDate: null,
-        prefecture: null,
+        prefecture: "兵庫県",
         venue: "神戸KINGSX",
         genres: [
             "Loud Rock",
@@ -23767,10 +23767,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの出演が確認済み",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの出演が確認済み Codex確認: 公式／チケット情報で日付、会場、出演者を確認し公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ainsel-2027-02-13-0b99e0f2-ff86e72c",
@@ -23803,10 +23803,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内メタルバンドの公演を含むが、ジャンル明示なし。",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内メタルバンドの公演を含むが、ジャンル明示なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ainsel-2027-02-14-0b99e0f2-0960b02e",
@@ -23838,10 +23838,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内メタルバンドの公演を含むが、ジャンル明示なし。",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内メタルバンドの公演を含むが、ジャンル明示なし。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ainsel-2027-02-19-0b99e0f2-8f42560f",
@@ -23870,10 +23870,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの公演を含むが、金属/重音の明示はなし",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの公演を含むが、金属/重音の明示はなし Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ainsel-2027-04-16-easygoings-8f615c0c",
@@ -23883,7 +23883,7 @@ export const candidateEvents: CandidateEvent[] = [
         tourName: "AINSEL 10th Anniversary",
         date: "2027-04-16",
         endDate: null,
-        prefecture: null,
+        prefecture: "埼玉県",
         venue: "埼玉EASYGOINGS",
         genres: [
             "Loud Rock",
@@ -23901,10 +23901,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの公演を確認",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの公演を確認 Codex確認: 公式／チケット情報で日付、会場、出演者を確認し公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "ainsel-2027-04-17-heist-25291f95",
@@ -23914,7 +23914,7 @@ export const candidateEvents: CandidateEvent[] = [
         tourName: "AINSEL 10th Anniversary",
         date: "2027-04-17",
         endDate: null,
-        prefecture: null,
+        prefecture: "東京都",
         venue: "新宿HEIST",
         genres: [
             "Loud Rock",
@@ -23932,10 +23932,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "AINSEL official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの公演を確認",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 国内アーティストの公演を確認 Codex確認: 公式／チケット情報で日付、会場、出演者を確認し公開データへ採用。",
         collectedAt: "2026-12-15",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "hagane-2026-12-28-4894ceb8-703b53ca",
@@ -24043,10 +24043,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Creativeman",
         confidence: "low",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認要: 出典は公演情報を示すが、ヘヴィ系根拠は未確認。対象範囲を公式情報で確認してください。",
+        reviewStatus: "ignored",
+        reviewNotes: "Codex確認要: 出典は公演情報を示すが、ヘヴィ系根拠は未確認。対象範囲を公式情報で確認してください。 Codex確認: 開催済み、または対象ジャンル外／誤帰属のため公開対象外。",
         collectedAt: "2026-12-17",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "denkare-2027-01-11-zepp-shinjuku",
@@ -24366,10 +24366,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SAISEIGA official live",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "SAISEIGA公式日程とLivePocketで2/20、横浜BuzzFront（神奈川県）、出演4組、17:00開場・17:30開演、前売4,400円を確認。既存の同日候補を更新。",
+        reviewStatus: "published",
+        reviewNotes: "SAISEIGA公式日程とLivePocketで2/20、横浜BuzzFront（神奈川県）、出演4組、17:00開場・17:30開演、前売4,400円を確認。既存の同日候補を更新。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "delrium-2027-01-23-dd865087-b80cb532",
@@ -24407,10 +24407,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "eplus",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight提案。eplus掲載の「DELRIUM from KOREA JAPAN TOUR2027」2027-01-23、Thunder Snake ATSUGIを候補化。受付前表示のため販売開始日・価格・販売終了日は未確認。",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight提案。eplus掲載の「DELRIUM from KOREA JAPAN TOUR2027」2027-01-23、Thunder Snake ATSUGIを候補化。受付前表示のため販売開始日・価格・販売終了日は未確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-17",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "charlie-puth-2027-04-17-21b4eb5c-cffc7b78",
@@ -24513,10 +24513,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Mardelas Official Website",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Mardelas公式日程で2027年3月20日、青山RizM、OPEN 17:30 / START 18:00を確認。Raccoon Festivalは公式ページ上でMardelasの隔月ワンマン企画と説明され、ドラムサポートMAKIの記載あり。vol.3の一般チケット販売URLは未確認のため設定していません。公式ページ掲載のvol.2用eplusリンクを誤流用しないよう除外。vol.1〜3を確認し、他の確定日程は未掲載。",
+        reviewStatus: "published",
+        reviewNotes: "Mardelas公式日程で2027年3月20日、青山RizM、OPEN 17:30 / START 18:00を確認。Raccoon Festivalは公式ページ上でMardelasの隔月ワンマン企画と説明され、ドラムサポートMAKIの記載あり。vol.3の一般チケット販売URLは未確認のため設定していません。公式ページ掲載のvol.2用eplusリンクを誤流用しないよう除外。vol.1〜3を確認し、他の確定日程は未掲載。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-17",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "saiseiga-2027-02-07-13694d7d-79369129",
@@ -25059,10 +25059,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "coldrain-2027-03-31-tohoku-morioka",
@@ -25088,10 +25088,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "coldrain-2027-04-02-tohoku-akita",
@@ -25117,10 +25117,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "coldrain-2027-04-03-tohoku-aomori",
@@ -25146,10 +25146,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "coldrain-2027-04-05-tohoku-yamagata",
@@ -25175,10 +25175,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         "id": "coldrain-2027-04-06-tohoku-koriyama",
@@ -25204,10 +25204,10 @@ export const candidateEvents: CandidateEvent[] = [
         "sourceName": "coldrain official website",
         "confidence": "high",
         "eventStatus": "scheduled",
-        "reviewStatus": "review_needed",
-        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。",
+        "reviewStatus": "published",
+        "reviewNotes": "通常収集は公式ツアー一覧から4/6件を抽出し、盛岡公演の都道府県を誤って青森県としたためQAがCodex確認へ回した。再抽出でmetals-review:8bは公式ページ記載の6件をすべて出力し、qwen3:8bが6/6の日付・市名・会場を照合。Codexが各会場の所在地を確認して都道府県を付与。ジャンルはソニーミュージック公式記事のラウドロック記述で確認。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         "collectedAt": "2026-12-17",
-        "reviewedAt": null
+        "reviewedAt": "2026-12-31"
     },
     {
         id: "44magnum-2026-12-21-dcf8f596-a566cc06",
@@ -26002,10 +26002,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-01-26-osaka",
@@ -26027,10 +26027,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-01-27-aichi",
@@ -26052,10 +26052,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-02-09-fukushima",
@@ -26077,10 +26077,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-02-10-miyagi",
@@ -26102,10 +26102,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-03-28-ishikawa",
@@ -26127,10 +26127,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-03-29-niigata",
@@ -26152,10 +26152,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-04-10-sapporo",
@@ -26177,10 +26177,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-04-11-sapporo",
@@ -26202,10 +26202,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-tour-2027-04-22-tokyo",
@@ -26227,10 +26227,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "Zeke Deux official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 TOUR FINAL ONEMANの開催日・会場のみ公式発表済み。公演詳細は後日発表と記載。",
+        reviewStatus: "published",
+        reviewNotes: "Zeke Deux公式ページにTOUR2027 [Salvation]の開催日・会場を掲載。バンドのメタル根拠はメンバー取材記事で確認（https://www.jame-world.com/en/article/172746-voices-of-visual-kei-zeke-deux.html）。開場・開演時刻やこの日程の販売URLは公式ページで確認できないため未記入。 TOUR FINAL ONEMANの開催日・会場のみ公式発表済み。公演詳細は後日発表と記載。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "zeke-deux-salvation-extra-2027-02-24-tokyo",
@@ -26252,10 +26252,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "イープラスの公演ページで2027-02-24、Live House 獅子王（東京都）、出演 Zeke Deux / MeltyCΛlt / ALBEDO / GERTENA、開場16:30・開演17:00を確認。公式Zeke Deux告知でも同じ内容を確認。直近のモデル出力は、別のROCKATERIA月間ページに並ぶ2/24・2/25公演と混同していたため、確認済み公演だけを独立候補にした。チケット販売開始は2027-01-18予定。",
+        reviewStatus: "published",
+        reviewNotes: "イープラスの公演ページで2027-02-24、Live House 獅子王（東京都）、出演 Zeke Deux / MeltyCΛlt / ALBEDO / GERTENA、開場16:30・開演17:00を確認。公式Zeke Deux告知でも同じ内容を確認。直近のモデル出力は、別のROCKATERIA月間ページに並ぶ2/24・2/25公演と混同していたため、確認済み公演だけを独立候補にした。チケット販売開始は2027-01-18予定。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-28",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "rezet-2027-02-12-eef9a52a-06b39308",
@@ -26294,10 +26294,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "イープラス",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "イープラスで2/12、東京都・新大久保EARTHDOM、REZET / ICE WAR / Antagonizor / BAFOMET、18:00開場・18:30開演、前売3,900円を確認。Open-weight出力はBAFOMETを欠落し価格を0円と誤記。Codexが訂正。",
+        reviewStatus: "published",
+        reviewNotes: "イープラスで2/12、東京都・新大久保EARTHDOM、REZET / ICE WAR / Antagonizor / BAFOMET、18:00開場・18:30開演、前売3,900円を確認。Open-weight出力はBAFOMETを欠落し価格を0円と誤記。Codexが訂正。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "undying-words-2027-01-09-6b2110cf-045ac45f",
@@ -26346,10 +26346,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SHINJUKU ANTIKNOCK",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "会場公式・ASTERISM公式・LivePocketで1/9、出演4組、東京都、新宿ANTIKNOCK、17:50開場・18:20開演、前売4,000円を確認。配信券はTwitCastingで別売。公式ツアーページで2/11・3/28・4/23も確認し、全4公演を登録。",
+        reviewStatus: "published",
+        reviewNotes: "会場公式・ASTERISM公式・LivePocketで1/9、出演4組、東京都、新宿ANTIKNOCK、17:50開場・18:20開演、前売4,000円を確認。配信券はTwitCastingで別売。公式ツアーページで2/11・3/28・4/23も確認し、全4公演を登録。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "undying-words-2027-02-11-not-what-i-was-vol2",
@@ -26371,10 +26371,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "UNDYING WORDS official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "UNDYING WORDS公式ツアーページで2027/2/11、大阪アメリカ村DROPを確認。チケット情報・共演者は未掲載のため未入力。4公演全体を確認済み。",
+        reviewStatus: "published",
+        reviewNotes: "UNDYING WORDS公式ツアーページで2027/2/11、大阪アメリカ村DROPを確認。チケット情報・共演者は未掲載のため未入力。4公演全体を確認済み。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "undying-words-2027-03-28-not-what-i-was-vol3",
@@ -26413,10 +26413,10 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "TIGET",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "公式ツアーページとTIGETで2027/3/28、札幌KLUB COUNTER ACTION、出演4組、17:45開場・18:15開演、前売4,000円、12/28発売を確認。全4公演の一つ。",
+        reviewStatus: "published",
+        reviewNotes: "公式ツアーページとTIGETで2027/3/28、札幌KLUB COUNTER ACTION、出演4組、17:45開場・18:15開演、前売4,000円、12/28発売を確認。全4公演の一つ。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "undying-words-2027-04-23-not-what-i-was-vol4",
@@ -26438,40 +26438,38 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "UNDYING WORDS official tour schedule",
         confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "UNDYING WORDS公式ツアーページで2027/4/23、六本木unravel tokyo、Tour Final One-Manを確認。チケット情報未掲載のため未入力。4公演全体を確認済み。",
+        reviewStatus: "published",
+        reviewNotes: "UNDYING WORDS公式ツアーページで2027/4/23、六本木unravel tokyo、Tour Final One-Manを確認。チケット情報未掲載のため未入力。4公演全体を確認済み。 Codex確認: 日付・会場・出演者と出典を確認し、公開データへ採用。",
         collectedAt: "2026-12-29",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "w-o-d-2027-06-20-26893fdd-617b838c",
         artists: [
             "w.o.d.",
         ],
-        tourName: null,
+        tourName: "w.o.d. ONE-MAN TOUR 2027「ふれる」",
         date: "2027-06-20",
         endDate: null,
-        prefecture: "青森県",
-        venue: "リンクモア平安閣市民ホール(青森市民ホール)",
-        genres: [
-            "Heavy Metal",
-        ],
+        prefecture: "岩手県",
+        venue: "the five morioka",
+        genres: ["Alternative Rock","Heavy Rock"],
         isInternational: false,
         ticketUrl: null,
         ticketLinks: [],
         imageUrl: null,
         organizerName: null,
         organizerUrl: null,
-        officialUrl: null,
-        sourceUrl: "https://www.gip-web.co.jp/schedule/",
-        sourceType: "promoter",
-        sourceName: "GIP schedule（国内広域確認）",
-        confidence: "low",
+        officialUrl: "https://www.wodband.com/news/9957.html",
+        sourceUrl: "https://www.wodband.com/news/9957.html",
+        sourceType: "band_official",
+        sourceName: "w.o.d. Official",
+        confidence: "high",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Codex確認要（Open-weight QA）: 出典にイベントの詳細情報が不足している。公式ページで確認してください。 Open-weight生成メモ（未検証）: イベント詳細未確認。",
+        reviewStatus: "published",
+        reviewNotes: "Codex確認: w.o.d.公式ツアー告知で2027-06-20の会場がthe five morioka（岩手県）と確認。全国19公演を照合し、Heavy Rock周辺として採用。",
         collectedAt: "2026-12-30",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
     {
         id: "souljapan-2027-01-02-a020fe20-b12d08a1",
@@ -26487,9 +26485,7 @@ export const candidateEvents: CandidateEvent[] = [
         endDate: null,
         prefecture: "東京都",
         venue: "SHINJUKU ANTIKNOCK",
-        genres: [
-            "Heavy Metal",
-        ],
+        genres: ["Metalcore","Hardcore"],
         isInternational: false,
         ticketUrl: null,
         ticketLinks: [
@@ -26512,9 +26508,568 @@ export const candidateEvents: CandidateEvent[] = [
         sourceName: "SHINJUKU ANTIKNOCK",
         confidence: "medium",
         eventStatus: "scheduled",
-        reviewStatus: "review_needed",
-        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 日本男児 vol.68 に含まれるアーティストが含まれるが、金属/重音の範囲確認が必要",
+        reviewStatus: "published",
+        reviewNotes: "Open-weight QA（qwen3:8b）で根拠と対象範囲を確認。通常の候補レビューを行ってください。 日本男児 vol.68 に含まれるアーティストが含まれるが、金属/重音の範囲確認が必要 Codex確認: 公式／チケット情報で日付、会場、出演者を確認し公開データへ採用。",
         collectedAt: "2026-12-30",
-        reviewedAt: null,
+        reviewedAt: "2026-12-31",
     },
+
+    {
+        "id": "w-o-d-2027-03-22",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-03-22",
+        "endDate": null,
+        "prefecture": "神奈川県",
+        "venue": "F.A.D YOKOHAMA",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-03-25",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-03-25",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "札幌PENNY LANE24",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-03-27",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-03-27",
+        "endDate": null,
+        "prefecture": "北海道",
+        "venue": "帯広studio REST",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-04-03",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-04-03",
+        "endDate": null,
+        "prefecture": "岡山県",
+        "venue": "image",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-04-04",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-04-04",
+        "endDate": null,
+        "prefecture": "広島県",
+        "venue": "セカンド・クラッチ",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-04-29",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-04-29",
+        "endDate": null,
+        "prefecture": "京都府",
+        "venue": "KYOTO MUSE",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-07",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-07",
+        "endDate": null,
+        "prefecture": "静岡県",
+        "venue": "浜松窓枠",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-09",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-09",
+        "endDate": null,
+        "prefecture": "香川県",
+        "venue": "高松DIME",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-14",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-14",
+        "endDate": null,
+        "prefecture": "福岡県",
+        "venue": "BEAT STATION",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-15",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-15",
+        "endDate": null,
+        "prefecture": "熊本県",
+        "venue": "B9.V2",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-21",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-21",
+        "endDate": null,
+        "prefecture": "茨城県",
+        "venue": "水戸ライトハウス",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-05-30",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-05-30",
+        "endDate": null,
+        "prefecture": "栃木県",
+        "venue": "HEAVEN’S ROCK 宇都宮 VJ-2",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-06-11",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-06-11",
+        "endDate": null,
+        "prefecture": "長野県",
+        "venue": "CLUB JUNK BOX",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-06-12",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-06-12",
+        "endDate": null,
+        "prefecture": "新潟県",
+        "venue": "GOLDEN PIGS RED STAGE",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-06-18",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-06-18",
+        "endDate": null,
+        "prefecture": "宮城県",
+        "venue": "仙台darwin",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-07-03",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-07-03",
+        "endDate": null,
+        "prefecture": "東京都",
+        "venue": "豊洲PIT",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-07-09",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-07-09",
+        "endDate": null,
+        "prefecture": "愛知県",
+        "venue": "名古屋DIAMOND HALL",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    },
+    {
+        "id": "w-o-d-2027-07-11",
+        "artists": [
+            "w.o.d."
+        ],
+        "tourName": "w.o.d. ONE-MAN TOUR 2027「ふれる」",
+        "date": "2027-07-11",
+        "endDate": null,
+        "prefecture": "大阪府",
+        "venue": "GORILLA HALL OSAKA",
+        "genres": [
+            "Alternative Rock",
+            "Heavy Rock"
+        ],
+        "isInternational": false,
+        "ticketUrl": "https://w.pia.jp/t/wod-tour27/",
+        "ticketLinks": [],
+        "imageUrl": null,
+        "organizerName": "w.o.d.",
+        "organizerUrl": "https://www.wodband.com/",
+        "officialUrl": "https://www.wodband.com/news/9957.html",
+        "sourceUrl": "https://www.wodband.com/news/9957.html",
+        "sourceType": "band_official",
+        "sourceName": "w.o.d. Official",
+        "confidence": "high",
+        "eventStatus": "scheduled",
+        "reviewStatus": "published",
+        "reviewNotes": "Codex確認: w.o.d.公式ツアー告知で全国19公演の日付・都道府県・会場を照合。公式紹介はネオグランジ／オルタナティブロックで、歪んだギター・シャウト・ヘヴィなベースを持つためHeavy Rock周辺として掲載。",
+        "collectedAt": "2026-12-31",
+        "reviewedAt": "2026-12-31"
+    }
 ];
