@@ -55,11 +55,11 @@ export default async function EnglishCatalogPage({ params }: Props) {
 
   return (
     <main lang="en" className={styles.page}>
-      <nav className={styles.links} aria-label="Page navigation">
-        <Link href="/en">Find shows</Link>
+      <nav className={styles.nav} aria-label="Page navigation">
+        <Link className={styles.brand} href="/en">Metals Calendar</Link>
         <Link href={japaneseUrl} lang="ja">日本語</Link>
       </nav>
-      <h1>{page.title}</h1>
+      <header className={styles.sectionHeader}><h1>{page.title}</h1></header>
       {page.kind === "event" && (
         <>
           <GigCard event={page.event} detail />
@@ -79,7 +79,7 @@ export default async function EnglishCatalogPage({ params }: Props) {
           {upcoming.length ? <ul className={styles.gigs}>{upcoming.map((event) => <li key={event.id}><GigCard event={event} /></li>)}</ul>
             : <p>No upcoming shows listed.</p>}
           {past.length > 0 && (
-            <details>
+            <details className={styles.guide}>
               <summary>Past shows ({past.length})</summary>
               <ul className={styles.gigs}>{past.map((event) => <li key={event.id}><GigCard event={event} /></li>)}</ul>
             </details>

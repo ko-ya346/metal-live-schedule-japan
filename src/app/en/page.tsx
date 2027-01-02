@@ -32,23 +32,29 @@ export default function EnglishPage() {
 
   return (
     <main lang="en" className={styles.page}>
-      <nav className={styles.links} aria-label="Page navigation">
-        <Link href="/" lang="ja">日本語ホーム</Link>
-        <Link href="/en/international">Japan tours</Link>
-        <Link href="/en/about">About</Link>
-        <Link href="/en/contact">Contact</Link>
-      </nav>
-      <h1>Metal shows in Tokyo &amp; Osaka</h1>
-      <p>Find local bands and touring acts during your trip to Japan. All dates are in Japan time.</p>
-      <details className={styles.guide}>
-        <summary>Browse all prefectures</summary>
+      <nav className={styles.nav} aria-label="Page navigation">
+        <Link className={styles.brand} href="/en">Metals Calendar</Link>
         <div className={styles.links}>
-          {regions.map(({ slug, name }) => (
-            <Link key={slug} href={`/en/prefectures/${slug}`} prefetch={false}>{formatRegion(name)}</Link>
-          ))}
+          <Link href="/en/international">Japan tours</Link>
+          <Link href="/en/about">About</Link>
+          <Link href="/en/contact">Contact</Link>
+          <Link href="/" lang="ja">日本語</Link>
         </div>
-      </details>
-      <GigSearch events={events} buildDate={buildDate} />
+      </nav>
+      <header className={styles.hero}>
+        <h1>Metal shows in<br />Tokyo &amp; Osaka</h1>
+        <p>Find local bands and touring acts during your trip to Japan.</p>
+      </header>
+      <GigSearch events={events} buildDate={buildDate}>
+        <details className={styles.guide}>
+          <summary>Browse all prefectures</summary>
+          <div className={styles.regionLinks}>
+            {regions.map(({ slug, name }) => (
+              <Link key={slug} href={`/en/prefectures/${slug}`} prefetch={false}>{formatRegion(name)}</Link>
+            ))}
+          </div>
+        </details>
+      </GigSearch>
       <SiteAnalytics />
     </main>
   );
