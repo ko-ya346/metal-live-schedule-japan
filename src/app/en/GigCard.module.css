@@ -1,0 +1,40 @@
+article.card {
+  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr) minmax(0, 16rem);
+  gap: 8px 12px;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  color: #ff8a8a;
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.date p,
+.body p {
+  margin: 2px 0 0;
+  color: #c8c8c2;
+  font-size: 0.88rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.links a {
+  min-height: 44px;
+}
+
+@media (max-width: 720px) {
+  article.card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .links {
+    justify-content: flex-start;
+  }
+}
