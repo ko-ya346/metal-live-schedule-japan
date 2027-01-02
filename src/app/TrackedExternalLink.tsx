@@ -9,7 +9,7 @@ type TrackedExternalLinkProps = {
   event: Event;
   href: string;
   linkType: "ticket" | "official" | "combined";
-  sourceSurface: "event_card" | "event_detail";
+  sourceSurface: "event_card" | "event_detail" | "english_gig_search";
   ticketProvider?: string;
   isAffiliate?: boolean;
 };
