@@ -342,6 +342,7 @@ export default function Page() {
             <div>
               <h1>Metals Calendar</h1>
               <p>日本のメタルライブ・来日公演を探す</p>
+              <Link href="/en" lang="en" style={{ textDecoration: "underline" }}>English</Link>
             </div>
           </div>
         </div>

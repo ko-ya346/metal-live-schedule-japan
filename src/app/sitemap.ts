@@ -34,6 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: latestEventModifiedDate,
     },
     {
+      url: `${siteUrl}/en`,
+      lastModified: latestEventModifiedDate,
+    },
+    {
       url: `${siteUrl}/about`,
     },
     {
