@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "
 import type { Event } from "../../data/events";
 import { filterGigs, gigCities, todayInJapan } from "./gigs";
 import { GigCard } from "./GigCard";
+import siteStyles from "../page.module.css";
 import styles from "./page.module.css";
 
 const initialFilters = { city: "", from: "", to: "" };
@@ -45,7 +46,7 @@ export function GigSearch({ events, buildDate, children }: {
           <input type="date" value={draft.to} min={draft.from || undefined}
             onChange={(event) => setDraft({ ...draft, to: event.target.value })} />
         </label>
-        <button type="submit">Find shows</button>
+        <button className={siteStyles.primaryLink} type="submit">Find shows</button>
       </form>
       <div className={styles.searchHelp}>
         {children}
@@ -60,7 +61,7 @@ export function GigSearch({ events, buildDate, children }: {
         </details>
       </div>
       <div className={styles.resultsHeader}>
-        <h2>Upcoming shows</h2>
+        <h2 className={siteStyles.sectionTitle}>Upcoming shows</h2>
         <p role="status">{matching.length} {matching.length === 1 ? "show" : "shows"} · Japan time</p>
       </div>
       {matching.length === 0 && <p className={styles.empty}>No shows listed for these dates. Try a wider date range or both cities.</p>}

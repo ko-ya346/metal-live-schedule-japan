@@ -9,6 +9,7 @@ import { SiteAnalytics } from "../../../Analytics";
 import { catalogUrl, englishCatalog } from "../../catalog";
 import { GigCard } from "../../GigCard";
 import { formatGigDate, formatRegion, todayInJapan } from "../../gigs";
+import siteStyles from "../../../page.module.css";
 import styles from "../../page.module.css";
 
 type Route = { section: string; slug?: string[] };
@@ -54,12 +55,14 @@ export default async function EnglishCatalogPage({ params }: Props) {
   const past = page.kind === "listing" ? page.events.filter((event) => (event.endDate || event.date) < today).reverse() : [];
 
   return (
-    <main lang="en" className={styles.page}>
-      <nav className={styles.nav} aria-label="Page navigation">
-        <Link className={styles.brand} href="/en">Metals Calendar</Link>
-        <Link href={japaneseUrl} lang="ja">日本語</Link>
-      </nav>
-      <header className={styles.sectionHeader}><h1>{page.title}</h1></header>
+    <main lang="en" className={`${siteStyles.page} ${styles.page}`}>
+      <header className={`${siteStyles.header} ${siteStyles.subpageHeader} ${styles.header}`}>
+        <h1>{page.title}</h1>
+        <nav className={styles.links} aria-label="Page navigation">
+          <Link href="/en">Find shows</Link>
+          <Link href={japaneseUrl} lang="ja">日本語</Link>
+        </nav>
+      </header>
       {page.kind === "event" && (
         <>
           <GigCard event={page.event} detail />
@@ -75,7 +78,7 @@ export default async function EnglishCatalogPage({ params }: Props) {
       )}
       {page.kind === "listing" && (
         <>
-          <h2>Upcoming shows</h2>
+          <h2 className={siteStyles.dateHeading}>Upcoming shows</h2>
           {upcoming.length ? <ul className={styles.gigs}>{upcoming.map((event) => <li key={event.id}><GigCard event={event} /></li>)}</ul>
             : <p>No upcoming shows listed.</p>}
           {past.length > 0 && (
