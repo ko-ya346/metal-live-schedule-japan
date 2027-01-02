@@ -13,6 +13,7 @@ import { getEventMonths, getEventsByMonthKey } from "../utils/months";
 import { getEventsByVenueSlug, getVenues } from "../utils/venues";
 import { getInternationalTrialYear, getInternationalYearEvents } from "./international/internationalYear";
 import { siteUrl } from "./site";
+import { catalogUrl, englishCatalog } from "./en/catalog";
 
 function getEventModifiedDate(event: Event) {
   return event.updatedAt ?? event.publishedAt;
@@ -141,7 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   );
 
-  return [
+  const pages = [
     ...staticPages,
     ...eventPages,
     ...artistPages,
@@ -151,4 +152,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...datePages,
     ...venuePages,
   ];
+
+  const englishPages: MetadataRoute.Sitemap = [];
+  for (const page of pages) {
+    const path = decodeURI(new URL(page.url).pathname);
+    if (!englishCatalog.has(path)) continue;
+
+    const englishUrl = `${siteUrl}/en${catalogUrl(path)}`;
+    const alternates = { languages: { ja: page.url, en: englishUrl } };
+    page.alternates = alternates;
+    englishPages.push({ ...page, url: englishUrl });
+  }
+
+  return [...pages, ...englishPages];
 }
