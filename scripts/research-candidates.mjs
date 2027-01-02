@@ -1524,8 +1524,9 @@ async function buildPageSummaries(sections) {
   for (const section of sections) {
     if (!section.sourceName.includes("国内広域確認")) continue;
 
-    const regionalEntry = entries
-      .filter((item) => item.section === section && isUpcomingRegionalEntry(item.entry))
+    const isGipSchedule = normalizeForMatch(section.sourceName).includes("gipschedule");
+    const regionalEntries = entries
+      .filter((item) => item.section === section && isUpcomingRegionalEntry(item.entry) && !seenUrls.has(item.entry.url))
       .sort((left, right) => {
         const leftPeriod = getRegionalEntryPeriod(left.entry, today);
         const rightPeriod = getRegionalEntryPeriod(right.entry, today);
@@ -1535,11 +1536,14 @@ async function buildPageSummaries(sections) {
           return 2;
         };
         const typeDifference = getPageType(left, leftPeriod) - getPageType(right, rightPeriod);
+        const relevanceDifference = isGipSchedule ? right.score - left.score : 0;
         const leftDate = leftPeriod ? (leftPeriod.start < today ? today : leftPeriod.start) : "9999-12-31";
         const rightDate = rightPeriod ? (rightPeriod.start < today ? today : rightPeriod.start) : "9999-12-31";
-        return typeDifference || leftDate.localeCompare(rightDate) || right.score - left.score || left.entryIndex - right.entryIndex;
-      })
-      .find((item) => !seenUrls.has(item.entry.url));
+        return typeDifference || relevanceDifference || leftDate.localeCompare(rightDate) || right.score - left.score || left.entryIndex - right.entryIndex;
+      });
+    const regionalEntry = isGipSchedule && regionalEntries.length > 1
+      ? regionalEntries[collectionSlotIndex % regionalEntries.length]
+      : regionalEntries[0];
 
     if (!regionalEntry || selections.length >= maxTotalPages) continue;
     const sourceCount = sourceCounts.get(section.sourceName) ?? 0;

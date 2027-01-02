@@ -467,10 +467,52 @@ function isOfficialArtistScheduleRoot(source) {
   }
 }
 
+function isGipScheduleRoot(source) {
+  try {
+    const url = new URL(source.url);
+    return url.hostname === "www.gip-web.co.jp" && url.pathname.replace(/\/+$/, "") === "/schedule";
+  } catch {
+    return false;
+  }
+}
+
+function isGipScheduleDetail(source, candidate) {
+  if (!isGipScheduleRoot(source)) return false;
+
+  try {
+    const url = new URL(candidate.url);
+    return url.hostname === "www.gip-web.co.jp" && /^\/schedule\/detail\/\d+\/?$/.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+function extractGipScheduleEventLinks(html, baseUrl) {
+  const blocks = html.match(/<div\s+class=["'][^"']*\bpost\b[^"']*["'][^>]*>[\s\S]*?<!--\s*\/\.post\s*-->/gi) ?? [];
+  const eventLinks = [];
+
+  for (const block of blocks) {
+    const eventContext = stripTags(block.replace(/<!--[\s\S]*?-->/g, "")).replace(/\s+/g, " ").trim();
+    for (const link of extractLinks(block, baseUrl)) {
+      if (!/\/schedule\/detail\/\d+\/?$/i.test(new URL(link.url).pathname)) continue;
+      eventLinks.push({ ...link, title: eventContext.slice(0, 400) || link.title });
+    }
+  }
+
+  return eventLinks;
+}
+
 async function collectSource(source, knownUrls, globalSeenUrls) {
   try {
     const html = await fetchHtml(source.url);
-    const links = extractLinks(html, source.url);
+    const isGipRoot = isGipScheduleRoot(source);
+    const genericLinks = extractLinks(html, source.url);
+    const links = isGipRoot
+      ? [
+          ...extractGipScheduleEventLinks(html, source.url),
+          ...genericLinks.filter((link) => !isGipScheduleDetail(source, link)),
+        ]
+      : genericLinks;
     const candidates = [];
 
     for (const link of links) {
@@ -549,8 +591,17 @@ async function collectSource(source, knownUrls, globalSeenUrls) {
       });
     }
 
-    candidates.sort((a, b) => Number(b.officialScheduleEntry) - Number(a.officialScheduleEntry));
-    const results = candidates.slice(0, source.maxLinks).map(({ officialScheduleEntry, ...link }) => {
+    const sourceCandidates = isGipScheduleRoot(source)
+      ? [...new Map(candidates.map((candidate) => [candidate.url, candidate])).values()]
+      : candidates;
+    sourceCandidates.sort((a, b) => {
+      const detailPriority = Number(isGipScheduleDetail(source, b)) - Number(isGipScheduleDetail(source, a));
+      const keywordPriority = isGipScheduleRoot(source)
+        ? b.matchedKeywords.length - a.matchedKeywords.length
+        : 0;
+      return detailPriority || keywordPriority || Number(b.officialScheduleEntry) - Number(a.officialScheduleEntry);
+    });
+    const results = sourceCandidates.slice(0, source.maxLinks).map(({ officialScheduleEntry, ...link }) => {
       globalSeenUrls.add(link.url);
       return link;
     });
