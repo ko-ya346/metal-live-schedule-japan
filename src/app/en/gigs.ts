@@ -1,4 +1,5 @@
 import type { Event } from "../../data/events";
+import { getPrefectureSlug } from "../../utils/prefectures";
 
 export const gigCities: Record<string, string> = {
   東京都: "Tokyo",
@@ -27,4 +28,18 @@ export function filterGigs(
     (!to || event.date <= to) &&
     (!city || event.prefecture === city),
   );
+}
+
+const gigDateFormat = new Intl.DateTimeFormat("en", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
+
+export function formatGigDate(date: string) {
+  return gigDateFormat.format(new Date(date));
+}
+
+export function formatRegion(prefecture: string) {
+  const slug = getPrefectureSlug(prefecture);
+  return /^[a-z]+$/.test(slug) ? slug[0].toUpperCase() + slug.slice(1) : prefecture;
 }
